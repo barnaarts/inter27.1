@@ -499,9 +499,9 @@
   .logoband{padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(6px + var(--hdh,0px));margin-bottom:calc(-1 * var(--hdh,0px))}
   header{top:env(safe-area-inset-top);transition:background-color .25s ease}
   #satp{position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
-  #sbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 34px);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.8) calc(100% - 30px),rgba(0,0,0,.45) calc(100% - 16px),rgba(0,0,0,.15) calc(100% - 6px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.8) calc(100% - 30px),rgba(0,0,0,.45) calc(100% - 16px),rgba(0,0,0,.15) calc(100% - 6px),transparent)}
-  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #sbar,header,header.stuck{background:var(--hd)} }
-  header,header.stuck{background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);transition:none}
+  #sbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 34px);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #sbar{background:var(--hd)} }
+  header,header.stuck{background:transparent;transition:none}
 
   body.g-open #sbar{display:none}
   /* No double-tap zoom (pinch zoom still works) */
@@ -1884,6 +1884,17 @@ function setupReveal(){
 // Tab bar height → the logo band extends behind it, so at rest the frosted tab bar shows the same solid colour (nothing ever switches)
 (function(){ const hd=document.querySelector("header"); if(!hd) return; const set=()=>document.documentElement.style.setProperty("--hdh",hd.offsetHeight+"px");
   set(); if(window.ResizeObserver) new ResizeObserver(set).observe(hd); addEventListener("resize",set); })();
+// One frosted layer for the clock area AND the tab bar: it covers both, with a soft see-through gap over the logo
+// that closes smoothly as the logo scrolls away (no second layer, no on/off switch → no seam, no flicker)
+(function(){ const hd=document.querySelector("header"), sb=document.getElementById("sbar"), tp=document.getElementById("satp"); if(!hd||!sb) return; let tk=false;
+  const shape=()=>{ tk=false; const st=tp?tp.offsetHeight:0, r=hd.getBoundingClientRect(), ht=Math.max(0,r.top), H=Math.max(0,r.bottom), a=st-12, c=st+22, h=Math.max(H,c);
+    let m;
+    if(ht<=c) m=`linear-gradient(#000 0,#000 ${h}px)`;
+    else m=`linear-gradient(#000 0px,#000 ${a}px,rgba(0,0,0,.8) ${st-4}px,rgba(0,0,0,.45) ${st+6}px,rgba(0,0,0,.15) ${st+15}px,transparent ${c}px,transparent ${ht}px,#000 ${ht}px,#000 ${h}px)`;
+    sb.style.height=h+"px"; sb.style.webkitMaskImage=m; sb.style.maskImage=m; };
+  const q=()=>{ if(!tk){ tk=true; requestAnimationFrame(shape); } };
+  addEventListener("scroll",q,{passive:true}); addEventListener("resize",q); addEventListener("hashchange",()=>setTimeout(shape,60));
+  if(window.ResizeObserver) new ResizeObserver(q).observe(hd); shape(); setTimeout(shape,300); })();
 function render(){
   const lb = document.querySelector(".logoband"), lbh = lb ? lb.offsetHeight+(parseFloat(getComputedStyle(lb).marginBottom)||0) : 0;
   const logoHidden = lbh>0 && window.scrollY >= lbh - 2;
