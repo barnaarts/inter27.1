@@ -2635,8 +2635,6 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
   .sb-r mark{background:var(--accent-soft);color:inherit;border-radius:3px}
   .sb-clr{float:right;border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;padding:0}
   .sb-none{color:var(--muted);text-align:center;padding:22px 10px;font-size:14px}
-  /* Floating pills: pin to the small viewport so they don't jump when Safari's toolbar appears or hides */
-  @supports (height:100svh){ #srch,#help,#totop{bottom:auto;top:calc(100svh - 52px - env(safe-area-inset-bottom))} }
 </style>
 <script>
 // Search: floating button, lower left. Searches the schedule, artists, venues, City and Info.
