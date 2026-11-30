@@ -502,8 +502,8 @@
   #sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #sbar{background:var(--hd)} }
   header.stuck{background:transparent}
-  #sbar{opacity:0;transition:opacity .3s ease}
-  #sbar.on{opacity:1}
+  #sbar{visibility:hidden}
+  #sbar.on{visibility:visible}
   body.g-open #sbar{display:none}
   /* No double-tap zoom (pinch zoom still works) */
   html,body{touch-action:manipulation}
@@ -1886,9 +1886,12 @@ function setupReveal(){
 (function(){ let ticking=false;
   const upd=()=>{ ticking=false; const tp=document.getElementById("satp"), st=tp?tp.offsetHeight:0;
     document.querySelectorAll(".logoband .wm,.logoband .lb-sub").forEach(el=>{ const r=el.getBoundingClientRect(), base=el.classList.contains("lb-sub")?.9:1;
-      // 0 when it reaches the clock area, 1 when it has left the top of the screen
-      const t=Math.min(1,Math.max(0,(st+12-r.top)/(st+12+r.height)));
-      el.style.opacity = t? (base*(1-t*.9)).toFixed(3) : ""; el.style.filter = t? `blur(${(t*9).toFixed(1)}px)` : ""; }); };
+      // Visibility by height on screen: full below the clock area, fading towards the top edge but still faintly there over the island
+      const L=st+14, f=y=> y>=L ? 1 : y>=0 ? .22+.78*(y/L) : Math.max(0,.22*(1+y/50));
+      if(r.top>=L){ el.style.webkitMaskImage=el.style.maskImage=el.style.filter=""; el.style.opacity=base===1?"":""; return; }
+      const n=6, stops=[...Array(n+1).keys()].map(i=>{ const y=r.top+r.height*i/n; return `rgba(0,0,0,${f(y).toFixed(3)}) ${(100*i/n).toFixed(1)}%`; }).join(",");
+      el.style.webkitMaskImage=el.style.maskImage=`linear-gradient(to bottom,${stops})`;
+      const t=Math.min(1,Math.max(0,(L-(r.top+r.height/2))/L)); el.style.filter=`blur(${(t*5).toFixed(1)}px)`; }); };
   addEventListener("scroll",()=>{ if(!ticking){ ticking=true; requestAnimationFrame(upd); } },{passive:true});
   addEventListener("resize",upd); addEventListener("hashchange",()=>setTimeout(upd,80)); setTimeout(upd,0); })();
 // Frost the header only once content is scrolling underneath it
