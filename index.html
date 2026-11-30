@@ -496,12 +496,12 @@
     --hd:#1e2a2e;--hd-ink:#c5dae1;--chip:rgba(255,255,255,.07);--link:#ff8a8d;--link-soft:var(--card)} }
   .logoband,header,#splash,.g-top{background:var(--hd);color:var(--hd-ink)}
   /* One top band, from the phone's clock down to the tabs: logo-band colour at rest, frosted while content scrolls under it */
-  .logoband{padding-top:calc(22px + env(safe-area-inset-top))}
+  .logoband{padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(6px + var(--hdh,0px));margin-bottom:calc(-1 * var(--hdh,0px))}
   header{top:env(safe-area-inset-top);transition:background-color .25s ease}
   #satp{position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
-  #sbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 18px);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}
-  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #sbar{background:var(--hd)} }
-  header.stuck{background:transparent}
+  #sbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 34px);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.8) calc(100% - 30px),rgba(0,0,0,.45) calc(100% - 16px),rgba(0,0,0,.15) calc(100% - 6px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.8) calc(100% - 30px),rgba(0,0,0,.45) calc(100% - 16px),rgba(0,0,0,.15) calc(100% - 6px),transparent)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #sbar,header,header.stuck{background:var(--hd)} }
+  header,header.stuck{background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);transition:none}
 
   body.g-open #sbar{display:none}
   /* No double-tap zoom (pinch zoom still works) */
@@ -1881,14 +1881,11 @@ function setupReveal(){
   },{rootMargin:"0px 0px -8% 0px",threshold:0.08});
   els.forEach(e=>revealObs.observe(e));
 }
-// Frost the header only once content is scrolling underneath it
-(function(){ const upd=()=>{ const hd=document.querySelector("header"), sb=document.getElementById("sbar"), tp=document.getElementById("satp"); if(!hd||!sb) return;
-  const st=tp?tp.offsetHeight:0, r=hd.getBoundingClientRect(), stuck=r.top<=st+0.5 && scrollY>2;
-  hd.classList.toggle("stuck",stuck); sb.style.height = stuck ? (r.bottom+18)+"px" : ""; };
-  if(window.ResizeObserver) new ResizeObserver(upd).observe(document.querySelector("header"));
-  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); addEventListener("hashchange",()=>setTimeout(upd,60)); setTimeout(upd,0); })();
+// Tab bar height → the logo band extends behind it, so at rest the frosted tab bar shows the same solid colour (nothing ever switches)
+(function(){ const hd=document.querySelector("header"); if(!hd) return; const set=()=>document.documentElement.style.setProperty("--hdh",hd.offsetHeight+"px");
+  set(); if(window.ResizeObserver) new ResizeObserver(set).observe(hd); addEventListener("resize",set); })();
 function render(){
-  const lb = document.querySelector(".logoband"), lbh = lb ? lb.offsetHeight : 0;
+  const lb = document.querySelector(".logoband"), lbh = lb ? lb.offsetHeight+(parseFloat(getComputedStyle(lb).marginBottom)||0) : 0;
   const logoHidden = lbh>0 && window.scrollY >= lbh - 2;
   const h = dayFromHash();
   if(h==="info"||h==="artists"||h==="venues"||h==="nearby"||h==="overview"||h==="today"){ view=h; }
@@ -2015,7 +2012,7 @@ function pageHTML(h){
   const calm = ()=>window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const W = ()=>innerWidth;
   // Where the page will sit once it's shown (render keeps the logo hidden if it was scrolled away)
-  const landY = ()=>{ const lb=document.querySelector(".logoband"), h=lb?lb.offsetHeight:0; return h>0 && scrollY>=h-2 ? h : 0; };
+  const landY = ()=>{ const lb=document.querySelector(".logoband"), h=lb?lb.offsetHeight+(parseFloat(getComputedStyle(lb).marginBottom)||0):0; return h>0 && scrollY>=h-2 ? h : 0; };
   function dropPeek(){ if(peek){ peek.parentNode.remove(); peek=null; } pdir=0; pto=null; }
   function makePeek(dir){
     dropPeek(); const to=swipeTarget(dir); if(!to) return;
