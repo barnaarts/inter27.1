@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Interdisciplinary January&#39;27</title>
 <meta name="application-name" content="INTER">
 <meta name="apple-mobile-web-app-title" content="INTER">
@@ -109,7 +110,7 @@
   .colon{font-family:"Oswald","Arial Narrow",sans-serif;font-size:30px;font-weight:500;line-height:40px;padding-top:6px;color:#b8922a;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:.25}}
   .cdg small{color:var(--muted);font-size:12px}
-  #totop{position:fixed;right:16px;bottom:16px;z-index:7;display:block;opacity:0;transform:translateY(70px);pointer-events:none;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s ease;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(123,75,209,.5);border:1px solid #fff;border-radius:999px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  #totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:7;display:block;opacity:0;transform:translateY(70px);pointer-events:none;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s ease;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(123,75,209,.5);border:1px solid #fff;border-radius:999px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   #totop.show{opacity:1;transform:none;pointer-events:auto}
   #totop.show:active{transform:scale(.92)}
   /* fun bits */
@@ -161,7 +162,7 @@
   .nextup small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#b38a00}
   .nextup b{display:block;font-size:15px}
   .nextup span{font-size:13px;color:var(--muted)}
-  #help{position:fixed;right:16px;bottom:16px;z-index:6;transition:transform .45s cubic-bezier(.3,1.1,.5,1),opacity .35s ease}
+  #help{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;transition:transform .45s cubic-bezier(.3,1.1,.5,1),opacity .35s ease}
   #help summary{list-style:none;cursor:pointer;font-size:13px;font-weight:700;color:#fff;background:rgba(37,163,90,.5);border:1px solid #fff;border-radius:999px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   #help summary::-webkit-details-marker{display:none}
   #help.gone{transform:translateY(-60px);opacity:0;pointer-events:none}
@@ -494,9 +495,13 @@
   @media (prefers-color-scheme: dark){ :root{--bg:#150505;--card:#231313;--ink:#f6ecec;--muted:#b9a6a6;--line:#3a2828;--accent-soft:#3a1a1b;
     --hd:#1e2a2e;--hd-ink:#c5dae1;--chip:rgba(255,255,255,.07);--link:#ff8a8d;--link-soft:var(--card)} }
   .logoband,header,#splash,.g-top{background:var(--hd);color:var(--hd-ink)}
-  /* Frosted header: content scrolls underneath, blurred but visible */
-  header{background:color-mix(in srgb,var(--hd) 62%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8)}
-  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ header{background:var(--hd)} }
+  /* One top band, from the phone's clock down to the tabs: logo-band colour at rest, frosted while content scrolls under it */
+  .logoband{padding-top:calc(22px + env(safe-area-inset-top))}
+  header{top:env(safe-area-inset-top);transition:background-color .25s ease}
+  #sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:5;pointer-events:none}
+  header.stuck,#sbar{background:color-mix(in srgb,var(--hd) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ header.stuck,#sbar{background:var(--hd)} }
+  body.g-open #sbar{display:none}
   /* No double-tap zoom (pinch zoom still works) */
   html,body{touch-action:manipulation}
   .logoband .lb-sub,#splash .sp-w{color:var(--hd-ink)}
@@ -585,6 +590,7 @@ s.classList.add("out");setTimeout(function(){s.remove()},750)},1000);</script>
   <svg class="wm" viewBox="0 0 377.3 54.5" role="img" aria-label="BARNA ARTS"><g class="ech"><g fill="#DA8184"><use href="#bwg0" x="-2.267277" y="51.626409"/><use href="#bwg1" x="42.152005" y="51.626409"/><use href="#bwg2" x="87.751173" y="51.626409"/><use href="#bwg3" x="132.23986" y="51.626409"/><use href="#bwg1" x="181.309285" y="51.626409"/></g></g><g fill="#DA8184"><use href="#bwg1" x="202.25022" y="51.843052"/><use href="#bwg2" x="247.849388" y="51.843052"/><use href="#bwg4" x="292.338075" y="51.843052"/><use href="#bwg5" x="333.42591" y="51.843052"/></g><g fill="#FF3438"><use href="#bwg0" x="-2.267277" y="51.626409"/><use href="#bwg1" x="42.152005" y="51.626409"/><use href="#bwg2" x="87.751173" y="51.626409"/><use href="#bwg3" x="132.23986" y="51.626409"/><use href="#bwg1" x="181.309285" y="51.626409"/></g><g class="ech"><g fill="#FF3438"><use href="#bwg1" x="202.25022" y="51.843052"/><use href="#bwg2" x="247.849388" y="51.843052"/><use href="#bwg4" x="292.338075" y="51.843052"/><use href="#bwg5" x="333.42591" y="51.843052"/></g></g></svg>
   <div class="lb-sub">Interdisciplinary January'27</div>
 </div>
+<div id="sbar"></div>
 <header>
   <div class="top">
     <div class="tabs">
@@ -1539,7 +1545,7 @@ document.addEventListener("click",e=>{
   const o=e.target.closest(".onmap"); if(o){ e.preventDefault();
     const k=o.dataset.k, wrap=document.getElementById("vmapwrap"); if(!wrap||!vmap) return;
     if(mapDay!=="all" && !vmarkers[k]){ mapDay="all"; document.querySelectorAll(".vchip").forEach(b=>b.classList.toggle("on",b.dataset.md==="all")); drawVenuePins(true); }
-    const hh=document.querySelector("header").offsetHeight; window.scrollTo({top:wrap.getBoundingClientRect().top+window.scrollY-hh-8,behavior:"smooth"});
+    const hh=(document.querySelector("header").offsetHeight+(document.getElementById("sbar")||{offsetHeight:0}).offsetHeight); window.scrollTo({top:wrap.getBoundingClientRect().top+window.scrollY-hh-8,behavior:"smooth"});
     setTimeout(()=>{ const m=vmarkers[k]; if(m){ vmap.setView(VC[k],15,{animate:false}); m.openPopup(); } },450);
   }
 });
@@ -1731,7 +1737,7 @@ function renderGettingAround(){
 }
 
 function openJump(id){ const el=document.getElementById(id); if(el&&el.tagName==="DETAILS") el.open=true; jumpTo(id); }
-function jumpTo(id){ const el=document.getElementById(id); if(!el) return; const hh=document.querySelector("header").offsetHeight; window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-hh-10,behavior:"smooth"}); }
+function jumpTo(id){ const el=document.getElementById(id); if(!el) return; const hh=(document.querySelector("header").offsetHeight+(document.getElementById("sbar")||{offsetHeight:0}).offsetHeight); window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-hh-10,behavior:"smooth"}); }
 function renderNearby(){
   return `<div class="nb"><h1>City</h1><p class="sub">Getting around, everyday essentials and the words you'll need.</p>
     <div class="links" style="margin:0 0 6px;flex-wrap:nowrap;white-space:nowrap"><a href="#" onclick="jumpTo('phrases');return false;">Phrases</a><span class="nbx"><a href="#" onclick="this.parentNode.classList.toggle('open');return false;">Nearby</a><a class="nbs" href="#" onclick="jumpTo('nb-0');return false;">Hostel</a><a class="nbs" href="#" onclick="jumpTo('nb-1');return false;">La Caldera</a></span></div>
@@ -1873,6 +1879,10 @@ function setupReveal(){
   },{rootMargin:"0px 0px -8% 0px",threshold:0.08});
   els.forEach(e=>revealObs.observe(e));
 }
+// Frost the header only once content is scrolling underneath it
+(function(){ const upd=()=>{ const hd=document.querySelector("header"), sb=document.getElementById("sbar"); if(!hd) return;
+  hd.classList.toggle("stuck", hd.getBoundingClientRect().top <= (sb?sb.offsetHeight:0)+0.5 && scrollY>2); };
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); addEventListener("hashchange",()=>setTimeout(upd,60)); setTimeout(upd,0); })();
 function render(){
   const lb = document.querySelector(".logoband"), lbh = lb ? lb.offsetHeight : 0;
   const logoHidden = lbh>0 && window.scrollY >= lbh - 2;
@@ -1895,10 +1905,10 @@ function render(){
   if(view==="schedule" && S[current] && S[current].some(x=>/^Departure/.test(x.title)) && lastConfettiDay!==current){ setTimeout(tears,500); }
   lastConfettiDay = view==="schedule" ? current : null;
   const em = location.hash.match(/^#jan-(\d{1,2})-(\d+)$/);
-  if(em){ const el=document.getElementById(`ev-${em[1]}-${em[2]}`); if(el){ el.classList.add("hit"); const hh=document.querySelector("header").offsetHeight; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
-  if(view==="overview" && now.date>=dates[0] && now.date<=dates[dates.length-1]){ const el=document.getElementById("ov-now"); if(el){ const hh=document.querySelector("header").offsetHeight; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
+  if(em){ const el=document.getElementById(`ev-${em[1]}-${em[2]}`); if(el){ el.classList.add("hit"); const hh=(document.querySelector("header").offsetHeight+(document.getElementById("sbar")||{offsetHeight:0}).offsetHeight); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
+  if(view==="overview" && now.date>=dates[0] && now.date<=dates[dates.length-1]){ const el=document.getElementById("ov-now"); if(el){ const hh=(document.querySelector("header").offsetHeight+(document.getElementById("sbar")||{offsetHeight:0}).offsetHeight); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
   const am = location.hash.match(/^#artist-(.+)$/);
-  if(am){ const el=document.getElementById("a-"+am[1]); if(el){ el.classList.add("hit"); const hh=document.querySelector("header").offsetHeight; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
+  if(am){ const el=document.getElementById("a-"+am[1]); if(el){ el.classList.add("hit"); const hh=(document.querySelector("header").offsetHeight+(document.getElementById("sbar")||{offsetHeight:0}).offsetHeight); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
 }
 
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
@@ -2620,7 +2630,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
   <div class="sb-top"><input id="sq" type="search" placeholder="Search sessions, artists, places, phrases…" autocomplete="off" enterkeyhint="search"><button id="sx" type="button" aria-label="Close">✕</button></div>
   <div id="sres" class="sb-res"></div></div></div>
 <style>
-  #srch{position:fixed;left:16px;bottom:16px;z-index:6;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(21,5,5,.45);border:1px solid #fff;border-radius:999px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .12s ease}
+  #srch{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(21,5,5,.45);border:1px solid #fff;border-radius:999px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .12s ease}
   #srch:active{transform:scale(.92)}
   body.g-open #srch{display:none}
   #sbox{position:fixed;inset:0;z-index:60;background:rgba(21,5,5,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;animation:dimIn .2s ease both}
