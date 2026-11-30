@@ -99,6 +99,9 @@
   .flicker{position:fixed;inset:0;z-index:40;pointer-events:none;background:rgba(10,8,6,.86);animation:dimIn .35s ease both}
   @keyframes dimIn{from{opacity:0}to{opacity:1}}
   .cdbox.lit{box-shadow:0 0 40px 6px rgba(212,175,55,.45);transition:box-shadow .35s ease}
+  .cdbox{position:relative}
+  .cdmute{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font-size:18px;opacity:.55;cursor:pointer;border-radius:999px}
+  .cdmute:active{transform:scale(.9)}
   .cdhint{margin-top:10px;font-size:11px;color:var(--muted);letter-spacing:.04em}
   .cdl{font-weight:700;font-size:15px;margin-bottom:12px}
   .cdg{display:flex;justify-content:center;align-items:flex-start;gap:6px}
@@ -420,14 +423,18 @@
   #game[hidden]{display:none}
   .g-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--accent);color:#fff}
   .g-top button{border:1px solid rgba(255,255,255,.6);background:none;color:#fff;font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;position:relative;cursor:pointer;flex:none}
-  .g-sp{width:44px;flex:none}
+  .g-sp{width:56px;flex:none}
+  .g-top .g-x{width:56px;height:56px;padding:0;font-size:30px;line-height:1;font-weight:700;border-width:2px}
   .g-t{flex:1;font-weight:700;font-size:17px;text-align:center;text-transform:uppercase;letter-spacing:.05em}
   .g-body{flex:1;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;-webkit-user-select:none;user-select:none}
-  .g-msg{margin:0;font-size:15px;line-height:1.45;color:var(--muted);min-height:2.9em}
+  .g-msg{margin:0;font-size:15px;line-height:1.45;color:var(--muted);min-height:4.35em;display:flex;align-items:center;justify-content:center}
   .g-score{font-size:14px;color:var(--muted)}
   .g-score b{color:var(--ink)}
   .g-btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:12px 28px;border-radius:999px;position:relative;cursor:pointer}
-  .g-btn[hidden]{display:none}
+  /* Buttons keep their space while hidden, and Next / Play again share one slot, so nothing jumps */
+  .g-btn{height:48px;padding:0 28px;flex:none}
+  .g-btn[hidden]{display:inline-block;visibility:hidden}
+  .g-btn+.g-btn{margin-top:-62px}
   .sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,340px)}
   .sm-pad{aspect-ratio:1;border:0;border-radius:26px;background:var(--pc);opacity:.5;font-size:56px;cursor:pointer;touch-action:manipulation;transition:transform .1s,opacity .1s,box-shadow .1s}
   .sm-pad.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 26px 4px var(--pc)}
@@ -469,7 +476,7 @@
   .tv-who span{font-weight:700;font-size:15px}
   .tv-who small{display:block;font-weight:400;color:var(--muted);font-size:13px}
   .tv-q img.mc-img{width:100%;height:190px;object-fit:cover;border-radius:14px}
-  .mc-note{font-size:14px;line-height:1.45;color:var(--ink);min-height:1em;max-width:420px}
+  .mc-note{font-size:14px;line-height:1.45;color:var(--ink);min-height:4.4em;max-width:420px}
   .qz-opts.two{grid-template-columns:1fr 1fr}
   .qz-opt.tf{text-align:center;font-weight:700;font-size:17px;padding:16px}
   .tl-list{display:flex;flex-direction:column;gap:8px;width:100%}
@@ -638,6 +645,8 @@ const V = {
              d:"Catalonia's film archive, with cinemas and exhibitions, in the Raval."},
   tapies:   {n:"Museu Tàpies", w:"https://museutapies.org", a:"Museu Tàpies, C/ Aragó 255, Barcelona",
              d:"A museum dedicated to the Catalan artist Antoni Tàpies."},
+  upfw:     {n:"Pompeu Fabra University, Ciutadella campus (room TBC)", w:"https://www.upf.edu/web/campus/ciutadella", a:"Universitat Pompeu Fabra, C/ Ramon Trias Fargas 25-27, Barcelona",
+             d:"Pompeu Fabra University's Ciutadella campus, next to the Sala Reflexió. The exact room for the Tàpies workshop is still to be confirmed."},
   upf:      {n:"Sala Reflexió (within Pompeu Fabra University)", w:"https://www.upf.edu/web/campus/sala-de-reflexio", a:"Universitat Pompeu Fabra, C/ Ramon Trias Fargas 25-27, Barcelona", show:1,
              d:"A quiet room for reflection designed with Antoni Tàpies, in the Jaume I building of Pompeu Fabra University's Ciutadella campus. While the Museu Tàpies is closed, we meet the museum team here."},
   auditori: {n:"L'Auditori — Sala 2 Oriol Martorell", w:"https://www.auditori.cat/en", a:"L'Auditori, C/ Lepant 150, Barcelona",
@@ -674,7 +683,7 @@ const S = {
 "2027-01-12":[
   {s:"10:00",e:"13:00",title:"Visual artists workshop",who:"Neil Lorenzo · at his studio near Arc de Triomf",v:"neil",t:"guest",ar:"Neil Lorenzo"},
   {s:"14:00",e:"15:00",title:"Museu Tàpies session: talk",who:"With Maria Sellarès (Museu Tàpies), while the museum is closed for works",v:"upf",t:"talk",ar:"Maria Sellarès",links:[["Texts (4)","https://museutapies.org/en/blog/lectures/"],["Video (1h)","https://www.youtube.com/watch?v=9Z2GhLfCpDE"]]},
-  {s:"15:00",e:"17:00",title:"Workshop on Tàpies",v:"upf",t:"workshop"},
+  {s:"15:00",e:"17:00",title:"Workshop on Tàpies",who:"At Pompeu Fabra University, Ciutadella campus · exact room to be confirmed",v:"upfw",t:"workshop"},
   {s:"19:00",e:"20:00",title:"Video Tuesday",v:"santambar",t:"perf",opt:1,link:["Arts Santa Mònica","https://www.santamonica.cat"]},
   {s:"19:00",e:"20:00",title:"Experimental films screening",v:"yugo",t:"perf",tbc:1}],
 "2027-01-13":[
@@ -775,6 +784,24 @@ function cdParts(){
   const d=Math.floor(s/86400); s%=86400; const hh=Math.floor(s/3600); s%=3600; const mm=Math.floor(s/60); s%=60;
   return {d,hh,mm,ss:s};
 }
+// Countdown sounds: a soft clock tick each second, and a departures-board clatter when the board shuffles
+let CDA=null, cdTock=false, cdMute=false; try{ cdMute=localStorage.getItem("cd-mute")==="1"; }catch(_){}
+function cdAC(){ if(!CDA){ try{ CDA=new (window.AudioContext||window.webkitAudioContext)(); }catch(_){ return null; } } if(CDA.state==="suspended") CDA.resume(); return CDA; }
+addEventListener("pointerdown",()=>cdAC(),{once:true,capture:true});
+let CDN=null; function cdNoise(a){ if(!CDN){ CDN=a.createBuffer(1,a.sampleRate*.08,a.sampleRate); const d=CDN.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; } return CDN; }
+function clockTick(){ const a=CDA; if(!a || a.state!=="running" || cdMute || document.hidden) return; const t=a.currentTime; cdTock=!cdTock;
+  const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(); s.buffer=cdNoise(a); f.type="bandpass"; f.frequency.value=cdTock?2600:3600; f.Q.value=8;
+  g.gain.setValueAtTime(.5,t); g.gain.exponentialRampToValueAtTime(.001,t+.035); s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t+.05);
+  const o=a.createOscillator(), og=a.createGain(); o.frequency.value=cdTock?1900:2500; og.gain.setValueAtTime(.03,t); og.gain.exponentialRampToValueAtTime(.0001,t+.05); o.connect(og); og.connect(a.destination); o.start(t); o.stop(t+.06); }
+function flapClack(){ const a=cdAC(); if(!a || cdMute) return; const t=a.currentTime+Math.random()*.008;
+  const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(); s.buffer=cdNoise(a); s.playbackRate.value=.8+Math.random()*.5;
+  f.type="bandpass"; f.frequency.value=1700+Math.random()*1300; f.Q.value=1.6; g.gain.setValueAtTime(.32,t); g.gain.exponentialRampToValueAtTime(.001,t+.045);
+  s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t+.06);
+  const o=a.createOscillator(), og=a.createGain(); o.type="square"; o.frequency.setValueAtTime(190+Math.random()*60,t); o.frequency.exponentialRampToValueAtTime(70,t+.03);
+  og.gain.setValueAtTime(.05,t); og.gain.exponentialRampToValueAtTime(.0001,t+.035); o.connect(og); og.connect(a.destination); o.start(t); o.stop(t+.04); }
+function cdMuteBtn(){ return `<button class="cdmute" type="button" aria-label="${cdMute?"Sound on":"Sound off"}">${cdMute?"🔇":"🔊"}</button>`; }
+document.addEventListener("click",e=>{ const b=e.target.closest(".cdmute"); if(!b) return; e.stopPropagation(); cdMute=!cdMute;
+  try{ localStorage.setItem("cd-mute",cdMute?"1":"0"); }catch(_){} b.textContent=cdMute?"🔇":"🔊"; b.setAttribute("aria-label",cdMute?"Sound on":"Sound off"); if(!cdMute) cdAC(); },true);
 function cdText(){ const p=cdParts(); return `${p.d} days · ${p.hh} h · ${p.mm} min · ${p.ss} s`; }
 function countdownText(){
   const last=dates[dates.length-1];
@@ -788,7 +815,7 @@ function renderToday(){
   if(now.date<dates[0]){
     const p=cdParts();
     html += `<div class="cdbox"><div class="cdl">Countdown to ${fmt(dates[0],{weekday:"short",month:"short",day:"numeric"})}</div>
-      <div class="cdg">${[["d","days"],["hh","hours"],["mm","min"],["ss","sec"]].map(([k,l],i)=>(i>1?`<div class="colon">:</div>`:"")+`<div class="cdu${i===0?" cdays":""}"><div class="flaps" data-k="${k}">${flapHTML(p[k])}</div><small>${l}</small></div>`).join("")}</div><div class="cdhint">Tap the board</div></div>
+      <div class="cdg">${[["d","days"],["hh","hours"],["mm","min"],["ss","sec"]].map(([k,l],i)=>(i>1?`<div class="colon">:</div>`:"")+`<div class="cdu${i===0?" cdays":""}"><div class="flaps" data-k="${k}">${flapHTML(p[k])}</div><small>${l}</small></div>`).join("")}</div><div class="cdhint">Tap the board</div>${cdMuteBtn()}</div>
       <p class="sub" style="text-align:center">Swipe left or tap a date to see the program.</p>`;
   } else {
     html += `<div class="cdbox"><div class="cdl">The program has ended. Thank you for being part of it!</div></div>`;
@@ -804,6 +831,7 @@ setInterval(()=>{
     if(tiles.length!==s.length){ box.innerHTML=flapHTML(p[box.dataset.k]); return; }
     tiles.forEach((t,i)=>{ if(t.dataset.v!==s[i]) setFlap(t,s[i]); });
   });
+  if(document.querySelector(".cdbox .flaps")) clockTick();
   if(START-Date.now()<=10000 && !zeroFired && document.querySelector(".cdbox")){ zeroFired=true; confetti(); }
 },1000);
 let zeroFired=false;
@@ -837,8 +865,8 @@ document.addEventListener("click",e=>{
     const stop=FIRST+i*GAP;
     // flips start fast and slow down as the tile approaches its landing
     const times=[]; let ms=stop, step=260; while(ms>i*30+STEP){ ms-=step; times.push(ms); step=Math.max(STEP*0.8, step*0.78); }
-    times.forEach(tm=>setTimeout(()=>setFlap(t,String(Math.floor(Math.random()*10))), tm));
-    setTimeout(()=>setFlap(t,real(t)), stop);   // this tile lands, then the next one
+    times.forEach(tm=>setTimeout(()=>{ setFlap(t,String(Math.floor(Math.random()*10))); flapClack(); }, tm));
+    setTimeout(()=>{ setFlap(t,real(t)); flapClack(); }, stop);   // this tile lands, then the next one
   });
   const longest=FIRST+(tiles.length-1)*GAP+500;
   setTimeout(()=>{ shuffling=false; }, longest);
@@ -1206,7 +1234,7 @@ const VC = {
   yugo:[41.3773,2.1745], pedrera:[41.3953,2.1619], batllo:[41.3916,2.1649], brujas:[41.3806,2.1801],
   caldera:[41.3832,2.1322], santam:[41.3767,2.1761], visiva:[41.3783,2.1598], piconera:[41.3721,2.1617],
   joaquin:[41.3796,2.1693], nuriaand:[41.3737,2.1590], neil:[41.3911,2.1806], auditori:[41.3984,2.1868], servei:[41.3928,2.1653], lliure:[41.3724,2.1587],
-  mercat:[41.3718,2.1574], filmo:[41.3792,2.1697], tapies:[41.3915,2.1636], upf:[41.3901,2.1912], macba:[41.3833,2.1668],
+  mercat:[41.3718,2.1574], filmo:[41.3792,2.1697], tapies:[41.3915,2.1636], upf:[41.3901,2.1912], upfw:[41.3897,2.1916], macba:[41.3833,2.1668],
   unmaking:[41.3787,2.1734], taller46:[41.4112,2.1437]
 };
 const vkey = k => V[k] && V[k].g ? V[k].g : k;
@@ -1332,7 +1360,7 @@ function drawVenuePins(fit){
 // ---------- Day route: step list + animated presentation ----------
 // Nearest metro station per venue (used for public-transport legs)
 const STN = {yugo:"Drassanes (L3)", caldera:"Les Corts (L3)", taller46:"Vallcarca (L3)", pedrera:"Diagonal (L3)", batllo:"Passeig de Gràcia (L3)",
-  tapies:"Passeig de Gràcia (L3)", servei:"Passeig de Gràcia (L3)", auditori:"Marina (L1)", neil:"Arc de Triomf (L1)", upf:"Ciutadella | Vila Olímpica (L4)",
+  tapies:"Passeig de Gràcia (L3)", servei:"Passeig de Gràcia (L3)", auditori:"Marina (L1)", neil:"Arc de Triomf (L1)", upf:"Ciutadella | Vila Olímpica (L4)", upfw:"Ciutadella | Vila Olímpica (L4)",
   brujas:"Jaume I (L4)", mercat:"Poble Sec (L3)", lliure:"Poble Sec (L3)", nuriaand:"Poble Sec (L3)", piconera:"Paral·lel (L2/L3)",
   visiva:"Poble Sec (L3) or Sant Antoni (L2)", macba:"Liceu (L3)", filmo:"Liceu (L3)", joaquin:"Liceu (L3)", unmaking:"Liceu (L3)", santam:"Drassanes (L3)"};
 const WALK_MAX = 25; // minutes; longer than this → public transport
@@ -2052,6 +2080,23 @@ function clap(at,vol){ const a=ac(); if(!a) return; const t=at||a.currentTime;
   const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(); s.buffer=NB; f.type="bandpass"; f.frequency.value=1400; f.Q.value=.9;
   g.gain.setValueAtTime(vol||.9,t); g.gain.exponentialRampToValueAtTime(.001,t+.16); s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t+.2); }
 
+// End of game: happy jingle or sad trombone. Play again: a quick rising whoosh
+function winSound(){ const a=ac(); if(!a) return; const t=a.currentTime+.02;
+  [[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.36]].forEach(([f,d])=>{ tone(f,.22,"square",.07,t+d); tone(f*2,.18,"sine",.05,t+d); });
+  [523.25,659.25,783.99,1046.5].forEach(f=>tone(f,.9,"triangle",.07,t+.52));
+  for(let i=0;i<8;i++) tone(2400+Math.random()*2600,.16,"sine",.04,t+.6+i*.06); }
+function loseSound(){ const a=ac(); if(!a) return; const t=a.currentTime+.02;
+  [[392,0,.28],[369.99,.3,.28],[349.23,.6,.28],[329.63,.9,.9]].forEach(([f,d,l])=>{ const o=a.createOscillator(), g=a.createGain(), lp=a.createBiquadFilter();
+    lp.type="lowpass"; lp.frequency.value=1100; o.type="sawtooth"; o.frequency.setValueAtTime(f,t+d); if(l>.5) o.frequency.linearRampToValueAtTime(f*.94,t+d+l);
+    g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(.12,t+d+.03); g.gain.setValueAtTime(.12,t+d+l-.08); g.gain.exponentialRampToValueAtTime(.0001,t+d+l);
+    o.connect(lp); lp.connect(g); g.connect(a.destination); o.start(t+d); o.stop(t+d+l+.05); }); }
+function againSound(){ const a=ac(); if(!a) return; const t=a.currentTime;
+  const o=a.createOscillator(), g=a.createGain(); o.type="triangle"; o.frequency.setValueAtTime(300,t); o.frequency.exponentialRampToValueAtTime(1400,t+.22);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.16,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+.28); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+.3);
+  tone(1568,.25,"sine",.1,t+.24); tone(2093,.3,"sine",.08,t+.3); }
+function endSound(win){ later(()=>win?winSound():loseSound(),350); }
+body.addEventListener("click",e=>{ const b=e.target.closest(".g-btn"); if(b && /again/i.test(b.textContent)) againSound(); },true);
+
 // Venues with photos (used by two games)
 const VP=Object.keys(VPHOTOS).filter(k=>V[k]).map(k=>({k, n:V[k].n.split(" — ")[0], img:VPHOTOS[k]}));
 
@@ -2071,7 +2116,7 @@ const SIMON={title:"Copy the choreography", start(){
   pads.forEach(p=>p.onpointerdown=()=>{ if(!on) return; const i=+p.dataset.i; flash(i);
     if(i!==seq[idx]){ on=false; horn(); tick([40,40,40]); const r=seq.length-1;
       const nb=setBest("simon",r); body.querySelector("#sm-b").textContent=getBest("simon");
-      msg.textContent=`Out of step! You remembered ${r} move${r===1?"":"s"}.${nb&&r?" New best!":""}`; go.textContent="Play again"; go.hidden=false; return; }
+      msg.textContent=`Out of step! You remembered ${r} move${r===1?"":"s"}.${nb&&r?" New best!":""}`; endSound(nb&&r>0 || r>=6); go.textContent="Play again"; go.hidden=false; return; }
     if(++idx===seq.length){ on=false; later(()=>sparkle(.1),250); msg.textContent="Nice! Next round…"; later(next,800); } });
 }};
 
@@ -2102,7 +2147,7 @@ const COMPAS={title:"Flamenco compás", start(){
     const max=ACC.length*(CYC-1)*3, pc=Math.max(0,Math.round((pts-offs)/max*100)); const nb=setBest("compas",pc);
     body.querySelector("#cp-b").textContent=getBest("compas");
     const hits=Object.keys(hit).length, miss=ACC.length*(CYC-1)-hits;
-    msg.textContent=`${pc}% in compás. ${hits} claps on the beat, ${miss} missed, ${offs} off the beat.${nb&&pc?" New best!":""}`; fb.textContent=pc>=80?"¡Olé! 💃":pc>=50?"¡Bien!":"Keep practising"; go.textContent="Play again"; go.hidden=false; }
+    msg.textContent=`${pc}% in compás. ${hits} claps on the beat, ${miss} missed, ${offs} off the beat.${nb&&pc?" New best!":""}`; fb.textContent=pc>=80?"¡Olé! 💃":pc>=50?"¡Bien!":"Keep practising"; endSound(pc>=50); go.textContent="Play again"; go.hidden=false; }
   body.querySelector("#cp-clap").onpointerdown=e=>{ e.preventDefault(); ac(); clap(0,.7); tick(10);
     if(!running) return; const tt=clock(), k=Math.round((tt-t0)/BEAT), dt=Math.abs(tt-(t0+k*BEAT));
     if(k<scoredFrom||k>=total) return;
@@ -2130,7 +2175,7 @@ const MEMORY={title:"Trencadís memory", start(){
     if(open.length<2) return; moves++; body.querySelector("#mm-m").textContent=moves; const [a,b]=open; open=[];
     if(a.dataset.k===b.dataset.k){ later(()=>{ a.classList.add("done"); b.classList.add("done"); sparkle(); done++;
         if(done===6){ const s=Math.round((Date.now()-t0)/1000), nb=setBest("memory",moves,true); body.querySelector("#mm-b").textContent=getBest("memory");
-          body.querySelector("#mm-msg").textContent=`All pairs found in ${moves} moves and ${s} seconds.${nb?" New best!":""}`; const g=body.querySelector("#mm-go"); g.hidden=false; g.onclick=()=>MEMORY.start(); } },350); }
+          body.querySelector("#mm-msg").textContent=`All pairs found in ${moves} moves and ${s} seconds.${nb?" New best!":""}`; endSound(true); const g=body.querySelector("#mm-go"); g.hidden=false; g.onclick=()=>MEMORY.start(); } },350); }
     else { lock=true; later(()=>{ a.classList.remove("up"); b.classList.remove("up"); lock=false; },850); } });
 }};
 
@@ -2155,7 +2200,7 @@ const QUIZ={title:"Which venue is this?", start(){
     else { horn(); msg.textContent= b?`It's ${q.n}.`:`Time's up! It's ${q.n}.`; tick([30,30,30]); }
     body.querySelector("#qz-s").textContent=score;
     later(()=>{ if(++r<R) round(); else { const nb=setBest("quiz",score); body.querySelector("#qz-b").textContent=getBest("quiz");
-      msg.textContent=`You scored ${score} out of ${R*100}.${nb&&score?" New best!":""}`; opts.innerHTML=""; const g=body.querySelector("#qz-go"); g.hidden=false; g.onclick=()=>QUIZ.start(); } },1700); }
+      msg.textContent=`You scored ${score} out of ${R*100}.${nb&&score?" New best!":""}`; endSound(score>=R*50); opts.style.visibility="hidden"; const g=body.querySelector("#qz-go"); g.hidden=false; g.onclick=()=>QUIZ.start(); } },1700); }
   round();
 }};
 
@@ -2187,6 +2232,7 @@ const TRIVIA={title:"Artists trivia", start(){
     <div class="tv-q" id="tv-q"></div><div class="qz-opts" id="tv-opts"></div><div class="tv-who" id="tv-who"></div>
     <div class="g-score">Question <b id="tv-r">1</b>/${R} · Score <b id="tv-s">0</b> · Best <b id="tv-b">${getBest("trivia")}</b></div><button class="g-btn" id="tv-go" hidden>Play again</button>`;
   const qEl=body.querySelector("#tv-q"), opts=body.querySelector("#tv-opts"), who=body.querySelector("#tv-who"), msg=body.querySelector("#tv-msg");
+  qEl.style.minHeight="235px";
   function round(){ answered=false; who.innerHTML=""; const q=qs[r]; body.querySelector("#tv-r").textContent=r+1;
     qEl.innerHTML=(q[3]?`<img src="${q[3]}" alt="">`:"")+`<b>${q[0]}</b>`;
     const wrong=q[2]||shuffle(ARTISTS.map(a=>a.name).filter(n=>n!==q[1])).slice(0,3);
@@ -2199,19 +2245,21 @@ const TRIVIA={title:"Artists trivia", start(){
     const a=ARTISTS.find(x=>x.name===q[1]); if(a && a.img && !q[3]) who.innerHTML=`<img src="${a.img}" alt=""><span>${a.name}<small>${a.role}</small></span>`;
     body.querySelector("#tv-s").textContent=score;
     later(()=>{ if(++r<R) round(); else { const nb=setBest("trivia",score); body.querySelector("#tv-b").textContent=getBest("trivia");
-      qEl.innerHTML=""; opts.innerHTML=""; who.innerHTML=""; msg.textContent=`You scored ${score}.${nb&&score?" New best!":""} Read up on everyone in the Artists tab.`;
+      qEl.style.visibility=opts.style.visibility="hidden"; who.innerHTML=""; msg.textContent=`You scored ${score}.${nb&&score?" New best!":""} Read up on everyone in the Artists tab.`; endSound(score>=R*50);
       const g=body.querySelector("#tv-go"); g.hidden=false; g.onclick=()=>TRIVIA.start(); } },2000); }
   round();
 }};
 
 // Generic multiple-choice game: items [{q, a, o:[wrong…], img, note}]
 function mcGame(key,title,intro,items,R,optsFn){ const G={title, start(){
-  const qs=shuffle(items).slice(0,Math.min(R,items.length)); let r=0, score=0, streak=0, answered=false;
+  const qs=key==="gaudi" ? shuffle([...shuffle(items.filter(x=>x.img)).slice(0,7),...shuffle(items.filter(x=>!x.img)).slice(0,Math.max(0,R-7))]) : shuffle(items).slice(0,Math.min(R,items.length)); let r=0, score=0, streak=0, answered=false;
   body.innerHTML=`<p class="g-msg" id="mc-msg">${intro}</p><div class="tv-q" id="mc-q"></div><div class="qz-opts" id="mc-opts"></div><div class="mc-note" id="mc-note"></div>
     <div class="g-score">Question <b id="mc-r">1</b>/${qs.length} · Score <b id="mc-s">0</b> · Best <b id="mc-b">${getBest(key)}</b></div><button class="g-btn" id="mc-next" hidden>Next →</button><button class="g-btn" id="mc-go" hidden>Play again</button>`;
   const qEl=body.querySelector("#mc-q"), opts=body.querySelector("#mc-opts"), note=body.querySelector("#mc-note"), msg=body.querySelector("#mc-msg"), nx=body.querySelector("#mc-next");
+  qEl.style.minHeight=items.some(x=>x.img)?"275px":"74px"; opts.style.minHeight=(optsFn?60:4*48+3*8)+"px";
   function round(){ answered=false; note.textContent=""; nx.hidden=true; const q=qs[r]; body.querySelector("#mc-r").textContent=r+1;
-    qEl.innerHTML=(q.img?`<img class="mc-img" src="${q.img}" alt="">`:"")+`<b>${q.q}</b>`;
+    const im=Array.isArray(q.img)?q.img[Math.random()*q.img.length|0]:q.img;
+    qEl.innerHTML=(im?`<img class="mc-img" src="${im}" alt="">`:"")+`<b>${q.q}</b>`;
     const o=optsFn?optsFn(q):shuffle([q.a,...shuffle(q.o).slice(0,3)]);
     opts.innerHTML=o.map(x=>`<button class="qz-opt${o.length===2?" tf":""}" data-o="${x.replace(/"/g,"&quot;")}">${x}</button>`).join("");
     opts.className="qz-opts"+(o.length===2?" two":""); opts.querySelectorAll(".qz-opt").forEach(b=>b.onclick=()=>answer(b)); }
@@ -2222,7 +2270,7 @@ function mcGame(key,title,intro,items,R,optsFn){ const G={title, start(){
     body.querySelector("#mc-s").textContent=score;
     if(q.note){ note.textContent=q.note; nx.hidden=false; nx.onclick=next; } else later(next,1700); }
   function next(){ if(++r<qs.length) return round(); const nb=setBest(key,score); body.querySelector("#mc-b").textContent=getBest(key);
-    qEl.innerHTML=""; opts.innerHTML=""; note.textContent=""; nx.hidden=true; msg.textContent=`You scored ${score}.${nb&&score?" New best!":""}`;
+    qEl.style.visibility=opts.style.visibility="hidden"; note.textContent=""; nx.hidden=true; msg.textContent=`You scored ${score}.${nb&&score?" New best!":""}`; endSound(score>=qs.length*50);
     const g=body.querySelector("#mc-go"); g.hidden=false; g.onclick=()=>G.start(); }
   round(); }}; return G; }
 
@@ -2269,7 +2317,7 @@ const TIMELINE={title:"Program timeline", start(){
     msg.textContent= right===5?`Perfect order! +${p}`:`${right} of 5 in the right place. +${p}`; right===5?sparkle():horn();
     note.textContent="Now in the real order, with dates."; nx.hidden=false; nx.textContent= r+1<R?"Next →":"See score";
     nx.onclick=()=>{ if(++r<R) return round(); const nb=setBest("timeline",score); body.querySelector("#tl-b").textContent=getBest("timeline");
-      list.innerHTML=""; note.textContent=""; nx.hidden=true; msg.textContent=`You scored ${score} out of ${R*300}.${nb&&score?" New best!":""}`; const g=body.querySelector("#tl-go"); g.hidden=false; g.onclick=()=>TIMELINE.start(); }; }
+      list.style.visibility="hidden"; note.textContent=""; nx.hidden=true; msg.textContent=`You scored ${score} out of ${R*300}.${nb&&score?" New best!":""}`; endSound(score>=R*150); const g=body.querySelector("#tl-go"); g.hidden=false; g.onclick=()=>TIMELINE.start(); }; }
   round();
 }};
 
@@ -2279,14 +2327,19 @@ const GAUDI=[
   ["Casa Batlló",1,"Gaudí remodelled it in 1904–1906. You visit it too.","img/v-batllo.jpg"],
   ["The Sagrada Família",1,"Gaudí worked on it from 1883 until his death in 1926. It's still being built."],
   ["Park Güell",1,"Gaudí, 1900–1914, originally planned as a garden city."],
-  ["Palau Güell, just off La Rambla",1,"One of Gaudí's early works, a few minutes' walk from Yugo."],
-  ["Casa Vicens",1,"Gaudí's first important house, in Gràcia (1883–1885)."],
-  ["Palau de la Música Catalana",0,"By Lluís Domènech i Montaner, another star of Catalan Modernisme."],
-  ["Hospital de Sant Pau",0,"Also by Domènech i Montaner."],
-  ["Casa Amatller, next door to Casa Batlló",0,"By Josep Puig i Cadafalch."],
-  ["Casa de les Punxes",0,"By Josep Puig i Cadafalch, who loved Gothic-style turrets."],
+  ["Palau Güell, just off La Rambla",1,"One of Gaudí's early works (1886–1890), a few minutes' walk from Yugo.","img/g-palauguell.jpg"],
+  ["Casa Vicens",1,"Gaudí's first important house, in Gràcia (1883–1885).",["img/g-vicens.jpg","img/g-vicens-garden.jpg"]],
+  ["The smoking room at Casa Vicens",1,"Gaudí, 1883–1885. Its ceiling and tiles show his early love of Islamic-inspired design.","img/g-vicens-in.jpg"],
+  ["Palau de la Música Catalana",0,"By Lluís Domènech i Montaner, another star of Catalan Modernisme.","img/g-palaumusica.jpg"],
+  ["Hospital de Sant Pau",0,"Also by Domènech i Montaner (1902–1930).","img/g-santpau.jpg"],
+  ["A hospital ward at Sant Pau",0,"Domènech i Montaner designed the whole Sant Pau complex, including these tiled wards.","img/g-santpau-in.jpg"],
+  ["Casa Amatller, next door to Casa Batlló",0,"By Josep Puig i Cadafalch.","img/g-amatller.jpg"],
+  ["Casa de les Punxes",0,"By Josep Puig i Cadafalch, who loved Gothic-style turrets.","img/g-punxes.jpg"],
+  ["Barcelona Cathedral",0,"Mostly Gothic, 13th–15th centuries. The façade is neo-Gothic, finished in 1913.","img/g-catedral.jpg"],
+  ["The Tibidabo church (Sagrat Cor)",0,"By Enric Sagnier, built 1902–1961 on top of the hill above the city.","img/g-tibidabo.jpg"],
+  ["Camp Nou, FC Barcelona's stadium",0,"Opened in 1957, designed by Francesc Mitjans and Josep Soteras.","img/g-campnou.jpg"],
   ["The Barcelona Pavilion",0,"By Ludwig Mies van der Rohe, for the 1929 International Exposition."],
-  ["Torre Glòries (the 'bullet' tower)",0,"By Jean Nouvel, finished in 2005."],
+  ["Torre Glòries (the 'bullet' tower)",0,"By Jean Nouvel, finished in 2005.","img/g-glories.jpg"],
   ["MACBA",0,"The museum building is by Richard Meier (1995).","img/v-macba.jpg"],
   ["Museu Tàpies building",0,"Built by Domènech i Montaner as a publishing house; the wire sculpture on top is by Tàpies.","img/v-tapies.jpg"],
   ["Fundació Joan Miró",0,"By Josep Lluís Sert, a friend of Miró."],
@@ -2321,7 +2374,8 @@ const VOCAB=mcGame("vocab","Dance & art vocabulary","Words you'll hear from the 
   VOC.map(([t,d])=>Math.random()<.6 ? {q:t, a:d, o:VOC.filter(x=>x[1]!==d).map(x=>x[1])} : {q:d, a:t, o:VOC.filter(x=>x[0]!==t).map(x=>x[0])}),8);
 
 const GAMES=[SIMON,COMPAS,MEMORY,QUIZ,TRIVIA,CATALAN,METROG,TIMELINE,GAUDIG,MANNERSG,VOCAB];
-function play(g){ clearAll(); cur=g; ttl.textContent=g.title; body.scrollTop=0; g.start(); }
+function play(g){ clearAll(); cur=g; ttl.textContent=g.title; body.scrollTop=0; body.style.paddingTop=""; g.start();
+  const free=body.clientHeight-body.scrollHeight; if(free>0) body.style.paddingTop=(16+free/2)+"px"; }
 function nextGame(){ if(!bag.length){ bag=shuffle(GAMES); if(bag[0]===cur && bag.length>1) bag.push(bag.shift()); } play(bag.shift()); }
 function startGames(){ box.hidden=false; document.body.classList.add("g-open"); tick([10,30,10]); nextGame(); }
 // Fanfare for GAME TIME: brassy "ta-ta-ta TAAA" then a bright held chord
@@ -2579,6 +2633,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
   .sb-r b{display:block;font-size:15px}
   .sb-r small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
   .sb-r mark{background:var(--accent-soft);color:inherit;border-radius:3px}
+  .sb-clr{float:right;border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;padding:0}
   .sb-none{color:var(--muted);text-align:center;padding:22px 10px;font-size:14px}
   /* Floating pills: pin to the small viewport so they don't jump when Safari's toolbar appears or hides */
   @supports (height:100svh){ #srch,#help,#totop{bottom:auto;top:calc(100svh - 52px - env(safe-area-inset-bottom))} }
@@ -2630,9 +2685,14 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
   function hl(s,words){ let h=esc(s); words.forEach(w=>{ if(w.length<2) return;
     const n=norm(h), i=n.indexOf(w); if(i>=0) h=h.slice(0,i)+"<mark>"+h.slice(i,i+w.length)+"</mark>"+h.slice(i+w.length); }); return h; }
   let hits=[];
+  // Recent searches (kept on this phone only)
+  const RK="srch-recent"; let recent=[]; try{ recent=JSON.parse(localStorage.getItem(RK)||"[]"); }catch(_){}
+  function remember(){ const v=q.value.trim(); if(v.length<2) return; recent=[v,...recent.filter(x=>norm(x)!==norm(v))].slice(0,6); try{ localStorage.setItem(RK,JSON.stringify(recent)); }catch(_){} }
   function run(){
     const words=norm(q.value).split(/\s+/).filter(Boolean);
-    if(!words.length){ res.innerHTML=`<div class="sb-none">Try “Gaudí”, “Caldera”, “pharmacy”, “metro” or “thank you”.</div>`; hits=[]; return; }
+    if(!words.length){ hits=[];
+      res.innerHTML=(recent.length?`<h5>Recent searches <button class="sb-clr" type="button">Clear</button></h5>`+recent.map((r,i)=>`<button class="sb-r sb-rec" type="button" data-q="${i}"><b>🕘 ${esc(r)}</b></button>`).join(""):"")
+        +`<div class="sb-none">Try “Gaudí”, “Caldera”, “pharmacy”, “metro” or “thank you”.</div>`; return; }
     hits=IDX.filter(r=>words.every(w=>r.k.includes(w))).map(r=>({r,sc:words.every(w=>norm(r.t).includes(w))?0:1})).sort((a,b)=>a.sc-b.sc).map(x=>x.r).slice(0,40);
     if(!hits.length){ res.innerHTML=`<div class="sb-none">Nothing found for “${esc(q.value)}”.</div>`; return; }
     const order=["Schedule","Artists","Venues","Info","City","Phrases"]; let h="";
@@ -2640,14 +2700,16 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
       h+=`<h5>${g}</h5>`+gs.map(r=>`<button class="sb-r" type="button" data-i="${hits.indexOf(r)}"><b>${hl(r.t,words)}</b>${r.s?`<small>${hl(r.s,words)}</small>`:""}</button>`).join(""); });
     res.innerHTML=h;
   }
-  function open(){ box.hidden=false; q.focus(); IDX=IDX||build(); document.documentElement.style.overflow="hidden"; run(); haptic(8); }
-  function close(){ box.hidden=true; document.documentElement.style.overflow=""; q.blur(); }
+  function open(){ q.value=""; box.hidden=false; q.focus(); IDX=IDX||build(); document.documentElement.style.overflow="hidden"; run(); haptic(8); }
+  function close(){ box.hidden=true; document.documentElement.style.overflow=""; q.blur(); q.value=""; }
   document.getElementById("srch").onclick=open;
   document.getElementById("sx").onclick=close;
   box.addEventListener("click",e=>{ if(e.target===box){ close(); return; }
-    const b=e.target.closest(".sb-r"); if(!b) return; const r=hits[+b.dataset.i]; close(); if(r) r.go(); });
+    if(e.target.closest(".sb-clr")){ recent=[]; try{ localStorage.removeItem(RK); }catch(_){} run(); q.focus(); return; }
+    const rc=e.target.closest(".sb-rec"); if(rc){ q.value=recent[+rc.dataset.q]||""; run(); q.focus(); return; }
+    const b=e.target.closest(".sb-r"); if(!b) return; const r=hits[+b.dataset.i]; remember(); close(); if(r) r.go(); });
   q.addEventListener("input",run);
-  q.addEventListener("keydown",e=>{ if(e.key==="Enter" && hits[0]){ e.preventDefault(); const r=hits[0]; close(); r.go(); } });
+  q.addEventListener("keydown",e=>{ if(e.key==="Enter" && hits[0]){ e.preventDefault(); const r=hits[0]; remember(); close(); r.go(); } });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !box.hidden) close(); });
 })();
 </script>
