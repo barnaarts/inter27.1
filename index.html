@@ -2699,7 +2699,12 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
     res.innerHTML=h;
   }
   function open(){ q.value=""; box.hidden=false; q.focus(); IDX=IDX||build(); document.documentElement.style.overflow="hidden"; run(); haptic(8); }
-  function close(){ box.hidden=true; document.documentElement.style.overflow=""; q.blur(); q.value=""; }
+  // iOS keeps the screen shifted after the keyboard closes, which lifts the bottom buttons: reset it once the keyboard is gone
+  function unstick(){ window.scrollTo(window.scrollX, window.scrollY);
+    ["srch","help","totop"].forEach(id=>{ const e=document.getElementById(id); if(!e) return; const d=e.style.display; e.style.display="none"; void e.offsetHeight; e.style.display=d; }); }
+  function close(){ q.blur(); box.hidden=true; document.documentElement.style.overflow=""; q.value="";
+    [80,300,650,1100].forEach(t=>setTimeout(unstick,t));
+    const vv=window.visualViewport; if(vv){ const h=()=>{ if(vv.height>=innerHeight-2){ unstick(); vv.removeEventListener("resize",h); } }; vv.addEventListener("resize",h); setTimeout(()=>vv.removeEventListener("resize",h),3000); } }
   document.getElementById("srch").onclick=open;
   document.getElementById("sx").onclick=close;
   box.addEventListener("click",e=>{ if(e.target===box){ close(); return; }
