@@ -502,6 +502,8 @@
   #sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #sbar{background:var(--hd)} }
   header.stuck{background:transparent}
+  #sbar{opacity:0;transition:opacity .3s ease}
+  #sbar.on{opacity:1}
   body.g-open #sbar{display:none}
   /* No double-tap zoom (pinch zoom still works) */
   html,body{touch-action:manipulation}
@@ -1884,15 +1886,15 @@ function setupReveal(){
 (function(){ let ticking=false;
   const upd=()=>{ ticking=false; const tp=document.getElementById("satp"), st=tp?tp.offsetHeight:0;
     document.querySelectorAll(".logoband .wm,.logoband .lb-sub").forEach(el=>{ const r=el.getBoundingClientRect(), base=el.classList.contains("lb-sub")?.9:1;
-      const t=Math.min(1,Math.max(0,(st+10-r.top)/(r.height*0.9+10)));
-      el.style.opacity = t? (base*(1-t)).toFixed(3) : ""; el.style.filter = t? `blur(${(t*12).toFixed(1)}px)` : "";
-      el.style.transform = t? `scale(${(1-t*.06).toFixed(3)})` : ""; }); };
+      // 0 when it reaches the clock area, 1 when it has left the top of the screen
+      const t=Math.min(1,Math.max(0,(st+12-r.top)/(st+12+r.height)));
+      el.style.opacity = t? (base*(1-t*.9)).toFixed(3) : ""; el.style.filter = t? `blur(${(t*9).toFixed(1)}px)` : ""; }); };
   addEventListener("scroll",()=>{ if(!ticking){ ticking=true; requestAnimationFrame(upd); } },{passive:true});
   addEventListener("resize",upd); addEventListener("hashchange",()=>setTimeout(upd,80)); setTimeout(upd,0); })();
 // Frost the header only once content is scrolling underneath it
 (function(){ const upd=()=>{ const hd=document.querySelector("header"), sb=document.getElementById("sbar"), tp=document.getElementById("satp"); if(!hd||!sb) return;
   const st=tp?tp.offsetHeight:0, r=hd.getBoundingClientRect(), stuck=r.top<=st+0.5 && scrollY>2;
-  hd.classList.toggle("stuck",stuck); sb.style.height = stuck ? r.bottom+"px" : ""; };
+  hd.classList.toggle("stuck",stuck); sb.classList.toggle("on",stuck); sb.style.height = stuck ? r.bottom+"px" : ""; };
   if(window.ResizeObserver) new ResizeObserver(upd).observe(document.querySelector("header"));
   addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); addEventListener("hashchange",()=>setTimeout(upd,60)); setTimeout(upd,0); })();
 function render(){
