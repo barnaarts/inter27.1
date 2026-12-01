@@ -2756,8 +2756,22 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
     vv.addEventListener("resize",chk); vv.addEventListener("scroll",chk); setTimeout(fin,700); }
   function reset(y){ const max=Math.max(0,R.scrollHeight-innerHeight); y=Math.min(Math.max(0,y),max); window.scrollTo(0,y+1); window.scrollTo(0,y); }
   function settle(){ refitViewport(); reset(window.scrollY); }
-  function close(then){ q.blur(); box.hidden=true; q.value=""; const y=y0; unlock();
-    kbGone(()=>{ refitViewport(); reset(y); if(then){ then(); setTimeout(settle,700); } else setTimeout(settle,250); }); }
+  // Close: keep the search screen up while the keyboard goes away, then (hidden behind it) jump the page to the very top —
+  // that forces iOS to line its screen back up — return to where you were, and only then reveal the page.
+  let closing=false;
+  function close(then){ if(closing) return; closing=true; q.blur(); const y=y0;
+    kbGone(()=>{ unlock(); window.scrollTo(0,0); refitViewport();
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ reset(y); box.hidden=true; q.value=""; closing=false;
+        if(then){ then(); setTimeout(settle,700); } else setTimeout(settle,250); vdiag(); })); }); }
+  // TEMPORARY: screen measurements for 10 s after a search, to diagnose the iOS keyboard shift
+  function vdiag(){ let d=document.getElementById("vdiag"); if(!d){ d=document.createElement("div"); d.id="vdiag";
+      d.style.cssText="position:fixed;left:50%;top:45%;transform:translateX(-50%);z-index:9999;pointer-events:none;background:rgba(0,0,0,.78);color:#fff;font:12px/1.45 ui-monospace,monospace;padding:8px 10px;border-radius:10px;white-space:pre";
+      document.body.appendChild(d); }
+    const pb=document.getElementById("srch"), hd=document.querySelector("header"), tp=document.getElementById("satp"); let n=0;
+    const tick=()=>{ const vv=window.visualViewport||{}; d.textContent=
+      `inner ${innerWidth}×${innerHeight}  client ${R.clientHeight}\nvv h ${Math.round(vv.height)} top ${Math.round(vv.offsetTop)} scale ${(vv.scale||1).toFixed(2)}\nscreen ${screen.height}  scrollY ${Math.round(scrollY)}\nsafeTop ${tp?tp.offsetHeight:"?"}  hdrTop ${hd?Math.round(hd.getBoundingClientRect().top):"?"}\nsearchBtn bottom ${pb?Math.round(pb.getBoundingClientRect().bottom):"?"}`;
+      if(++n<20) setTimeout(tick,500); else d.remove(); };
+    tick(); }
   document.getElementById("srch").onclick=open;
   document.getElementById("sx").onclick=()=>close();
   box.addEventListener("touchmove",e=>{ if(!e.target.closest(".sb-res")) e.preventDefault(); },{passive:false});
