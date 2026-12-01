@@ -1891,9 +1891,23 @@ function setupReveal(){
 }
 // iOS bug: after the keyboard closes, the screen area used for fixed elements can stay shorter than the screen
 // (bottom pills lifted and clipped). Re-applying the viewport tag makes iOS measure the screen again.
-function refitViewport(){ const m=document.querySelector('meta[name="viewport"]'); if(!m) return; const c=m.getAttribute("content");
-  m.setAttribute("content",c+", maximum-scale=1.0001"); requestAnimationFrame(()=>{ m.setAttribute("content",c); window.scrollTo(window.scrollX,window.scrollY+1); window.scrollTo(window.scrollX,window.scrollY-1); }); }
-addEventListener("focusout",e=>{ if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) [120,450,900].forEach(t=>setTimeout(refitViewport,t)); });
+// iOS (home-screen app) bug, measured: after the keyboard closes iOS drops the "draw under the clock" setting —
+// the app area shrinks by the clock height and the visible area is offset, so top bar and bottom pills shift.
+// Fix: switch viewport-fit=cover off and back on so iOS re-applies it. A watchdog repairs it whenever it's detected.
+function vpBroken(){ const vv=window.visualViewport; if(!vv) return false;
+  return Math.abs(document.documentElement.clientHeight-innerHeight)>2 || vv.offsetTop>2; }
+let refitBusy=false;
+function refitViewport(force){ const m=document.querySelector('meta[name="viewport"]'); if(!m||refitBusy) return;
+  const ae=document.activeElement; if(ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) return;
+  if(!force && !vpBroken()) return; refitBusy=true;
+  const c=m.getAttribute("content"), y=window.scrollY;
+  m.setAttribute("content",c.replace(/,\s*viewport-fit=cover/,"")+", maximum-scale=1");
+  setTimeout(()=>{ m.setAttribute("content",c); window.scrollTo(0,y);
+    setTimeout(()=>{ refitBusy=false; window.scrollTo(0,y); },120); },80); }
+addEventListener("focusout",e=>{ if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) [200,600,1200].forEach(t=>setTimeout(()=>refitViewport(),t)); });
+(function(){ let last=0; const chk=()=>{ const now=Date.now(); if(now-last<800) return; if(vpBroken()){ last=now; refitViewport(); } };
+  if(window.visualViewport){ visualViewport.addEventListener("resize",()=>setTimeout(chk,400)); visualViewport.addEventListener("scroll",()=>setTimeout(chk,400)); }
+  addEventListener("scroll",()=>setTimeout(chk,300),{passive:true}); setInterval(chk,2000); })();
 // Tab bar height → the logo band extends behind it, so at rest the frosted tab bar shows the same solid colour (nothing ever switches)
 (function(){ const hd=document.querySelector("header"); if(!hd) return; const set=()=>document.documentElement.style.setProperty("--hdh",hd.offsetHeight+"px");
   set(); if(window.ResizeObserver) new ResizeObserver(set).observe(hd); addEventListener("resize",set); })();
@@ -2755,14 +2769,14 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
     if(!vv || (vv.height>=innerHeight-2 && vv.offsetTop<1)) return setTimeout(fin,30);
     vv.addEventListener("resize",chk); vv.addEventListener("scroll",chk); setTimeout(fin,700); }
   function reset(y){ const max=Math.max(0,R.scrollHeight-innerHeight); y=Math.min(Math.max(0,y),max); window.scrollTo(0,y+1); window.scrollTo(0,y); }
-  function settle(){ refitViewport(); reset(window.scrollY); }
+  function settle(){ refitViewport(); }
   // Close: keep the search screen up while the keyboard goes away, then (hidden behind it) jump the page to the very top —
   // that forces iOS to line its screen back up — return to where you were, and only then reveal the page.
   let closing=false;
   function close(then){ if(closing) return; closing=true; q.blur(); const y=y0;
-    kbGone(()=>{ unlock(); window.scrollTo(0,0); refitViewport();
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{ reset(y); box.hidden=true; q.value=""; closing=false;
-        if(then){ then(); setTimeout(settle,700); } else setTimeout(settle,250); vdiag(); })); }); }
+    kbGone(()=>{ unlock(); window.scrollTo(0,0); refitViewport(true);
+      setTimeout(()=>{ reset(y); box.hidden=true; q.value=""; closing=false;
+        if(then){ then(); setTimeout(settle,700); } else setTimeout(settle,250); vdiag(); },260); }); }
   // TEMPORARY: screen measurements for 10 s after a search, to diagnose the iOS keyboard shift
   function vdiag(){ let d=document.getElementById("vdiag"); if(!d){ d=document.createElement("div"); d.id="vdiag";
       d.style.cssText="position:fixed;left:50%;top:45%;transform:translateX(-50%);z-index:9999;pointer-events:none;background:rgba(0,0,0,.78);color:#fff;font:12px/1.45 ui-monospace,monospace;padding:8px 10px;border-radius:10px;white-space:pre";
