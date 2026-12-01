@@ -1191,6 +1191,13 @@ const ARTISTS = [
 
 const PHOTOS = {"Ale": "img/a-ale.jpg", "Maria Sellarès": "img/a-maria-sellares.jpg", "Albert Quesada & Katie Vickers": "img/a-albert-quesada-katie-vickers.jpg", "Catalina Girona": "img/a-catalina-girona.jpg", "Darryl Eisden": "img/a-darryl-eisden.jpg", "Los Informalls": "img/a-los-informalls.jpg", "Joaqu\u00edn Jara": "img/a-joaquin-jara.jpg", "N\u00faria Guiu": "img/a-nuria-guiu.jpg", "Taller Estampa": "img/a-taller-estampa.jpg", "N\u00faria Andorr\u00e0": "img/a-nuria-andorra.jpg", "Frames Percussion": "img/a-frames-percussion.jpg", "Neil Lorenzo": "img/a-neil-lorenzo.jpg", "Betsy Towns": "img/a-betsy-towns.jpg", "Abigail G\u00f3mez": "img/a-abigail-gomez.jpg"};
 ARTISTS.forEach(a=>{ if(PHOTOS[a.name]) a.img = PHOTOS[a.name]; });
+// Order artist cards by when you first meet them (day, then start time); whole-program people go last
+(function(){ const first=a=>{ let b="9999";
+  (a.sess||[]).forEach(([d,l])=>{ const x=(S[d]||[]).filter(x=>x.ar===a.name||x.title.includes(l)||l.includes(x.title)).sort((p,q)=>(p.s||"99").localeCompare(q.s||"99"))[0]; const k=d+" "+((x&&x.s)||"99:99"); if(k<b) b=k; });
+  dates.forEach(d=>(S[d]||[]).forEach(x=>{ if(x.ar===a.name){ const k=d+" "+(x.s||"99:99"); if(k<b) b=k; } }));
+  return b; };
+  const K=new Map(ARTISTS.map((a,i)=>[a,first(a)+"|"+String(i).padStart(3,"0")]));
+  ARTISTS.sort((a,b)=>K.get(a).localeCompare(K.get(b))); })();
 
 function initials(n){ return n.split(/[ &·]+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)).slice(0,2).map(w=>w[0]).join(""); }
 
@@ -2736,14 +2743,19 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
   // which shifts the top bar under the island and lifts the bottom buttons. Save the position, wait for the keyboard
   // to be fully gone, then put the page back with a real scroll (that is what makes iOS re-place the fixed bars).
   let y0=0;
-  function open(){ y0=window.scrollY; q.value=""; box.hidden=false; q.focus({preventScroll:true}); IDX=IDX||build(); run(); haptic(8); }
+  // Freeze the page under the search box so the keyboard can't scroll it out of place
+  const B=document.body, R=document.documentElement;
+  function lock(){ B.style.position="fixed"; B.style.top=(-y0)+"px"; B.style.left="0"; B.style.right="0"; B.style.width="100%"; }
+  function unlock(){ if(B.style.position!=="fixed") return; ["position","top","left","right","width"].forEach(k=>B.style[k]=""); window.scrollTo(0,y0); }
+  function open(){ y0=window.scrollY; lock(); q.value=""; box.hidden=false; q.focus({preventScroll:true}); IDX=IDX||build(); run(); haptic(8); }
   function kbGone(cb){ const vv=window.visualViewport; let done=false; const fin=()=>{ if(done) return; done=true; if(vv){ vv.removeEventListener("resize",chk); vv.removeEventListener("scroll",chk); } setTimeout(cb,60); };
     const chk=()=>{ if(vv.height>=innerHeight-2 && vv.offsetTop<1) fin(); };
     if(!vv || (vv.height>=innerHeight-2 && vv.offsetTop<1)) return setTimeout(fin,30);
     vv.addEventListener("resize",chk); vv.addEventListener("scroll",chk); setTimeout(fin,700); }
-  function reset(y){ window.scrollTo(0,y+1); window.scrollTo(0,y); }
-  function close(then){ q.blur(); box.hidden=true; q.value=""; const y=y0;
-    kbGone(()=>{ refitViewport(); reset(y); if(then) then(); else setTimeout(()=>reset(window.scrollY),250); }); }
+  function reset(y){ const max=Math.max(0,R.scrollHeight-innerHeight); y=Math.min(Math.max(0,y),max); window.scrollTo(0,y+1); window.scrollTo(0,y); }
+  function settle(){ refitViewport(); reset(window.scrollY); }
+  function close(then){ q.blur(); box.hidden=true; q.value=""; const y=y0; unlock();
+    kbGone(()=>{ refitViewport(); reset(y); if(then){ then(); setTimeout(settle,700); } else setTimeout(settle,250); }); }
   document.getElementById("srch").onclick=open;
   document.getElementById("sx").onclick=()=>close();
   box.addEventListener("touchmove",e=>{ if(!e.target.closest(".sb-res")) e.preventDefault(); },{passive:false});
