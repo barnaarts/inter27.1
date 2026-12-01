@@ -499,7 +499,7 @@
   .logoband{padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(6px + var(--hdh,0px));margin-bottom:calc(-1 * var(--hdh,0px))}
   header{top:env(safe-area-inset-top);transition:background-color .25s ease}
   #satp{position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
-  #sbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 34px);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}
+  #sbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 34px);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #sbar{background:var(--hd)} }
   header,header.stuck{background:transparent;transition:none}
 
@@ -1881,13 +1881,11 @@ function setupReveal(){
   },{rootMargin:"0px 0px -8% 0px",threshold:0.08});
   els.forEach(e=>revealObs.observe(e));
 }
-// Bottom pills: iOS can leave fixed elements offset after the keyboard closes; measure the real bottom edge and correct
-(function(){ const pr=document.createElement("div"); pr.style.cssText="position:fixed;left:0;bottom:0;width:1px;height:0;pointer-events:none;visibility:hidden"; document.body.appendChild(pr);
-  let tk=false; const fix=()=>{ tk=false; const vv=window.visualViewport; if(!vv) return; if(vv.height<innerHeight*.75) return; // keyboard open: leave it
-    const d=Math.round((vv.offsetTop+vv.height)-pr.getBoundingClientRect().top); document.documentElement.style.setProperty("--vvd",(Math.abs(d)>2?d:0)+"px"); };
-  const q=()=>{ if(!tk){ tk=true; requestAnimationFrame(fix); } };
-  if(window.visualViewport){ visualViewport.addEventListener("resize",()=>{ q(); setTimeout(q,350); setTimeout(q,900); }); visualViewport.addEventListener("scroll",q); }
-  addEventListener("scroll",q,{passive:true}); addEventListener("focusout",()=>[100,400,800,1400].forEach(t=>setTimeout(q,t))); setTimeout(q,0); })();
+// iOS bug: after the keyboard closes, the screen area used for fixed elements can stay shorter than the screen
+// (bottom pills lifted and clipped). Re-applying the viewport tag makes iOS measure the screen again.
+function refitViewport(){ const m=document.querySelector('meta[name="viewport"]'); if(!m) return; const c=m.getAttribute("content");
+  m.setAttribute("content",c+", maximum-scale=1.0001"); requestAnimationFrame(()=>{ m.setAttribute("content",c); window.scrollTo(window.scrollX,window.scrollY+1); window.scrollTo(window.scrollX,window.scrollY-1); }); }
+addEventListener("focusout",e=>{ if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) [120,450,900].forEach(t=>setTimeout(refitViewport,t)); });
 // Tab bar height → the logo band extends behind it, so at rest the frosted tab bar shows the same solid colour (nothing ever switches)
 (function(){ const hd=document.querySelector("header"); if(!hd) return; const set=()=>document.documentElement.style.setProperty("--hdh",hd.offsetHeight+"px");
   set(); if(window.ResizeObserver) new ResizeObserver(set).observe(hd); addEventListener("resize",set); })();
@@ -2655,7 +2653,6 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
   body.g-open #srch{display:none}
   #sbox{position:fixed;inset:0;z-index:60;background:rgba(21,5,5,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;animation:dimIn .2s ease both}
   #sbox[hidden]{display:none}
-  #srch,#help,#totop{translate:0 var(--vvd,0px)}
   #sbox,.sb-res{overscroll-behavior:contain}
   .sb-in{width:100%;max-width:560px;max-height:100%;display:flex;flex-direction:column;background:var(--card);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:hidden;animation:rise .25s ease}
   .sb-top{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
@@ -2746,7 +2743,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
     vv.addEventListener("resize",chk); vv.addEventListener("scroll",chk); setTimeout(fin,700); }
   function reset(y){ window.scrollTo(0,y+1); window.scrollTo(0,y); }
   function close(then){ q.blur(); box.hidden=true; q.value=""; const y=y0;
-    kbGone(()=>{ reset(y); if(then) then(); else setTimeout(()=>reset(window.scrollY),250); }); }
+    kbGone(()=>{ refitViewport(); reset(y); if(then) then(); else setTimeout(()=>reset(window.scrollY),250); }); }
   document.getElementById("srch").onclick=open;
   document.getElementById("sx").onclick=()=>close();
   box.addEventListener("touchmove",e=>{ if(!e.target.closest(".sb-res")) e.preventDefault(); },{passive:false});
