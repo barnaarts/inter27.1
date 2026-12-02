@@ -200,15 +200,6 @@ LOCATION:Sala Reflexió (within Pompeu Fabra University)\, Universitat Pomp
 DESCRIPTION:Latest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
-UID:inter27-2027-01-12-3@barnaarts.com
-DTSTAMP:20261126T140823Z
-DTSTART:20270112T180000Z
-DTEND:20270112T190000Z
-SUMMARY:Video Tuesday (optional)
-LOCATION:Arts Santa Mònica\, La Rambla 7\, Barcelona
-DESCRIPTION:Latest times and changes are in the program app.
-END:VEVENT
-BEGIN:VEVENT
 UID:inter27-2027-01-12-4@barnaarts.com
 DTSTAMP:20261126T140823Z
 DTSTART:20270112T180000Z
@@ -249,7 +240,7 @@ UID:inter27-2027-01-13-3@barnaarts.com
 DTSTAMP:20261126T140823Z
 DTSTART:20270113T180000Z
 DTEND:20270113T190000Z
-SUMMARY:Sound & body Wednesday
+SUMMARY:Sound & body Wednesday: Ani in the Hall
 LOCATION:Arts Santa Mònica\, La Rambla 7\, Barcelona
 DESCRIPTION:Latest times and changes are in the program app.
 END:VEVENT
