@@ -659,8 +659,8 @@ const V = {
              d:"A not-for-profit studio and artist-run gallery in the Raval, opened in 2024, supporting emerging and underrepresented artists. First stop and meeting point of Darryl Eisden's tour. Metro Liceu (L3)."},
   taller46: {n:"Taller 46 Barcelona", ig:"studio46barcelona", a:"Taller 46, Av. de la República Argentina 46, Barcelona",
              d:"A historic printmaking atelier and private gallery in Gràcia, founded in 1974 by master printmaker Joan Barbarà, who printed with Miró, Picasso, Dalí and Tàpies. Metro Vallcarca (L3), 3 min walk."},
-  neil:     {n:"Neil Lorenzo's studio", w:"https://www.neil-lorenzo.com", a:"Arc de Triomf, Barcelona",
-             d:"The painter's studio near the Arc de Triomf. Exact address shared before the session."},
+  neil:     {n:"Neil Lorenzo's studio", w:"https://www.neil-lorenzo.com", a:"C/ Sardenya 100, 08018 Barcelona",
+             d:"The painter's studio at C/ Sardenya 100, 08018 Barcelona."},
   servei:   {n:"Servei Estació", w:"https://www.serveiestacio.com", a:"Servei Estació, C/ Aragó 270, Barcelona",
              d:"A big materials and hardware store, a favourite of Barcelona's artists and designers."},
   lliure:   {n:"Teatre Lliure Montjuïc — Sala Fabià Puigserver", w:"https://www.teatrelliure.com", a:"Teatre Lliure Montjuïc, Pg. de Santa Madrona 40, Barcelona",
@@ -707,7 +707,7 @@ const S = {
   {s:"14:00",e:"17:00",title:"Arts studios tour & talk",who:"with Darryl Eisden · meet at Unmaking Art Studio, then metro L3 Liceu → Vallcarca to Taller 46",vs:["unmaking","taller46"],t:"outing",ar:"Darryl Eisden"},
   {s:"19:30",e:"20:30",title:"Flamenco at Las Brujas",who:"Live flamenco in a 17th-century cellar in the Gothic Quarter",v:"brujas",t:"perf",link:["Las Brujas","https://lasbrujasflamenco.com/"]}],
 "2027-01-12":[
-  {s:"10:00",e:"13:00",title:"Visual artists workshop",who:"Neil Lorenzo · at his studio near Arc de Triomf",v:"neil",t:"guest",ar:"Neil Lorenzo"},
+  {s:"10:00",e:"13:00",title:"Visual artists workshop",who:"Neil Lorenzo · at his studio, C/ Sardenya 100",v:"neil",t:"guest",ar:"Neil Lorenzo"},
   {s:"14:00",e:"15:00",title:"Museu Tàpies session: talk",who:"With Maria Sellarès (Museu Tàpies), while the museum is closed for works",v:"upf",t:"talk",ar:"Maria Sellarès",links:[["Texts (4)","https://museutapies.org/en/blog/lectures/"],["Video (1h)","https://www.youtube.com/watch?v=9Z2GhLfCpDE"]]},
   {s:"15:00",e:"17:00",title:"Workshop on Tàpies",who:"At Pompeu Fabra University, Ciutadella campus · exact room to be confirmed",v:"upfw",t:"workshop"},
   {s:"19:00",e:"20:00",title:"Experimental films screening",v:"yugo",t:"show",tbc:1}],
@@ -1172,7 +1172,7 @@ const ARTISTS = [
    site:"https://joaquinjara.net", ig:"joaquinjaraartist", more:[["Saatchi Art","https://www.saatchiart.com/joaquinjara"]],
    sess:[["2027-01-10","Talk at his studio"],["2027-01-11","Hands-on materials workshop"]]},
   {name:"Neil Lorenzo", role:"Painter", c:"#4b5563", pos:"center 8%",
-   bio:"A painter who builds his canvases in layers of spray, blocking, covering and sanding back, so images appear, vanish and come back. Faces turn into skies, landscapes swallow buildings: his work sits between control and collapse, plan and accident. You visit his studio near the Arc de Triomf for a hands-on session.",
+   bio:"A painter who builds his canvases in layers of spray, blocking, covering and sanding back, so images appear, vanish and come back. Faces turn into skies, landscapes swallow buildings: his work sits between control and collapse, plan and accident. You visit his studio on C/ Sardenya for a hands-on session.",
    site:"https://www.neil-lorenzo.com", ig:"neil.lorenzo",
    sess:[["2027-01-12","Visual artists workshop"]]},
   {name:"Núria Andorrà", role:"Percussionist, improviser, composer", c:"#2f6fdb",
@@ -1269,7 +1269,7 @@ const VPHOTOS = {"caldera": "img/v-caldera.jpg", "servei": "img/v-servei.jpg", "
 const VC = {
   yugo:[41.3773,2.1745], pedrera:[41.3953,2.1619], batllo:[41.3916,2.1649], brujas:[41.3806,2.1801],
   caldera:[41.3832,2.1322], santam:[41.3767,2.1761], visiva:[41.3783,2.1598], piconera:[41.3721,2.1617],
-  joaquin:[41.3796,2.1693], nuriaand:[41.3737,2.1590], neil:[41.3911,2.1806], auditori:[41.3984,2.1868], servei:[41.3928,2.1653], lliure:[41.3724,2.1587],
+  joaquin:[41.3796,2.1693], nuriaand:[41.3737,2.1590], neil:[41.3963,2.1831], auditori:[41.3984,2.1868], servei:[41.3928,2.1653], lliure:[41.3724,2.1587],
   mercat:[41.3718,2.1574], filmo:[41.3792,2.1697], tapies:[41.3915,2.1636], upf:[41.3901,2.1912], upfw:[41.3897,2.1916], macba:[41.3833,2.1668],
   unmaking:[41.3787,2.1734], taller46:[41.4112,2.1437]
 };
@@ -1396,7 +1396,7 @@ function drawVenuePins(fit){
 // ---------- Day route: step list + animated presentation ----------
 // Nearest metro station per venue (used for public-transport legs)
 const STN = {yugo:"Drassanes (L3)", caldera:"Les Corts (L3)", taller46:"Vallcarca (L3)", pedrera:"Diagonal (L3)", batllo:"Passeig de Gràcia (L3)",
-  tapies:"Passeig de Gràcia (L3)", servei:"Passeig de Gràcia (L3)", auditori:"Marina (L1)", neil:"Arc de Triomf (L1)", upf:"Ciutadella | Vila Olímpica (L4)", upfw:"Ciutadella | Vila Olímpica (L4)",
+  tapies:"Passeig de Gràcia (L3)", servei:"Passeig de Gràcia (L3)", auditori:"Marina (L1)", neil:"Marina (L1)", upf:"Ciutadella | Vila Olímpica (L4)", upfw:"Ciutadella | Vila Olímpica (L4)",
   brujas:"Jaume I (L4)", mercat:"Poble Sec (L3)", lliure:"Poble Sec (L3)", nuriaand:"Poble Sec (L3)", piconera:"Paral·lel (L2/L3)",
   visiva:"Poble Sec (L3) or Sant Antoni (L2)", macba:"Liceu (L3)", filmo:"Liceu (L3)", joaquin:"Liceu (L3)", unmaking:"Liceu (L3)", santam:"Drassanes (L3)"};
 const WALK_MAX = 25; // minutes; longer than this → public transport
