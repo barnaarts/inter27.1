@@ -588,10 +588,9 @@
   .routebar{transform:none!important;contain:none!important}
   .rpill .rp,.rpill .rs{border:0!important;box-shadow:inset 0 0 0 1px var(--accent)}
   .rpill .rs{padding-left:26px}
-  /* Route pill stays hidden until the page's entrance animation and fonts are done and it is snapped to a whole pixel, so its outline never shows thin or half-drawn */
-  .routebar{opacity:0}
-  .routebar.ready{opacity:1;transition:opacity .2s ease-out}
-  @media (prefers-reduced-motion: reduce){ .routebar.ready{transition:none} }
+  /* Route pill stays hidden until the page's entrance animation and fonts are done and it is snapped to a whole pixel, then appears at once (no fade: a fade draws it on a separate layer, which drops the top line) */
+  .routebar{visibility:hidden}
+  .routebar.ready{visibility:visible}
   /* Artist circles run edge to edge of the screen; first circle still lines up with the content */
   main .avrow{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50% + 2px);padding-right:calc(50vw - 50% + 2px);scroll-padding-inline:calc(50vw - 50% + 2px)}
 </style>
@@ -982,7 +981,8 @@ function snapRoute(){ const rb=document.querySelector("#main .routebar"); if(!rb
 function readyRoute(){ const rb=document.querySelector("#main .routebar"); if(!rb) return; const main=document.getElementById("main");
   const fonts=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
   const anim=()=>new Promise(r=>{ const a=main.getAnimations?main.getAnimations():[]; setTimeout(r,900); if(!a.length) return r(); Promise.all(a.map(x=>x.finished.catch(()=>{}))).then(r); });
-  fonts.then(anim).then(()=>requestAnimationFrame(()=>{ if(!rb.isConnected) return; snapRoute(); rb.classList.add("ready"); })); }
+  const splash=()=>new Promise(r=>{ const t0=Date.now(); (function w(){ if(!document.getElementById("splash")||Date.now()-t0>4000) return r(); setTimeout(w,50); })(); });
+  fonts.then(splash).then(anim).then(()=>requestAnimationFrame(()=>{ if(!rb.isConnected) return; snapRoute(); rb.classList.add("ready"); })); }
 addEventListener("resize",snapRoute); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(snapRoute);
 let navInit=false;
 function renderDays(){
