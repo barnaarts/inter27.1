@@ -35,8 +35,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-07-2@barnaarts.com
 DTSTAMP:20261126T140823Z
-DTSTART:20270107T180000Z
-DTEND:20270107T200000Z
+DTSTART:20270107T160000Z
+DTEND:20270107T180000Z
 SUMMARY:Welcome gathering & ice-breaker games
 LOCATION:Yugo Barcelona Port\, C/ Portal de Santa Madrona 28\, Barcelona
 DESCRIPTION:In a private room at Yugo\nLatest times and changes are in the 
