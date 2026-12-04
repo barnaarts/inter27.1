@@ -593,6 +593,29 @@
   .routebar.ready{visibility:visible}
   /* Artist circles run edge to edge of the screen; first circle still lines up with the content */
   main .avrow{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50% + 2px);padding-right:calc(50vw - 50% + 2px);scroll-padding-inline:calc(50vw - 50% + 2px)}
+  /* Overview: list / week grid toggle */
+  .ovmode{display:inline-flex;gap:0;margin:0 0 14px;border:1px solid var(--accent);border-radius:999px;overflow:hidden}
+  .ovmode button{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer}
+  .ovmode button.on{background:var(--accent);color:#fff}
+  .wkscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 calc(50% - 50vw) 18px;padding:2px calc(50vw - 50%) 8px;scrollbar-width:thin}
+  .wk{display:grid;grid-template-columns:30px repeat(7,minmax(108px,1fr));gap:4px;width:100%;min-width:830px;max-width:1100px;margin:0 auto}
+  .wkh{font-size:15px;font-weight:700;margin:0 0 6px}
+  .wkd{text-align:center;padding:6px 2px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;box-shadow:var(--soft-sh)}
+  .wkd b{display:block;font-size:17px}
+  .wkd small{text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .wkd.we{background:var(--we);color:var(--we-ink)} .wkd.we small{color:var(--we-ink)}
+  .wkd.today{box-shadow:0 0 0 2px var(--accent),var(--soft-sh)}
+  .wkl{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center}
+  .wkc{background:color-mix(in srgb,var(--card) 60%,transparent);border-radius:12px;padding:4px;display:flex;flex-direction:column;gap:4px;min-height:56px}
+  .wkc.none{background:transparent;border:1px dashed var(--soft-line)}
+  .wki{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-left:4px solid var(--c,var(--c-free));border-radius:8px;padding:5px 6px;font-size:12px;line-height:1.25;box-shadow:var(--soft-sh)}
+  .wki b{display:block;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .wki small{display:block;color:var(--muted);font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wki.opt{background:transparent;border:1.5px dashed var(--c,var(--c-free));box-shadow:none}
+  .wki.ext{opacity:.85}
+  .wkc.span{justify-content:center}
+  main.wide{max-width:1120px}
+  .wkhint{font-size:12px;color:var(--muted);margin:-8px 0 10px}
 </style>
 </head>
 <body>
@@ -1068,15 +1091,40 @@ function artistToday(a){
   return (S[now.date]||[]).some(x=>x.ar===a.name) || (a.sess||[]).some(([d])=>d===now.date);
 }
 
+let ovMode="list"; try{ ovMode=localStorage.getItem("ov-mode")||"list"; }catch(_){}
+document.addEventListener("click",e=>{ const b=e.target.closest(".ovmode button"); if(!b) return; ovMode=b.dataset.m; try{ localStorage.setItem("ov-mode",ovMode); }catch(_){} render(); });
+const slotOf = x => !x.s ? -1 : x.s<"13:00" ? 0 : x.s<"18:00" ? 1 : 2;
+function renderWeeks(){
+  const iso = dt => dt.toISOString().slice(0,10);
+  const first=new Date(dates[0]+"T12:00:00Z"); first.setUTCDate(first.getUTCDate()-((first.getUTCDay()+6)%7));
+  const last=new Date(dates[dates.length-1]+"T12:00:00Z");
+  const weeks=[]; for(let w=new Date(first); w<=last; w.setUTCDate(w.getUTCDate()+7)){ const wk=[]; for(let i=0;i<7;i++){ const d=new Date(w); d.setUTCDate(d.getUTCDate()+i); const k=iso(d); if(k>=dates[0]&&k<=dates[dates.length-1]) wk.push(k); } weeks.push(wk); }
+  const chip=(d,x)=>{ const v=x.v?V[x.v]:(x.vs?V[x.vs[0]]:null);
+    return `<a class="wki${x.opt?" opt":""}${x.ext?" ext":""}" style="--c:var(${COL[x.t]||"--c-free"})" href="#jan-${+d.slice(8)}-${S[d].indexOf(x)}"><b>${ico(x)} ${x.title}</b><small>${x.s?t12(x.s):"All day"}${v?" · "+v.n.split(" — ")[0].split(" (")[0]:""}</small>${x.opt?'<small>optional</small>':''}${x.tbc?'<small>TBC</small>':''}${x.ext&&!extOnly(d)?'<small>extension</small>':''}</a>`; };
+  const labels=["Morning","Afternoon","Evening"];
+  return `<p class="wkhint">Scroll sideways to see the whole week. Tap a session to open it.</p>` + weeks.map((wk,wi)=>{
+    let cells=`<div></div>`+wk.map(d=>{ const has=!!S[d];
+      return `<a class="wkd${isWeekend(d)?" we":""}${d===now.date?" today":""}"${has?` href="#jan-${+d.slice(8)}"`:""} style="grid-column:${wk.indexOf(d)+2};grid-row:1"><small>${fmt(d,{weekday:"short"})}</small><b>${+d.slice(8)}</b></a>`; }).join("");
+    labels.forEach((l,r)=>{ cells+=`<div class="wkl" style="grid-column:1;grid-row:${r+2}">${l}</div>`; });
+    wk.forEach((d,ci)=>{
+      const col=ci+2, items=S[d]?[...S[d]].sort((a,b)=>(a.s||"00:00").localeCompare(b.s||"00:00")):[];
+      if(!items.length){ cells+=`<div class="wkc none" style="grid-column:${col};grid-row:2 / span 3"></div>`; return; }
+      if(items.every(x=>!x.s)){ cells+=`<div class="wkc span" style="grid-column:${col};grid-row:2 / span 3">${items.map(x=>chip(d,x)).join("")}</div>`; return; }
+      [0,1,2].forEach(r=>{ const its=items.filter(x=>{ const s=slotOf(x); return s===r||(r===0&&s===-1); });
+        cells+=`<div class="wkc${its.length?"":" none"}" style="grid-column:${col};grid-row:${r+2}">${its.map(x=>chip(d,x)).join("")}</div>`; });
+    });
+    return `<div class="wkh">Week ${wi+1} · ${fmt(wk[0],{month:"short",day:"numeric"})} – ${fmt(wk[wk.length-1],{month:"short",day:"numeric"})}</div><div class="wkscroll"><div class="wk" style="grid-template-columns:30px repeat(${wk.length},minmax(112px,1fr));min-width:${30+wk.length*116}px">${cells}</div></div>`;
+  }).join("");
+}
 function renderOverview(){
   const cd = current||closestDay();
-  return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1 style="margin-bottom:0">All days</h1><a class="alink" style="margin:0;white-space:nowrap" href="#jan-${+cd.slice(8)}">← ${fmt(cd,{weekday:"short",month:"short",day:"numeric"})}</a></div><p class="sub" style="margin-top:6px">Tap a day or a session to open it.</p>${ovNote()}${ON_GH?`<div style="margin:-4px 0 14px"><a class="alink" style="margin:0" href="program.ics">📅 Add the program to your calendar</a><p class="who" style="font-size:12px;margin:6px 0 0">One-time copy: if times change, this app has the latest.</p></div>`:""}` + dates.map(d=>{
+  return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1 style="margin-bottom:0">All days</h1><a class="alink" style="margin:0;white-space:nowrap" href="#jan-${+cd.slice(8)}">← ${fmt(cd,{weekday:"short",month:"short",day:"numeric"})}</a></div><p class="sub" style="margin-top:6px">Tap a day or a session to open it.</p>${ovNote()}<div class="ovmode"><button data-m="list" class="${ovMode==="grid"?"":"on"}">List</button><button data-m="grid" class="${ovMode==="grid"?"on":""}">Week grid</button></div>${ON_GH?`<div style="margin:-4px 0 14px"><a class="alink" style="margin:0" href="program.ics">📅 Add the program to your calendar</a><p class="who" style="font-size:12px;margin:6px 0 0">One-time copy: if times change, this app has the latest.</p></div>`:""}` + (ovMode==="grid" ? renderWeeks() : dates.map(d=>{
     const items=[...S[d]].sort((a,b)=>(a.s||"00:00").localeCompare(b.s||"00:00"));
     const isNow = d===now.date;
     return `<div class="ov${isWeekend(d)?" we":""}${isNow?" today":""}"${isNow?' id="ov-now"':''}>
       <a class="ovd" href="#jan-${+d.slice(8)}">${fmt(d,{weekday:"short",month:"short",day:"numeric"})}${extOnly(d)?' <span class="tag ext">Extension</span>':''}${d===now.date?' <span class="tag now">Today</span>':''}</a>
       ${items.map(x=>`<a class="ovr" href="#jan-${+d.slice(8)}-${S[d].indexOf(x)}"><span class="ovt">${x.s?t12(x.s):"All day"}</span><span>${ico(x)} ${x.title}${x.opt?' <small>· optional</small>':''}${x.tbc?' <small>· TBC</small>':''}</span></a>`).join("")}
-    </div>`;}).join("");
+    </div>`;}).join(""));
 }
 
 // ---- Next up (during the program, on today's page)
@@ -1982,6 +2030,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.view===view||((view==="overview"||view==="today")&&t.dataset.view==="schedule")));
   renderDays();
   const main = document.getElementById("main");
+  main.classList.toggle("wide", view==="overview" && ovMode==="grid");
   main.classList.remove("slide-l","slide-r","xf"); main.style.transition="none"; main.style.transform=""; main.style.opacity=""; void main.offsetWidth; if(!peekLanded) main.classList.add(swipeDir? (swipeDir>0?"slide-l":"slide-r") : "xf"); swipeDir=0;
   main.innerHTML = (view==="today"?renderToday():view==="overview"?renderOverview():view==="info"?renderInfo():view==="artists"?renderArtists():view==="venues"?renderVenues():view==="nearby"?renderNearby():renderSchedule()) + (view==="today" ? "" : `<div class="foot">${countdownText()}Last updated ${UPDATED}</div>`);
   // Keep the logo hidden if it was already scrolled away
@@ -2118,7 +2167,7 @@ function pageHTML(h){
     main.style.transition=peek&&tr?tr:(tr||"none"); main.style.transform=dx?`translateX(${dx}px)`:""; main.style.opacity="";
     if(peek){ peek.style.transition=tr||"none"; peek.style.transform=`translateX(${pdir*W()+dx}px)`; }
   };
-  main.addEventListener("touchstart",e=>{ if(busy||e.touches.length>1||e.target.closest(".mapbox,.vmapwrap,.leaflet-container,.avrow")){x0=null;return;} x0=e.touches[0].clientX; y0=e.touches[0].clientY; lock=null; },{passive:true});
+  main.addEventListener("touchstart",e=>{ if(busy||e.touches.length>1||e.target.closest(".mapbox,.vmapwrap,.leaflet-container,.avrow,.wkscroll")){x0=null;return;} x0=e.touches[0].clientX; y0=e.touches[0].clientY; lock=null; },{passive:true});
   main.addEventListener("touchmove",e=>{
     if(x0===null) return;
     const mx=e.touches[0].clientX-x0, my=e.touches[0].clientY-y0;
