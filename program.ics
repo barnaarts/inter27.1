@@ -43,6 +43,14 @@ DESCRIPTION:In a private room at Yugo\nLatest times and changes are in the
  program app.
 END:VEVENT
 BEGIN:VEVENT
+UID:inter27-2027-01-07-su@barnaarts.com
+DTSTAMP:20261204T203510Z
+DTSTART:20270107T224500Z
+DTEND:20270107T234500Z
+SUMMARY:SU group lands at BCN
+DESCRIPTION:TAP Air Portugal from Washington (IAD) via Lisbon
+END:VEVENT
+BEGIN:VEVENT
 UID:inter27-2027-01-08-0@barnaarts.com
 DTSTAMP:20261126T140823Z
 DTSTART:20270108T090000Z
@@ -327,6 +335,14 @@ DTEND:20270117T120000Z
 SUMMARY:Free morning
 DESCRIPTION:Time to pack and relax\nLatest times and changes are in the pro
  gram app.
+END:VEVENT
+BEGIN:VEVENT
+UID:inter27-2027-01-17-su@barnaarts.com
+DTSTAMP:20261204T203510Z
+DTSTART:20270117T095500Z
+DTEND:20270117T105500Z
+SUMMARY:SU group flies home
+DESCRIPTION:TAP Air Portugal to Washington (IAD)
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-17-1@barnaarts.com
