@@ -649,11 +649,11 @@
   .fltab{border-collapse:separate;border-spacing:4px;width:100%;min-width:780px;max-width:1100px;margin:0 auto;font-size:13px;table-layout:fixed}
   .fltab col.cw{width:130px} .fltab col.cg{width:18px}
   .fltab th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:10px}
-  .fltab td{border-radius:12px;padding:8px 10px;vertical-align:top;line-height:1.3;border-left:4px solid var(--fc);background:color-mix(in srgb,var(--fc) 10%,var(--card));box-shadow:var(--soft-sh)}
+  .fltab td{border-radius:12px;padding:8px 10px;vertical-align:top;line-height:1.3;background:color-mix(in srgb,var(--fc) 10%,var(--card));box-shadow:var(--soft-sh)}
   .fltab .c1{--fc:#1f5fbf} .fltab .c2{--fc:#5aa7e6} .fltab .c3{--fc:#c2410c} .fltab .c4{--fc:#f0a030}
   @media (prefers-color-scheme: dark){ .fltab .c1{--fc:#5b8fe0} .fltab .c2{--fc:#8cc4f0} .fltab .c3{--fc:#ef7a45} .fltab .c4{--fc:#f5c060} }
   .fltab th.c1,.fltab th.c2,.fltab th.c3,.fltab th.c4{color:var(--fc);background:color-mix(in srgb,var(--fc) 12%,transparent)}
-  .fltab td.who{background:transparent;box-shadow:none;border-left:0;padding-left:2px}
+  .fltab td.who{background:transparent;box-shadow:none;padding-left:2px}
   .fltab td.who b{display:block;font-size:14px}
   .fltab td b.t{display:block;font-size:16px}
   .fltab td small{display:block;color:var(--muted);font-size:12px}
@@ -662,6 +662,7 @@
   .fltab td.gap::after,.fltab th.gap::after{content:"";position:absolute;left:50%;top:4px;bottom:4px;border-left:2px dashed var(--line)}
   .flleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:-4px 0 10px}
   .flleg b{color:var(--ink)}
+  .fltab th small{display:block;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;margin-top:2px}
   .ovbar:not(:has(.ovcal)){margin-bottom:14px}
   /* Morning / Afternoon / Evening labels stay pinned on the left while the week scrolls, frosted over the cards */
   .wk>.wkl,.wk>.wkcorner{position:sticky;left:0;z-index:3;margin-top:-4px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);writing-mode:horizontal-tb;transform:none}
@@ -1164,11 +1165,13 @@ const FL = [
   {who:"SU group (4)", u:"Allee, Elijah, Andrew + Abigail Gómez", d:["10:30 PM","Wed 6 Jan","Washington (IAD) · TAP via Lisbon"], a:["11:45 PM","Thu 7 Jan","Barcelona · TAP"], o:["10:55 AM","Sun 17 Jan","TAP via Lisbon"], h:["8:35 PM","Sun 17 Jan","Washington (IAD)"]},
 ];
 function renderFlights(){
-  const cell=(c,k)=>!c||!c[0]&&!c[2] ? `<td class="tbc ${k}">${c&&c[1]?`<small>${c[1]}</small>`:""}<span class="tag tbc">TBC</span></td>`
-    : `<td class="${k}">${c[0]?`<b class="t">${c[0]}</b>`:`<span class="tag tbc">Time TBC</span>`}<small>${c[1]}</small><small>${c[2]}</small></td>`;
-  return `<p class="wkhint">All flights, in order of landing in Barcelona. Times are local. Scroll sideways on a phone.</p><p class="flleg"><span>🔵 <b>Getting here</b>: US → Barcelona</span><span>🟠 <b>Going home</b>: Barcelona → home</span></p><div class="wkscroll"><table class="fltab"><colgroup><col class="cw"><col><col><col class="cg"><col><col></colgroup><thead><tr><th></th><th class="c1">🛫 Leaves the US</th><th class="c2">🛬 Lands in BCN</th><th class="gap"></th><th class="c3">🛫 Leaves BCN</th><th class="c4">🛬 Lands home</th></tr></thead><tbody>`
-    + FL.map(f=>`<tr><td class="who"><b>${f.who}</b><small>${f.u}</small></td>${cell(f.d,"c1")}${cell(f.a,"c2")}<td class="gap"></td>${cell(f.o,"c3")}${cell(f.h,"c4")}</tr>`).join("") + `</tbody></table></div>`;
+  // Arrival columns share one day each (date in the header); departure columns keep the date in the pill since days differ.
+  const cell=(c,k,dt)=>!c||!c[0]&&!c[2] ? `<td class="tbc ${k}">${dt&&c&&c[1]?`<small>${c[1]}</small>`:""}<span class="tag tbc">TBC</span></td>`
+    : `<td class="${k}">${c[0]?`<b class="t">${c[0]}</b>`:`<span class="tag tbc">Time TBC</span>`}${dt?`<small><b>${c[1]}</b></small>`:""}<small>${c[2]}</small></td>`;
+  return `<p class="wkhint">All flights, in order of landing in Barcelona. Times are local. Scroll sideways on a phone.</p><p class="flleg"><span>🔵 <b>Getting here</b>: US → Barcelona</span><span>🟠 <b>Going home</b>: Barcelona → home</span></p><div class="wkscroll"><table class="fltab"><colgroup><col class="cw"><col><col><col class="cg"><col><col></colgroup><thead><tr><th></th><th class="c1">🛫 Leaves the US<small>Wed 6 Jan</small></th><th class="c2">🛬 Lands in BCN<small>Thu 7 Jan</small></th><th class="gap"></th><th class="c3">🛫 Leaves BCN</th><th class="c4">🛬 Lands home</th></tr></thead><tbody>`
+    + FL.map(f=>`<tr><td class="who"><b>${f.who}</b><small>${f.u}</small></td>${cell(f.d,"c1")}${cell(f.a,"c2")}<td class="gap"></td>${cell(f.o,"c3",1)}${cell(f.h,"c4",1)}</tr>`).join("") + `</tbody></table></div>`;
 }
+
 
 document.addEventListener("click",e=>{ const b=e.target.closest(".ovmode button"); if(!b) return; ovMode=b.dataset.m; try{ localStorage.setItem("ov-mode",ovMode); }catch(_){} render(); });
 const slotOf = x => !x.s ? -1 : x.s<"13:00" ? 0 : x.s<"18:00" ? 1 : 2;
