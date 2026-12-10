@@ -646,23 +646,26 @@
   .ovcaln{font-size:12px;margin:0 0 14px}
   /* Flights table (Overview → ✈️) */
   .ovmode button.fl{padding:6px 12px;border-left:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
-  .fltab{border-collapse:separate;border-spacing:4px;width:100%;min-width:780px;max-width:1100px;margin:0 auto;font-size:13px;table-layout:fixed}
-  .fltab col.cw{width:130px} .fltab col.cg{width:18px}
-  .fltab th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:10px}
-  .fltab td{border-radius:12px;padding:8px 10px;vertical-align:top;line-height:1.3;background:color-mix(in srgb,var(--fc) 10%,var(--card));box-shadow:var(--soft-sh)}
-  .fltab .c1{--fc:#1f5fbf} .fltab .c2{--fc:#5aa7e6} .fltab .c3{--fc:#c2410c} .fltab .c4{--fc:#f0a030}
-  @media (prefers-color-scheme: dark){ .fltab .c1{--fc:#5b8fe0} .fltab .c2{--fc:#8cc4f0} .fltab .c3{--fc:#ef7a45} .fltab .c4{--fc:#f5c060} }
-  .fltab th.c1,.fltab th.c2,.fltab th.c3,.fltab th.c4{color:var(--fc);background:color-mix(in srgb,var(--fc) 12%,transparent)}
-  .fltab td.who{background:transparent;box-shadow:none;padding-left:2px}
+  .fltab{border-collapse:separate;border-spacing:0 6px;width:100%;margin:0 auto;font-size:13px;table-layout:fixed}
+  .fltab col.cw{width:96px} .fltab col.cg{width:18px}
+  .fltab th{text-align:left;font-size:13px;font-weight:700;padding:6px 8px;border-radius:10px;border:3px solid var(--bg)}
+  .fltab th small{display:block;font-size:11px;font-weight:500;margin-top:2px;opacity:.85}
+  .fltab td{padding:0 3px;vertical-align:top}
+  .fltab .c1{--fc:#1f5fbf} .fltab .c2{--fc:#5aa7e6} .fltab .c3{--fc:#e07020}
+  @media (prefers-color-scheme: dark){ .fltab .c1{--fc:#5b8fe0} .fltab .c2{--fc:#8cc4f0} .fltab .c3{--fc:#f09a55} }
+  .fltab th.c1,.fltab th.c2,.fltab th.c3{color:var(--fc);background:color-mix(in srgb,var(--fc) 14%,var(--bg))}
+  .flp{border-radius:12px;padding:8px 10px;line-height:1.3;background:color-mix(in srgb,var(--fc) 12%,var(--card));box-shadow:var(--soft-sh);margin-bottom:4px}
+  .flp b.t{display:block;font-size:15px}
+  .flp small{display:block;color:var(--muted);font-size:12px}
+  .flp.nt{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fc) 40%,transparent)}
+  .fltab .who{position:sticky;left:0;z-index:3;background:var(--bg);padding:6px 10px 6px 2px;box-shadow:6px 0 8px -6px rgba(21,5,5,.25)}
   .fltab td.who b{display:block;font-size:14px}
-  .fltab td b.t{display:block;font-size:16px}
-  .fltab td small{display:block;color:var(--muted);font-size:12px}
-  .fltab td.tbc{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fc) 35%,transparent);color:var(--muted)}
-  .fltab .gap{background:none;box-shadow:none;border:0;padding:0;position:relative}
-  .fltab td.gap::after,.fltab th.gap::after{content:"";position:absolute;left:50%;top:4px;bottom:4px;border-left:2px dashed var(--line)}
+  .fltab td.who small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+  .fltab .gap{position:relative}
+  .wkscroll.flscroll{margin:0 0 18px;padding:2px 0 8px}
+  .fltab td.gap::after,.fltab th.gap::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--line)}
   .flleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:-4px 0 10px}
   .flleg b{color:var(--ink)}
-  .fltab th small{display:block;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;margin-top:2px}
   .ovbar:not(:has(.ovcal)){margin-bottom:14px}
   /* Morning / Afternoon / Evening labels stay pinned on the left while the week scrolls, frosted over the cards */
   .wk>.wkl,.wk>.wkcorner{position:sticky;left:0;z-index:3;margin-top:-4px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);writing-mode:horizontal-tb;transform:none}
@@ -1156,21 +1159,24 @@ function artistToday(a){
 let ovMode="list"; try{ ovMode=localStorage.getItem("ov-mode")||"list"; }catch(_){}
 // Flights (Overview → ✈️). Times are local to each airport. c = [time, date, detail]; null = still to confirm.
 const FL = [
-  {who:"Caleb", u:"Colby", d:["6:25 PM","Wed 6 Jan","New York (JFK) · DL168 · from Portland (PWM)"], a:["8:00 AM","Thu 7 Jan","Barcelona T1 · DL168"], o:[null,"Sat 23 Jan","Flies home with Annie"], h:null},
-  {who:"Bernice", u:"UNCG", d:[null,"Wed 6 Jan","Raleigh-Durham (RDU) · United via Newark"], a:["8:20 AM","Thu 7 Jan","Barcelona · UA 1536"], o:null, h:null},
-  {who:"Freya", u:"Colby", d:["8:30 PM","Wed 6 Jan","New York (JFK) · AA66 · from Portland (PWM)"], a:["10:25 AM","Thu 7 Jan","Barcelona T1 · AA66"], o:["7:30 AM","Mon 25 Jan","Vueling VY6070 to Florence"], h:[null,"Mon 25 Jan","Florence (FLR)"]},
-  {who:"James", u:"Colby", d:["8:30 PM","Wed 6 Jan","New York (JFK) · AA66 · from Boston (BOS)"], a:["10:25 AM","Thu 7 Jan","Barcelona T1 · AA66"], o:[null,"Mon 25 Jan","Train to Madrid · then AA8801 from Madrid, Wed 27 Jan 4:15 PM"], h:[null,"Wed 27 Jan","Maine"]},
-  {who:"Clara", u:"Colby", d:["8:30 PM","Wed 6 Jan","New York (JFK) · AA66 · from Portland (PWM)"], a:["10:25 AM","Thu 7 Jan","Barcelona T1 · AA66"], o:["3:25 PM","Sat 23 Jan","EgyptAir MS768"], h:[null,"Sat 23 Jan","Cairo (CAI)"]},
-  {who:"UNCSA group (4)", u:"Hattie, Natalia, Ryan + Betsy Towns", d:["6:25 PM","Wed 6 Jan","Raleigh-Durham (RDU) · DL8761 via Paris (CDG)"], a:["11:10 AM","Thu 7 Jan","Barcelona · DL8557"], o:null, h:null},
-  {who:"SU group (4)", u:"Allee, Elijah, Andrew + Abigail Gómez", d:["10:30 PM","Wed 6 Jan","Washington (IAD) · TAP via Lisbon"], a:["11:45 PM","Thu 7 Jan","Barcelona · TAP"], o:["10:55 AM","Sun 17 Jan","TAP via Lisbon"], h:["8:35 PM","Sun 17 Jan","Washington (IAD)"]},
+  // d = leaves the US (Wed 6 Jan), a = lands in BCN (Thu 7 Jan): [time, detail]. out = going home, by day: [icon, time, detail]. null time = to confirm.
+  {who:"Caleb", u:"Colby", d:["6:25 PM","New York (JFK) · DL168 · from Portland (PWM)"], a:["8:00 AM","T1 · DL168"], out:{"2027-01-23":[["🛫",null,"Flies home with Annie"]]}},
+  {who:"Bernice", u:"UNCG", d:[null,"Raleigh-Durham (RDU) · United via Newark"], a:["8:20 AM","UA 1536"], out:{"2027-01-18":[["🛫",null,"Return flight to come"]]}},
+  {who:"Freya", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🛫","7:30 AM","Vueling VY6070"],["🛬",null,"Florence (FLR)"]]}},
+  {who:"James", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Boston (BOS)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🚆",null,"Train to Madrid"]],"2027-01-27":[["🛫","4:15 PM","Madrid · AA8801"],["🛬",null,"Maine"]]}},
+  {who:"Clara", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-23":[["🛫","3:25 PM","EgyptAir MS768"],["🛬",null,"Cairo (CAI)"]]}},
+  {who:"UNCSA", u:"Hattie, Natalia, Ryan + Betsy Towns", d:["6:25 PM","Raleigh-Durham (RDU) · DL8761 via Paris (CDG)"], a:["11:10 AM","DL8557"], out:{"2027-01-18":[["🛫",null,"Return flight to come"]]}},
+  {who:"SU", u:"Allee, Elijah, Andrew + Abigail Gómez", d:["10:30 PM","Washington (IAD) · TAP via Lisbon"], a:["11:45 PM","TAP"], out:{"2027-01-17":[["🛫","10:55 AM","TAP via Lisbon"],["🛬","8:35 PM","Washington (IAD)"]]}},
 ];
 function renderFlights(){
-  // Arrival columns share one day each (date in the header); departure columns keep the date in the pill since days differ.
-  const cell=(c,k,dt)=>!c||!c[0]&&!c[2] ? `<td class="tbc ${k}">${dt&&c&&c[1]?`<small>${c[1]}</small>`:""}<span class="tag tbc">TBC</span></td>`
-    : `<td class="${k}">${c[0]?`<b class="t">${c[0]}</b>`:`<span class="tag tbc">Time TBC</span>`}${dt?`<small><b>${c[1]}</b></small>`:""}<small>${c[2]}</small></td>`;
-  return `<p class="wkhint">All flights, in order of landing in Barcelona. Times are local. Scroll sideways on a phone.</p><p class="flleg"><span>🔵 <b>Getting here</b>: US → Barcelona</span><span>🟠 <b>Going home</b>: Barcelona → home</span></p><div class="wkscroll"><table class="fltab"><colgroup><col class="cw"><col><col><col class="cg"><col><col></colgroup><thead><tr><th></th><th class="c1">🛫 Leaves the US<small>Wed 6 Jan</small></th><th class="c2">🛬 Lands in BCN<small>Thu 7 Jan</small></th><th class="gap"></th><th class="c3">🛫 Leaves BCN</th><th class="c4">🛬 Lands home</th></tr></thead><tbody>`
-    + FL.map(f=>`<tr><td class="who"><b>${f.who}</b><small>${f.u}</small></td>${cell(f.d,"c1")}${cell(f.a,"c2")}<td class="gap"></td>${cell(f.o,"c3",1)}${cell(f.h,"c4",1)}</tr>`).join("") + `</tbody></table></div>`;
+  const days=[...new Set(FL.flatMap(f=>Object.keys(f.out)))].sort();
+  const pill=(c,k)=>`<div class="flp ${k}${c[0]?"":" nt"}">${c[0]?`<b class="t">${c[0]}</b>`:`<span class="tag tbc">Time TBC</span>`}<small>${c[1]}</small></div>`;
+  const opill=l=>`<div class="flp c3${l[1]?"":" nt"}"><b class="t">${l[0]} ${l[1]||`<span class="tag tbc">TBC</span>`}</b><small>${l[2]}</small></div>`;
+  const dh=d=>`<th class="c3">${fmt(d,{weekday:"short",month:"short",day:"numeric"})}</th>`;
+  return `<p class="wkhint">All flights, in order of landing in Barcelona. Times are local. Scroll sideways to see every day.</p><p class="flleg"><span>🔵 <b>Getting here</b></span><span>🟠 <b>Going home</b></span></p><div class="wkscroll flscroll"><table class="fltab" style="min-width:${96+18+(2+days.length)*150}px"><colgroup><col class="cw"><col><col><col class="cg">${days.map(()=>"<col>").join("")}</colgroup><thead><tr><th class="who"></th><th class="c1">🛫 Wed, Jan 6<small>Leaves the US</small></th><th class="c2">🛬 Thu, Jan 7<small>Lands in BCN</small></th><th class="gap"></th>${days.map(dh).join("")}</tr></thead><tbody>`
+    + FL.map(f=>`<tr><td class="who"><b>${f.who}</b><small>${f.u}</small></td><td>${pill(f.d,"c1")}</td><td>${pill(f.a,"c2")}</td><td class="gap"></td>${days.map(d=>`<td>${(f.out[d]||[]).map(opill).join("")}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
 }
+
 
 
 document.addEventListener("click",e=>{ const b=e.target.closest(".ovmode button"); if(!b) return; ovMode=b.dataset.m; try{ localStorage.setItem("ov-mode",ovMode); }catch(_){} render(); });
