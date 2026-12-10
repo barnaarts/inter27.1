@@ -662,7 +662,9 @@
   .fltab td.who b{display:block;font-size:14px}
   .fltab td.who small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
   .fltab .gap{position:relative}
-  .wkscroll.flscroll{margin:0 0 18px;padding:2px 0 8px}
+  .wkscroll.flscroll{margin:0 0 18px;padding:0 0 8px;overflow:auto;max-height:calc(100dvh - 190px);overscroll-behavior:contain}
+  .fltab thead th{position:sticky;top:0;z-index:2;box-shadow:0 -6px 0 var(--bg),0 6px 8px -6px rgba(21,5,5,.25)}
+  .fltab thead th.who{left:0;z-index:4}
   .fltab td.gap::after,.fltab th.gap::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--line)}
   .flleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:-4px 0 10px}
   .flleg b{color:var(--ink)}
@@ -1173,7 +1175,7 @@ function renderFlights(){
   const pill=(c,k)=>`<div class="flp ${k}${c[0]?"":" nt"}">${c[0]?`<b class="t">${c[0]}</b>`:`<span class="tag tbc">Time TBC</span>`}<small>${c[1]}</small></div>`;
   const opill=l=>`<div class="flp c3${l[1]?"":" nt"}"><b class="t">${l[0]} ${l[1]||`<span class="tag tbc">TBC</span>`}</b><small>${l[2]}</small></div>`;
   const dh=d=>`<th class="c3">${fmt(d,{weekday:"short",month:"short",day:"numeric"})}</th>`;
-  return `<p class="wkhint">All flights, in order of landing in Barcelona. Times are local. Scroll sideways to see every day.</p><p class="flleg"><span>🔵 <b>Getting here</b></span><span>🟠 <b>Going home</b></span></p><div class="wkscroll flscroll"><table class="fltab" style="min-width:${96+18+(2+days.length)*150}px"><colgroup><col class="cw"><col><col><col class="cg">${days.map(()=>"<col>").join("")}</colgroup><thead><tr><th class="who"></th><th class="c1">🛫 Wed, Jan 6<small>Leaves the US</small></th><th class="c2">🛬 Thu, Jan 7<small>Lands in BCN</small></th><th class="gap"></th>${days.map(dh).join("")}</tr></thead><tbody>`
+  return `<p class="wkhint">All flights, in order of landing in Barcelona. Times are local. Scroll the table sideways and down: names and days stay in view.</p><p class="flleg"><span>🔵 <b>Getting here</b></span><span>🟠 <b>Going home</b></span></p><div class="wkscroll flscroll"><table class="fltab" style="min-width:${96+18+(2+days.length)*150}px"><colgroup><col class="cw"><col><col><col class="cg">${days.map(()=>"<col>").join("")}</colgroup><thead><tr><th class="who"></th><th class="c1">🛫 Wed, Jan 6<small>Leaves the US</small></th><th class="c2">🛬 Thu, Jan 7<small>Lands in BCN</small></th><th class="gap"></th>${days.map(dh).join("")}</tr></thead><tbody>`
     + FL.map(f=>`<tr><td class="who"><b>${f.who}</b><small>${f.u}</small></td><td>${pill(f.d,"c1")}</td><td>${pill(f.a,"c2")}</td><td class="gap"></td>${days.map(d=>`<td>${(f.out[d]||[]).map(opill).join("")}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
 }
 
