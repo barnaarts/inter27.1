@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Interdisciplinary January&#39;27</title>
+<meta name="claude:search" content="A mobile itinerary app for a January arts program in Barcelona, with a day-by-day schedule, artists, venues on a map, city tips and practical info. Hidden mini-games open from the logo, with a games list showing which ones you have played and your best scores. Red and blue-grey brand colours, phone-first layout.">
 <meta name="application-name" content="INTER">
 <meta name="apple-mobile-web-app-title" content="INTER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -422,6 +423,8 @@
   @keyframes gtSpin{to{transform:rotate(360deg)}}
   #game{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column}
   #game[hidden]{display:none}
+  .g-body.g-full{padding:0!important;max-width:none;overflow:hidden;position:relative}
+  .g-body.g-full iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
   .g-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--accent);color:#fff}
   .g-top button{border:1px solid rgba(255,255,255,.6);background:none;color:#fff;font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;position:relative;cursor:pointer;flex:none}
   .g-sp{width:56px;flex:none}
@@ -489,6 +492,26 @@
   .tl-item.ok{border-color:#2e8b57;box-shadow:inset 3px 0 0 #2e8b57}
   .tl-item.no{border-color:#ff3438;box-shadow:inset 3px 0 0 #ff3438}
   .tl-item.ok i{background:#2e8b57}.tl-item.no i{background:#ff3438}
+  /* Games list (like a game-hub home screen) */
+  .g-top .g-ls{width:56px;height:56px;padding:0;font-size:26px;line-height:1;border-width:2px}
+  .g-top .g-ls.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .gl-head{width:100%;text-align:left}
+  .gl-head b{font-size:20px}
+  .gl-prog{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13px;color:var(--muted)}
+  .gl-prog .qz-bar{flex:1}
+  .gl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .gl-card{position:relative;display:flex;flex-direction:column;border:0;padding:0;border-radius:20px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--soft-sh);touch-action:manipulation;transition:transform .12s}
+  .gl-card:active{transform:scale(.95)}
+  .gl-art{aspect-ratio:1.25;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(140deg,var(--gc),color-mix(in srgb,var(--gc) 55%,#150505))}
+  .gl-art span{filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));transition:transform .3s}
+  .gl-card:hover .gl-art span{transform:scale(1.12) rotate(-6deg)}
+  .gl-in{padding:9px 11px 11px}
+  .gl-in b{display:block;font-size:14px;line-height:1.25}
+  .gl-in small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+  .gl-badge{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#fff;color:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .gl-badge.done{background:#2e8b57;color:#fff}
+  .gl-card.cur{box-shadow:0 0 0 3px var(--accent),var(--soft-sh)}
+  .gl-shuf{margin-top:2px}
   /* BARNA ARTS brand palette (from the wordmark): red #FF3438, faded #DA8184, blue-grey #C5DAE1, ink #150505 */
   :root{--bg:#f3f7f8;--card:#fff;--ink:#150505;--muted:#6b5b5b;--line:#d6e3e8;--accent:#ff3438;--accent-soft:#ffe9ea;
     --hd:#c5dae1;--hd-ink:#150505;--chip:rgba(255,255,255,.55);--fade:#da8184;--link:#d91e22;--link-soft:#fff;--glow:rgba(255,52,56,.55)}
@@ -611,6 +634,7 @@
   .wki{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-left:4px solid var(--c,var(--c-free));border-radius:8px;padding:5px 6px;font-size:12px;line-height:1.25;box-shadow:var(--soft-sh)}
   .wki b{display:block;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .wki small{display:block;color:var(--muted);font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wki.fill{flex:1}
   .wki.opt{background:transparent;border:1.5px dashed var(--c,var(--c-free));box-shadow:none}
   .wki.ext{opacity:.85}
   .wkc.span{justify-content:center}
@@ -724,8 +748,9 @@ const S = {
 "2027-01-06":[
   {s:"",e:"",title:"Fly to Barcelona",t:"travel"}],
 "2027-01-07":[
+  {s:"08:20",e:"",title:"Bernice lands at BCN",em:"🛬",who:"United UA 1536 from Raleigh-Durham (RDU) via Newark (EWR) · UNCG",t:"travel"},
   {s:"11:10",e:"",title:"UNCSA group lands at BCN",em:"🛬",who:"Flight DL8557 from Paris (CDG) · with Betsy Towns",t:"travel"},
-  {s:"15:00",e:"19:00",title:"Arrival · check-in",em:"🧳",who:"Yugo rooms are ready from 3 PM",v:"yugo",t:"social"},
+  {s:"15:00",e:"17:00",title:"Check-in",em:"🧳",who:"Yugo rooms are ready from 3 PM",v:"yugo",t:"social"},
   {s:"17:00",e:"19:00",title:"Welcome gathering & ice-breaker games",who:"In a private room at Yugo",v:"yugo",t:"social"},
   {s:"23:45",e:"",title:"SU group lands at BCN",em:"🛬",who:"TAP Air Portugal from Washington (IAD) via Lisbon · with Abigail Gómez<br>Yugo's concierge is on duty overnight, so you check in as normal when you arrive, even around midnight.",t:"travel"}],
 "2027-01-08":[
@@ -758,17 +783,17 @@ const S = {
 "2027-01-14":[
   {s:"10:00",e:"13:00",title:"Collaborating sessions: Instant Practice",who:"with Katie Vickers",v:"caldera",t:"creation"},
   {s:"14:00",e:"17:00",title:"Collaborating sessions",v:"caldera",t:"creation"},
-  {s:"18:00",e:"20:00",title:"MACBA",who:"Evening visit",v:"macba",t:"free"}],
+  {s:"18:00",e:"20:00",title:"MACBA",who:"Evening visit",v:"macba",t:"free",tbc:1}],
 "2027-01-15":[
   {s:"10:00",e:"13:00",title:"Warm-up + collaborating sessions",who:"with Núria Guiu",v:"caldera",t:"creation",ar:"Núria Guiu"},
   {s:"14:00",e:"17:00",title:"Collaborating sessions",v:"caldera",t:"creation"},
   {s:"20:00",e:"21:30",title:"Performance: Mette Ingvartsen — RUSH",who:"Solo performed by Manon Santkin · Ages 16+",v:"mercat",t:"perf",link:["Show info","https://mercatflors.cat/espectacle/rush/"]}],
 "2027-01-16":[
   {s:"10:00",e:"13:00",title:"Collaborating session",v:"caldera",t:"creation"},
-  {s:"14:00",e:"17:00",title:"Final presentation",v:"caldera",t:"show"}],
+  {s:"14:00",e:"17:00",title:"Final presentation",who:"Assisted by Núria Guiu",v:"caldera",t:"show",ar:"Núria Guiu"}],
 "2027-01-17":[
   {s:"10:00",e:"13:00",title:"Free morning",who:"Time to pack and relax",t:"free"},
-  {s:"10:55",e:"",title:"SU group flies home",who:"TAP Air Portugal to Washington (IAD) · with Abigail Gómez<br>Check out of Yugo before you leave for the airport.",t:"travel"},
+  {s:"10:55",e:"",title:"SU group flies home",who:"TAP Air Portugal to Washington (IAD) · with Abigail Gómez<br><b>Check out and leave Yugo by 7:30 AM.</b> Metro L3 from Drassanes to Catalunya (2 stops), then the <b>Aerobus A1 to Terminal 1</b> from Plaça Catalunya (about 35 min, every 5–15 min). Be at T1 by 8:30 AM.",t:"travel",link:["Aerobus","https://aerobusbarcelona.es/en/"]},
   {s:"14:00",e:"16:30",title:"Final group practice & reflection",v:"caldera",t:"workshop"},
   {s:"16:30",e:"18:00",title:"Goodbye dinner",v:"caldera",t:"social"},
   {s:"19:00",e:"20:30",title:"Concert: Frames Percussion — Xenakis, Pléïades",who:"Six percussionists play Iannis Xenakis' landmark 1978 piece",v:"auditori",t:"perf",ar:"Frames Percussion",link:["L'Auditori","https://www.auditori.cat/en"]}],
@@ -793,7 +818,7 @@ const S = {
 
 const COL = {studio:"--c-studio",workshop:"--c-studio",guest:"--c-guest",outing:"--c-outing",perf:"--c-perf",
   talk:"--c-talk",show:"--c-show",social:"--c-social",free:"--c-free",travel:"--c-travel",creation:"--c-creation"};
-const EMO = {studio:"🩰",workshop:"🌟",guest:"🎨",outing:"🚶",perf:"🎭",talk:"💬",show:"✨",social:"🥂",free:"☕",travel:"✈️",creation:"🌱"};
+const EMO = {studio:"🤝",workshop:"🌟",guest:"🎨",outing:"🚶",perf:"🎭",talk:"💬",show:"✨",social:"🥂",free:"☕",travel:"✈️",creation:"🌱"};
 const ico = x => x.em || EMO[x.t] || "";
 const LABEL = {studio:"Studio",workshop:"Workshop",guest:"Workshop",outing:"Outing",perf:"Performance",
   talk:"Talk",show:"Showing",social:"Social",free:"Own time",travel:"Travel",creation:"Creation"};
@@ -1113,8 +1138,8 @@ function renderWeeks(){
   const first=new Date(dates[0]+"T12:00:00Z"); first.setUTCDate(first.getUTCDate()-((first.getUTCDay()+6)%7));
   const last=new Date(dates[dates.length-1]+"T12:00:00Z");
   const weeks=[]; for(let w=new Date(first); w<=last; w.setUTCDate(w.getUTCDate()+7)){ const wk=[]; for(let i=0;i<7;i++){ const d=new Date(w); d.setUTCDate(d.getUTCDate()+i); const k=iso(d); if(k>=dates[0]&&k<=dates[dates.length-1]) wk.push(k); } weeks.push(wk); }
-  const chip=(d,x)=>{ const v=x.v?V[x.v]:(x.vs?V[x.vs[0]]:null);
-    return `<a class="wki${x.opt?" opt":""}${x.ext?" ext":""}" style="--c:var(${COL[x.t]||"--c-free"})" href="#jan-${+d.slice(8)}-${S[d].indexOf(x)}"><b>${ico(x)} ${x.title}</b><small>${x.s?t12(x.s):"All day"}${v?" · "+v.n.split(" — ")[0].split(" (")[0]:""}</small>${x.opt?'<small>optional</small>':''}${x.tbc?'<small>TBC</small>':''}${x.ext&&!extOnly(d)?'<small>extension</small>':''}</a>`; };
+  const chip=(d,x,f)=>{ const v=x.v?V[x.v]:(x.vs?V[x.vs[0]]:null);
+    return `<a class="wki${f?" fill":""}${x.opt?" opt":""}${x.ext?" ext":""}" style="--c:var(${COL[x.t]||"--c-free"})" href="#jan-${+d.slice(8)}-${S[d].indexOf(x)}"><b>${ico(x)} ${x.title}</b><small>${x.s?t12(x.s):"All day"}${f&&x.e?" – "+t12(x.e):""}${v?" · "+v.n.split(" — ")[0].split(" (")[0]:""}</small>${x.opt?'<small>optional</small>':''}${x.tbc?'<small>TBC</small>':''}${x.ext&&!extOnly(d)?'<small>extension</small>':''}</a>`; };
   const labels=["Morning","Afternoon","Evening"];
   return `<p class="wkhint">Scroll sideways to see the whole week. Tap a session to open it.</p>` + weeks.map((wk,wi)=>{
     let cells=`<div class="wkcorner" style="grid-column:1;grid-row:1"></div>`+wk.map(d=>{ const has=!!S[d];
@@ -1124,6 +1149,13 @@ function renderWeeks(){
       const col=ci+2, items=S[d]?[...S[d]].sort((a,b)=>(a.s||"00:00").localeCompare(b.s||"00:00")):[];
       if(!items.length){ cells+=`<div class="wkc none" style="grid-column:${col};grid-row:2 / span 3"></div>`; return; }
       if(items.every(x=>!x.s)){ cells+=`<div class="wkc span" style="grid-column:${col};grid-row:2 / span 3">${items.map(x=>chip(d,x)).join("")}</div>`; return; }
+      const spans=items.filter(x=>slotOf(x)===0&&x.e>"14:00");
+      if(spans.length){
+        const mo=items.filter(x=>slotOf(x)===-1||(slotOf(x)===0&&!spans.includes(x))), af=items.filter(x=>slotOf(x)===1), ev=items.filter(x=>slotOf(x)===2);
+        cells+=`<div class="wkc" style="grid-column:${col};grid-row:2 / span 2">${mo.map(x=>chip(d,x)).join("")}${spans.map(x=>chip(d,x,1)).join("")}${af.map(x=>chip(d,x)).join("")}</div>`;
+        cells+=`<div class="wkc${ev.length?"":" none"}" style="grid-column:${col};grid-row:4">${ev.map(x=>chip(d,x)).join("")}</div>`;
+        return;
+      }
       [0,1,2].forEach(r=>{ const its=items.filter(x=>{ const s=slotOf(x); return s===r||(r===0&&s===-1); });
         cells+=`<div class="wkc${its.length?"":" none"}" style="grid-column:${col};grid-row:${r+2}">${its.map(x=>chip(d,x)).join("")}</div>`; });
     });
@@ -1252,7 +1284,7 @@ const ARTISTS = [
   {name:"Núria Guiu", role:"Choreographer, dancer", c:"#7b4bd1",
    bio:"A Barcelona choreographer who looks at the body in digital culture: social media, memes, viral dances. Winner of Catalonia's National Culture Award in 2022.",
    site:"https://www.nuriaguiu.com", ig:"guiu_guiu",
-   sess:[["2027-01-13","Mixed-media collaboration workshop"]]},
+   sess:[["2027-01-13","Mixed-media collaboration workshop"],["2027-01-15","Warm-up + collaborating sessions"],["2027-01-16","Final presentation"]]},
   {name:"Maria Sellarès", role:"Museu Tàpies · Education & public programmes", c:"#b38a00",
    bio:"Part of the Museu Tàpies education and public programmes team. While the museum is closed for works, she gives our Tàpies talk in the Sala de Reflexió at Pompeu Fabra University, a quiet room designed with Antoni Tàpies.",
    site:"https://museutapies.org", siteLabel:"Museu Tàpies", ig:"mariasellaresperez",
@@ -1936,7 +1968,12 @@ function renderInfo(){
       <div class="addr">📍 C/ Portal de Santa Madrona 28</div>
       <p>🔑 <b>Rooms:</b> ready from 3 PM on arrival day (arriving late? The concierge is on duty overnight and checks you in, even around midnight); check out by 10 AM on departure day.<br>
       🛏️ <b>Your room:</b> individual, with private bathroom, heating, desk, wardrobe and a fridge with a small freezer. Bed linen and towels included, cleaned with a change of sheets every two weeks. Bring your own toiletries; laundry is self-service (paid).<br>
-      🏋️ <b>Common areas:</b> gym, rooftop terrace, games room, lounges and study rooms, free for residents. Study and meeting rooms are booked at reception.<br>
+      🏊 <b>Rooftop pool & terrace:</b> outdoor pool with city views on the roof. It's open-air, so in January it may be closed or chilly: check opening hours at reception before you go up.<br>
+      🏋️ <b>Gym:</b> free for residents, in the building. Bring trainers and gym clothes.<br>
+      🎬 <b>Cinema room, games room & lounges:</b> free for residents, for movie nights, table football and hanging out.<br>
+      📚 <b>Study rooms, coworking, yoga & podcast rooms:</b> free for residents. Study, meeting, yoga and podcast rooms are booked at reception.<br>
+      🍳 <b>Shared kitchen & dining room:</b> cook and eat together; label your food in the fridge.<br>
+      🧺 <b>Laundry:</b> self-service machines in the building, paid.<br>
       🚭 Non-smoking residence. Please respect the house rules on quiet.<br>
       ☎️ <b>Yugo reception (24h):</b> barcelonaport@yugo.com · +34 616 553 709</p>
       <div class="links"><a class="mapl" href="${mapLink(V.yugo.a)}" target="_blank" rel="noopener">Maps ↗</a></div>
@@ -2210,7 +2247,7 @@ function pageHTML(h){
 render();
 </script>
 <div id="game" hidden>
-  <div class="g-top"><button class="g-x" aria-label="Close">✕</button><div class="g-t" id="g-title"></div><span class="g-sp"></span></div>
+  <div class="g-top"><button class="g-x" aria-label="Close">✕</button><div class="g-t" id="g-title"></div><button class="g-sp g-ls" aria-label="All games">▦</button></div>
   <div class="g-body" id="g-body"></div>
 </div>
 <script>
@@ -2541,8 +2578,28 @@ const VOC=[["Improvisation","Movement created in the moment, not set beforehand"
 const VOCAB=mcGame("vocab","Dance & art vocabulary","Words you'll hear from the artists this month. Pick the right meaning.",
   VOC.map(([t,d])=>Math.random()<.6 ? {q:t, a:d, o:VOC.filter(x=>x[1]!==d).map(x=>x[1])} : {q:d, a:t, o:VOC.filter(x=>x[0]!==t).map(x=>x[0])}),8);
 
-const GAMES=[SIMON,COMPAS,MEMORY,QUIZ,TRIVIA,CATALAN,METROG,TIMELINE,GAUDIG,MANNERSG,VOCAB];
-function play(g){ clearAll(); cur=g; ttl.textContent=g.title; body.scrollTop=0; body.style.paddingTop=""; g.start();
+const CHESS={title:"Wild chess",start(){ body.classList.add("g-full"); body.innerHTML='<iframe src="chess.html#inter" title="Wild chess"></iframe>'; }};
+const GAMES=[SIMON,COMPAS,MEMORY,QUIZ,TRIVIA,CATALAN,METROG,TIMELINE,GAUDIG,MANNERSG,VOCAB,CHESS];
+// Games list: card art, saved best and whether it's been played
+const META=new Map([[SIMON,["simon","🩰","--c-studio"]],[COMPAS,["compas","👏","--c-show"]],[MEMORY,["memory","🧩","--c-creation"]],[QUIZ,["quiz","🏛️","--c-outing"]],
+  [TRIVIA,["trivia","🎨","--c-guest"]],[CATALAN,["catalan","💬","--c-talk"]],[METROG,["metro","🚇","--c-travel"]],[TIMELINE,["timeline","🗓️","--c-perf"]],
+  [GAUDIG,["gaudi","🦎","--c-outing"]],[MANNERSG,["manners","🕙","--c-social"]],[VOCAB,["vocab","📖","--c-studio"]],[CHESS,["chess","♟️","--c-perf"]]]);
+const UNIT={compas:"%",memory:" moves"};
+function played(k){ try{ return localStorage.getItem("gp-"+k)==="1"; }catch(_){ return false; } }
+function markPlayed(g){ const m=META.get(g); if(m) try{ localStorage.setItem("gp-"+m[0],"1"); }catch(_){} }
+const lsBtn=box.querySelector(".g-ls");
+function showList(){ clearAll(); body.classList.remove("g-full"); body.style.paddingTop=""; ttl.textContent="Games"; lsBtn.classList.add("on");
+  const n=GAMES.filter(g=>played(META.get(g)[0])).length;
+  body.innerHTML=`<div class="gl-head"><b>Pick a game</b><div class="gl-prog"><div class="qz-bar"><i style="width:${n/GAMES.length*100}%"></i></div><span>${n} of ${GAMES.length} played</span></div></div>
+    <div class="gl-grid">${GAMES.map((g,i)=>{ const [k,e,c]=META.get(g), b=getBest(k), p=played(k);
+      return `<button class="gl-card${g===cur?" cur":""}" data-i="${i}" style="--gc:var(${c})"><div class="gl-art"><span>${e}</span></div>
+        ${p?`<span class="gl-badge done">✓ Played</span>`:`<span class="gl-badge">New</span>`}
+        <div class="gl-in"><b>${g.title}</b><small>${b?`Best ${b}${UNIT[k]||""}`:(p?"Played":"Not played yet")}</small></div></button>`; }).join("")}</div>
+    <button class="g-btn gl-shuf" type="button">🎲 Surprise me</button>`;
+  body.scrollTop=0;
+  body.querySelectorAll(".gl-card").forEach(c=>c.onclick=()=>{ tick(); play(GAMES[+c.dataset.i]); });
+  body.querySelector(".gl-shuf").onclick=()=>{ tick(); nextGame(); }; }
+function play(g){ clearAll(); lsBtn.classList.remove("on"); markPlayed(g); body.classList.remove("g-full"); cur=g; ttl.textContent=g.title; body.scrollTop=0; body.style.paddingTop=""; g.start();
   const free=body.clientHeight-body.scrollHeight; if(free>0) body.style.paddingTop=(16+free/2)+"px"; }
 function nextGame(){ if(!bag.length){ bag=shuffle(GAMES); if(bag[0]===cur && bag.length>1) bag.push(bag.shift()); } play(bag.shift()); }
 function startGames(){ box.hidden=false; document.body.classList.add("g-open"); tick([10,30,10]); nextGame(); }
@@ -2573,6 +2630,7 @@ function openGames(){ if(!box.hidden || gtOn) return;
 }
 function closeGames(){ clearAll(); box.hidden=true; document.body.classList.remove("g-open"); body.innerHTML=""; }
 box.querySelector(".g-x").onclick=closeGames;
+lsBtn.onclick=()=>{ tick(); if(lsBtn.classList.contains("on") && cur) play(cur); else showList(); };
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !box.hidden) closeGames(); });
 
 // Logo: double-tap or long-press

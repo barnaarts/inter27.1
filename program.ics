@@ -14,6 +14,14 @@ SUMMARY:Fly to Barcelona
 DESCRIPTION:Latest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
+UID:inter27-2027-01-07-bernice@barnaarts.com
+DTSTAMP:20261210T140000Z
+DTSTART:20270107T072000Z
+DTEND:20270107T082000Z
+SUMMARY:Bernice lands at BCN
+DESCRIPTION:United UA 1536 from Raleigh-Durham (RDU) via Newark (EWR) · UNCG
+END:VEVENT
+BEGIN:VEVENT
 UID:inter27-2027-01-07-0@barnaarts.com
 DTSTAMP:20261126T140823Z
 DTSTART:20270107T101000Z
@@ -26,8 +34,8 @@ BEGIN:VEVENT
 UID:inter27-2027-01-07-1@barnaarts.com
 DTSTAMP:20261126T140823Z
 DTSTART:20270107T140000Z
-DTEND:20270107T180000Z
-SUMMARY:Arrival · check-in
+DTEND:20270107T160000Z
+SUMMARY:Check-in
 LOCATION:Yugo Barcelona Port\, C/ Portal de Santa Madrona 28\, Barcelona
 DESCRIPTION:Yugo rooms are ready from 3 PM\nLatest times and changes are in
   the program app.
