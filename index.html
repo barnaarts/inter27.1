@@ -480,6 +480,21 @@
   .tv-who span{font-weight:700;font-size:15px}
   .tv-who small{display:block;font-weight:400;color:var(--muted);font-size:13px}
   .tv-q img.mc-img{width:100%;height:190px;object-fit:cover;border-radius:14px}
+  .mc-pop{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:mcfade .2s ease}
+  .mc-pc{background:var(--card);color:var(--ink);border-radius:20px;width:min(100%,380px);padding:20px 18px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);border-top:6px solid var(--mc);text-align:center;animation:mcpop .25s ease}
+  .mc-pc.ok{--mc:#2e8b57}.mc-pc.no{--mc:#ff3438}
+  .mc-v{font-size:28px;font-weight:700;color:var(--mc)}
+  .mc-a{font-weight:700;font-size:16px;margin:6px 0 8px}
+  .mc-pc p{margin:0 0 16px;font-size:15px;line-height:1.45}
+  .mc-row{display:flex;gap:10px}
+  .mc-row button{flex:1;height:46px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;position:relative;overflow:hidden}
+  .mc-back{border:1px solid var(--line);background:none;color:var(--ink)}
+  .mc-go{border:0;background:var(--accent);color:#fff}
+  .mc-go i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);animation:mcfill 3s linear forwards}
+  .mc-go span{position:relative}
+  @keyframes mcfill{to{width:100%}}
+  @keyframes mcfade{from{opacity:0}}
+  @keyframes mcpop{from{transform:scale(.85);opacity:0}}
   .mc-note{font-size:14px;line-height:1.45;color:var(--ink);min-height:4.4em;max-width:420px}
   .qz-opts.two{grid-template-columns:1fr 1fr}
   .qz-opt.tf{text-align:center;font-weight:700;font-size:17px;padding:16px}
@@ -499,16 +514,16 @@
   .gl-head b{font-size:20px}
   .gl-prog{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13px;color:var(--muted)}
   .gl-prog .qz-bar{flex:1}
-  .gl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-  .gl-card{position:relative;display:flex;flex-direction:column;border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--soft-sh);touch-action:manipulation;transition:transform .12s}
+  .gl-grid{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
+  .gl-card{position:relative;display:flex;flex-direction:row;align-items:center;border:0;border-left:6px solid var(--gc);padding:0;border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--soft-sh);touch-action:manipulation;transition:transform .12s}
   .gl-card:active{transform:scale(.95)}
-  .gl-art{aspect-ratio:1.9;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(140deg,var(--gc),color-mix(in srgb,var(--gc) 55%,#150505))}
+  .gl-art{display:none;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(140deg,var(--gc),color-mix(in srgb,var(--gc) 55%,#150505))}
   .gl-art span{filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));transition:transform .3s}
   .gl-card:hover .gl-art span{transform:scale(1.12) rotate(-6deg)}
-  .gl-in{padding:6px 8px 7px}
-  .gl-in b{display:block;font-size:12px;line-height:1.2}
-  .gl-in small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
-  .gl-badge{position:absolute;top:5px;right:5px;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:#fff;color:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .gl-in{padding:13px 16px;flex:1;order:1}
+  .gl-in b{display:block;font-size:18px;line-height:1.25}
+  .gl-in small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+  .gl-badge{position:static;order:2;margin-right:14px;flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#fff;color:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2)}
   .gl-badge.done{background:#2e8b57;color:#fff}
   .gl-card.cur{box-shadow:0 0 0 3px var(--accent),var(--soft-sh)}
   .gl-shuf{margin-top:2px}
@@ -2308,7 +2323,7 @@ render();
 const box=document.getElementById("game"), body=document.getElementById("g-body"), ttl=document.getElementById("g-title");
 let timers=[], raf=0, cur=null, bag=[];
 const later=(f,ms)=>{ const t=setTimeout(f,ms); timers.push(t); return t; };
-const clearAll=()=>{ timers.forEach(clearTimeout); timers=[]; cancelAnimationFrame(raf); };
+const clearAll=()=>{ timers.forEach(clearTimeout); timers=[]; cancelAnimationFrame(raf); document.querySelectorAll(".mc-pop").forEach(e=>e.remove()); };
 const shuffle=a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const tick=ms=>{ try{ haptic(ms||8); }catch(_){} };
 function getBest(k){ try{ return +localStorage.getItem("g-"+k)||0; }catch(_){ return 0; } }
@@ -2508,7 +2523,7 @@ const TRIVIA={title:"Artists trivia", start(){
 }};
 
 // Generic multiple-choice game: items [{q, a, o:[wrong…], img, note}]
-function mcGame(key,title,intro,items,R,optsFn){ const G={title, start(){
+function mcGame(key,title,intro,items,R,optsFn){ const rich=key==="gaudi"; const G={title, start(){
   const qs=shuffle(items).slice(0,Math.min(R,items.length)); let r=0, score=0, streak=0, answered=false;
   body.innerHTML=`<p class="g-msg" id="mc-msg">${intro}</p><div class="tv-q" id="mc-q"></div><div class="qz-opts" id="mc-opts"></div><div class="mc-note" id="mc-note"></div>
     <div class="g-score">Question <b id="mc-r">1</b>/${qs.length} · Score <b id="mc-s">0</b> · Best <b id="mc-b">${getBest(key)}</b></div><button class="g-btn" id="mc-next" hidden>Next →</button><button class="g-btn" id="mc-go" hidden>Play again</button>`;
@@ -2525,7 +2540,13 @@ function mcGame(key,title,intro,items,R,optsFn){ const G={title, start(){
     if(ok){ streak++; const p=100+(streak>1?25*(streak-1):0); score+=p; msg.textContent=streak>1?`Right! ${streak} in a row: +${p}`:`Right! +${p}`; sparkle(); tick(10); }
     else { streak=0; msg.textContent=`Not quite. The answer is: ${q.a}`; horn(); tick([30,30,30]); }
     body.querySelector("#mc-s").textContent=score;
+    if(rich){ showPop(ok,q); return; }
     if(q.note){ note.textContent=q.note; nx.hidden=false; nx.onclick=next; } else later(next,1700); }
+  function showPop(ok,q){ const p=document.createElement("div"); p.className="mc-pop";
+    p.innerHTML=`<div class="mc-pc ${ok?"ok":"no"}"><div class="mc-v">${ok?"✓ Right!":"✗ Not quite"}</div><div class="mc-a">${q.a==="Gaudí"?"It's by Gaudí":"It's not by Gaudí"}</div>${q.note?`<p>${q.note}</p>`:""}<div class="mc-row"><button class="mc-back" type="button">← Back</button><button class="mc-go" type="button"><i></i><span>${r+1<qs.length?"Next →":"See score"}</span></button></div></div>`;
+    box.appendChild(p); const t=later(()=>{ p.remove(); next(); },3000);
+    p.querySelector(".mc-go").onclick=()=>{ clearTimeout(t); tick(); p.remove(); next(); };
+    p.querySelector(".mc-back").onclick=()=>{ clearTimeout(t); tick(); p.remove(); if(q.note) note.textContent=q.note; nx.hidden=false; nx.onclick=next; }; }
   function next(){ if(++r<qs.length) return round(); const nb=setBest(key,score); body.querySelector("#mc-b").textContent=getBest(key);
     qEl.style.visibility=opts.style.visibility="hidden"; note.textContent=""; nx.hidden=true; msg.textContent=`You scored ${score}.${nb&&score?" New best!":""}`; endSound(score>=qs.length*50);
     const g=body.querySelector("#mc-go"); g.hidden=false; g.onclick=()=>G.start(); }
