@@ -499,16 +499,16 @@
   .gl-head b{font-size:20px}
   .gl-prog{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13px;color:var(--muted)}
   .gl-prog .qz-bar{flex:1}
-  .gl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
-  .gl-card{position:relative;display:flex;flex-direction:column;border:0;padding:0;border-radius:20px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--soft-sh);touch-action:manipulation;transition:transform .12s}
+  .gl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  .gl-card{position:relative;display:flex;flex-direction:column;border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--soft-sh);touch-action:manipulation;transition:transform .12s}
   .gl-card:active{transform:scale(.95)}
-  .gl-art{aspect-ratio:1.25;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(140deg,var(--gc),color-mix(in srgb,var(--gc) 55%,#150505))}
+  .gl-art{aspect-ratio:1.9;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(140deg,var(--gc),color-mix(in srgb,var(--gc) 55%,#150505))}
   .gl-art span{filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));transition:transform .3s}
   .gl-card:hover .gl-art span{transform:scale(1.12) rotate(-6deg)}
-  .gl-in{padding:9px 11px 11px}
-  .gl-in b{display:block;font-size:14px;line-height:1.25}
-  .gl-in small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
-  .gl-badge{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#fff;color:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .gl-in{padding:6px 8px 7px}
+  .gl-in b{display:block;font-size:12px;line-height:1.2}
+  .gl-in small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+  .gl-badge{position:absolute;top:5px;right:5px;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:#fff;color:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2)}
   .gl-badge.done{background:#2e8b57;color:#fff}
   .gl-card.cur{box-shadow:0 0 0 3px var(--accent),var(--soft-sh)}
   .gl-shuf{margin-top:2px}
@@ -743,7 +743,7 @@ const V = {
              d:"Núria Andorrà's own rehearsal space in Poble-sec, full of drums, objects and instruments. Ground floor (baixos)."},
   unmaking: {n:"Unmaking Art Studio", w:"https://www.unmaking-art.com/", ig:"unmakingartstudio", a:"Unmaking Art Studio, C/ de Lancaster 10, Barcelona",
              d:"A not-for-profit studio and artist-run gallery in the Raval, opened in 2024, supporting emerging and underrepresented artists. First stop and meeting point of Darryl Eisden's tour. Metro Liceu (L3)."},
-  taller46: {n:"Taller 46 Barcelona", ig:"studio46barcelona", a:"Taller 46, Av. de la República Argentina 46, Barcelona",
+  taller46: {n:"Studio 46 Barcelona", ig:"studio46barcelona", a:"Studio 46 Barcelona, Av. de la República Argentina 46, 08023 Barcelona",
              d:"A historic printmaking atelier and private gallery in Gràcia, founded in 1974 by master printmaker Joan Barbarà, who printed with Miró, Picasso, Dalí and Tàpies. Metro Vallcarca (L3), 3 min walk."},
   neil:     {n:"Neil Lorenzo's studio", w:"https://www.neil-lorenzo.com", a:"C/ Sardenya 100, 08018 Barcelona",
              d:"The painter's studio at C/ Sardenya 100, 08018 Barcelona."},
@@ -772,13 +772,14 @@ const S = {
 "2027-01-06":[
   {s:"",e:"",title:"Fly to Barcelona",t:"travel"}],
 "2027-01-07":[
-  {s:"08:00",e:"",title:"Caleb lands at BCN",em:"🛬",who:"Delta DL168 from New York (JFK) · Colby · waits at the airport for the rest of the Colby group",t:"travel"},
+  {s:"",e:"",title:"Airport pickup",em:"🙋",who:"<b>Landing 8:00–8:20 (Caleb, Bernice):</b> Albert meets you in arrivals, shows you how to buy your T-usual at the airport metro station (L9 Sud) and how to get to Yugo, then meets you again at Yugo.<br><br><b>Waiting at the airport?</b> Wait at the Starbucks on your left as you come out of the baggage-claim gates (still inside the airport).<br><br><b>Landing 10:25–11:10 (Colby, UNCSA):</b> make your own way by metro. Buy a T-usual at the L9 Sud ticket machines, ride L9 Sud to Zona Universitària, change to L3 (green) towards Trinitat Nova and get off at Drassanes. Yugo is a 5-minute walk. About 60–70 min.<br><br><b>Landing 23:45 (SU, with Abigail):</b> take a taxi (follow the taxi signs; about €35–40, 25–30 min) to Carrer Portal de Santa Madrona 28–30. The concierge checks you in overnight.<br><br><b>Address:</b> Yugo Barcelona Port, Carrer Portal de Santa Madrona 28–30, 08001 Barcelona.<br><b>Delayed or lost?</b> Message us on the group WhatsApp.",v:"yugo",t:"travel"},
+  {s:"08:00",e:"",title:"Caleb lands at BCN",em:"🛬",who:"Delta DL5843 Portland (PWM) → New York (JFK), then Delta DL168 JFK → Barcelona · Colby",t:"travel"},
   {s:"08:20",e:"",title:"Bernice lands at BCN",em:"🛬",who:"United UA 1536 from Raleigh-Durham (RDU) via Newark (EWR) · UNCG",t:"travel"},
-  {s:"10:25",e:"",title:"Colby group (3) lands at BCN",em:"🛬",who:"American Airlines AA66 from New York (JFK) · Freya, James & Clara",t:"travel"},
+  {s:"10:25",e:"",title:"Colby group (3) lands at BCN",em:"🛬",who:"American Airlines AA66 from New York (JFK) · Freya, James & Clara (Clara connects from Portland (PWM) on Delta DL5843)",t:"travel"},
   {s:"11:10",e:"",title:"UNCSA group (4) lands at BCN",em:"🛬",who:"Flight DL8557 from Paris (CDG) · with Betsy Towns",t:"travel"},
-  {s:"15:00",e:"17:00",title:"Check-in",em:"🧳",who:"Yugo rooms are ready from 3 PM",v:"yugo",t:"social"},
-  {s:"17:00",e:"19:00",title:"Welcome gathering & ice-breaker games",who:"In a private room at Yugo",v:"yugo",t:"social"},
-  {s:"23:45",e:"",title:"SU group (4) lands at BCN",em:"🛬",who:"TAP Air Portugal from Washington (IAD) via Lisbon · with Abigail Gómez<br>Yugo's concierge is on duty overnight, so you check in as normal when you arrive, even around midnight.",t:"travel"}],
+  {s:"15:00",e:"16:00",title:"Check-in",em:"🧳",who:"Yugo rooms are ready from 3 PM",v:"yugo",t:"social"},
+  {s:"16:00",e:"18:00",title:"Welcome gathering & ice-breaker games",who:"In a private room at Yugo. Still travelling? Join on Zoom.",v:"yugo",t:"social",link:["Join on Zoom","https://drexel.zoom.us/j/4505337024"]},
+  {s:"23:45",e:"",title:"SU group (4) lands at BCN",em:"🛬",who:"TAP Air Portugal from Washington (IAD) via Lisbon · with Abigail Gómez",t:"travel"}],
 "2027-01-08":[
   {s:"10:00",e:"13:00",title:"Collaborating Strategies workshop",who:"Albert Quesada & Katie Vickers",v:"visiva",t:"workshop",ar:"Albert Quesada & Katie Vickers"},
   {s:"14:00",e:"18:00",title:"Guided city tour",who:"with Catalina Girona · meet in the Yugo foyer",v:"yugo",t:"outing",ar:"Catalina Girona"},
@@ -794,7 +795,7 @@ const S = {
   {s:"18:00",e:"20:00",title:"Talk with Joaquín Jara",v:"joaquin",t:"talk",ar:"Joaquín Jara"}],
 "2027-01-11":[
   {s:"10:00",e:"13:00",title:"Hands-on materials workshop: clay, mud, paint",who:"Joaquín Jara",v:"joaquin",t:"guest",ar:"Joaquín Jara"},
-  {s:"14:00",e:"17:00",title:"Arts studios tour & talk",who:"with Darryl Eisden · meet at Unmaking Art Studio, then metro L3 Liceu → Vallcarca to Taller 46",vs:["unmaking","taller46"],t:"outing",ar:"Darryl Eisden"},
+  {s:"14:00",e:"17:00",title:"Arts studios tour & talk",who:"with Darryl Eisden · meet at Unmaking Art Studio, then metro L3 Liceu → Vallcarca to Studio 46",vs:["unmaking","taller46"],t:"outing",ar:"Darryl Eisden"},
   {s:"19:30",e:"20:30",title:"Flamenco at Las Brujas",who:"Live flamenco in a 17th-century cellar in the Gothic Quarter",v:"brujas",t:"perf",link:["Las Brujas","https://lasbrujasflamenco.com/"]}],
 "2027-01-12":[
   {s:"10:00",e:"13:00",title:"Visual artists workshop",who:"Neil Lorenzo · at his studio, C/ Sardenya 100",v:"neil",t:"guest",ar:"Neil Lorenzo"},
@@ -1162,11 +1163,11 @@ let ovMode="list"; try{ ovMode=localStorage.getItem("ov-mode")||"list"; }catch(_
 // Flights (Overview → ✈️). Times are local to each airport. c = [time, date, detail]; null = still to confirm.
 const FL = [
   // d = leaves the US (Wed 6 Jan), a = lands in BCN (Thu 7 Jan): [time, detail]. out = going home, by day: [icon, time, detail]. null time = to confirm.
-  {who:"Caleb", u:"Colby", d:["6:25 PM","New York (JFK) · DL168 · from Portland (PWM)"], a:["8:00 AM","T1 · DL168"], out:{"2027-01-23":[["🛫",null,"Flies home with Annie"]]}},
+  {who:"Caleb", u:"Colby", d:["6:25 PM","New York (JFK) · DL168 · from Portland (PWM) on DL5843 · earlier flight, lands ~2 h before the Colby group"], a:["8:00 AM","T1 · DL168"], out:{"2027-01-23":[["🛫",null,"Flies home with Annie"]]}},
   {who:"Bernice", u:"UNCG", d:[null,"Raleigh-Durham (RDU) · United via Newark"], a:["8:20 AM","UA 1536"], out:{"2027-01-18":[["🛫",null,"Return flight to come"]]}},
   {who:"Freya", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🛫","7:30 AM","Vueling VY6070"],["🛬",null,"Florence (FLR)"]]}},
   {who:"James", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Boston (BOS)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🚆",null,"Train to Madrid"]],"2027-01-27":[["🛫","4:15 PM","Madrid · AA8801"],["🛬",null,"Maine"]]}},
-  {who:"Clara", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-23":[["🛫","3:25 PM","EgyptAir MS768"],["🛬",null,"Cairo (CAI)"]]}},
+  {who:"Clara", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM) on DL5843"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-23":[["🛫","3:25 PM","EgyptAir MS768"],["🛬",null,"Cairo (CAI)"]]}},
   {who:"UNCSA", u:"Hattie, Natalia, Ryan + Betsy Towns", d:["6:25 PM","Raleigh-Durham (RDU) · DL8761 via Paris (CDG)"], a:["11:10 AM","DL8557"], out:{"2027-01-18":[["🛫",null,"Return flight to come"]]}},
   {who:"SU", u:"Allee, Elijah, Andrew + Abigail Gómez", d:["10:30 PM","Washington (IAD) · TAP via Lisbon"], a:["11:45 PM","TAP"], out:{"2027-01-17":[["🛫","10:55 AM","TAP via Lisbon"],["🛬","8:35 PM","Washington (IAD)"]]}},
 ];
@@ -1943,7 +1944,7 @@ function renderGettingAround(){
     <h2>✈️ Airport ↔ Yugo</h2>
     <div class="card"><b>Metro:</b> L9 Sud from the airport to Zona Universitària, then L3 (green) to Drassanes. About 60–70 min. Covered by your T-usual.<br><br>
       <b>Aerobús + metro:</b> Aerobús to Plaça de Catalunya, then L3 to Drassanes. About 45–55 min. The Aerobús is €7.45 one way and is not covered by the T-usual.<br><br>
-      <b>Taxi:</b> about €35–40, 25–30 min, from the official rank outside arrivals.<br><br>
+      <b>Taxi:</b> follow the taxi signs from arrivals. About €35–40, 25–30 min.<br><br>
       ⏰ <b>Going home:</b> check out of Yugo by 10 AM and be at the airport 2 to 3 hours before your flight.
       <div class="links"><a href="https://aerobusbarcelona.es/en/" target="_blank" rel="noopener">Aerobús ↗</a></div></div>
     <h2 id="metro-map">🗺️ Metro map</h2>

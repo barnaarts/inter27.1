@@ -48,9 +48,9 @@ DESCRIPTION:Flight DL8557 from Paris (CDG) · with Betsy Towns\nLatest time
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-07-1@barnaarts.com
-DTSTAMP:20261126T140823Z
+DTSTAMP:20261212090000Z
 DTSTART:20270107T140000Z
-DTEND:20270107T160000Z
+DTEND:20270107T150000Z
 SUMMARY:Check-in
 LOCATION:Yugo Barcelona Port\, C/ Portal de Santa Madrona 28\, Barcelona
 DESCRIPTION:Yugo rooms are ready from 3 PM\nLatest times and changes are in
@@ -58,13 +58,14 @@ DESCRIPTION:Yugo rooms are ready from 3 PM\nLatest times and changes are in
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-07-2@barnaarts.com
-DTSTAMP:20261126T140823Z
-DTSTART:20270107T160000Z
-DTEND:20270107T180000Z
+DTSTAMP:20261212090000Z
+DTSTART:20270107T150000Z
+DTEND:20270107T170000Z
 SUMMARY:Welcome gathering & ice-breaker games
 LOCATION:Yugo Barcelona Port\, C/ Portal de Santa Madrona 28\, Barcelona
-DESCRIPTION:In a private room at Yugo\nLatest times and changes are in the 
- program app.
+DESCRIPTION:In a private room at Yugo. Still travelling? Join on Zoom: https:
+ //drexel.zoom.us/j/4505337024\nLatest times and changes are in the progra
+ m app.
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-07-su@barnaarts.com
