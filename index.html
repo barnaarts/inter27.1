@@ -719,6 +719,10 @@ const UPDATED = "10 Dec 2026";
 // g = groups rooms of the same building on the Venues tab; d = description for the Venues tab; ig = Instagram handle without @
 // The Venues tab and map always list venues in order of first visit (computed from the schedule).
 const V = {
+  // Transit stops for the airport → hostel route (not venues: no sessions, never listed)
+  apt:      {n:"Barcelona Airport — Terminal 1", a:"Aeroport T1, El Prat de Llobregat", tr:1, ico:"✈️", lab:"Start", ttl:"Land at the airport", s:"Follow the orange metro signs to the L9 Sud station and buy a T-usual at the machines"},
+  zuni:     {n:"Zona Universitària", a:"Estació Zona Universitària, Barcelona", tr:1, ico:"🔁", lab:"Change", s:"Change from L9 Sud to L3 (green) towards Trinitat Nova"},
+  drass:    {n:"Drassanes", a:"Estació Drassanes, Barcelona", tr:1, ico:"🚇", lab:"Get off", s:"Get off here and walk 5 min to Yugo"},
   yugo:     {n:"Yugo Barcelona Port", a:"Yugo Barcelona Port, C/ Portal de Santa Madrona 28, Barcelona", home:1,
              d:"Your home in Barcelona: a student residence near the bottom of La Rambla, right next to Arts Santa Mònica and a short walk from the sea. Shared kitchens for cooking, plus a gym, common rooms and study spaces."},
   pedrera:  {n:"La Pedrera (Casa Milà)", w:"https://www.lapedrera.com/en", a:"La Pedrera, Pg. de Gràcia 92, Barcelona",
@@ -772,7 +776,7 @@ const S = {
 "2027-01-06":[
   {s:"",e:"",title:"Fly to Barcelona",t:"travel",go:["Airport pickup","#jan-7-0"]}],
 "2027-01-07":[
-  {s:"",e:"",title:"Airport pickup",em:"🙋",who:"<b>Landing 8:00–8:20 (Caleb, Bernice):</b> Albert meets you in arrivals, shows you how to buy your T-usual at the airport metro station (L9 Sud) and how to get to Yugo, then meets you again at Yugo.<br><br><b>Waiting at the airport?</b> Wait at the Starbucks on your left as you come out of the baggage-claim gates (still inside the airport).<br><br><b>Landing 10:25–11:10 (Colby, UNCSA):</b> make your own way by metro. Buy a T-usual at the L9 Sud ticket machines, ride L9 Sud to Zona Universitària, change to L3 (green) towards Trinitat Nova and get off at Drassanes. Yugo is a 5-minute walk. About 60–70 min.<br><br><b>Landing 23:45 (SU, with Abigail):</b> take a taxi (follow the taxi signs; about €35–40, 25–30 min) to Carrer Portal de Santa Madrona 28–30. The concierge checks you in overnight.<br><br><b>Address:</b> Yugo Barcelona Port, Carrer Portal de Santa Madrona 28–30, 08001 Barcelona.<br><b>Delayed or lost?</b> Message us on the group WhatsApp.",v:"yugo",t:"travel"},
+  {s:"",e:"",title:"Airport pickup",em:"🙋",who:"<b>Landing 8:00–8:20 (Caleb, Bernice):</b> Albert meets you in arrivals, shows you how to buy your T-usual at the airport metro station (L9 Sud) and how to get to Yugo, then meets you again at Yugo.<br><br><b>Waiting at the airport?</b> Wait at the Starbucks on your left as you come out of the baggage-claim gates (still inside the airport).<br><br><b>Landing 10:25–11:10 (Colby, UNCSA):</b> make your own way by metro. Buy a T-usual at the L9 Sud ticket machines, ride L9 Sud to Zona Universitària, change to L3 (green) towards Trinitat Nova and get off at Drassanes. Yugo is a 5-minute walk. About 60–70 min.<br><br><b>Landing 23:45 (SU, with Abigail):</b> take a taxi (follow the taxi signs; about €35–40, 25–30 min) to Carrer Portal de Santa Madrona 28–30. The concierge checks you in overnight.<br><br><b>Address:</b> Yugo Barcelona Port, Carrer Portal de Santa Madrona 28–30, 08001 Barcelona.<br><b>Delayed or lost?</b> Message us on the group WhatsApp.",v:"yugo",t:"travel",route:"airport"},
   {s:"08:00",e:"",title:"Caleb lands at BCN",em:"🛬",who:"Delta DL5843 Portland (PWM) → New York (JFK), then Delta DL168 JFK → Barcelona · Colby",t:"travel"},
   {s:"08:20",e:"",title:"Bernice lands at BCN",em:"🛬",who:"United UA 1536 from Raleigh-Durham (RDU) via Newark (EWR) · UNCG",t:"travel"},
   {s:"10:25",e:"",title:"Colby group (3) lands at BCN",em:"🛬",who:"American Airlines AA66 from New York (JFK) · Freya, James & Clara (Clara connects from Portland (PWM) on Delta DL5843)",t:"travel"},
@@ -1285,6 +1289,7 @@ function renderSchedule(){
       <div class="body">
         <div class="title">${ico(x)} ${x.title}</div>
         ${x.who?`<div class="who">${x.who}</div>`:""}
+        ${x.route?`<div class="routebar"><span class="rpill"><span class="rl">🚇 Metro</span><button type="button" class="rp" data-route="${x.route}"><b data-t="▶ Play">▶ Play</b></button><button type="button" class="rs" data-route="${x.route}" data-steps="1">☰ Map</button></span></div>`:""}
         ${x.vs?x.vs.map(k=>`<div class="where">${V[k].n}<br><span class="who">${street(V[k])}</span></div><a class="map" href="${mapLink(V[k].a)}" target="_blank" rel="noopener">Maps →</a>${V[k].ig?`<a class="map" style="margin-left:6px" href="https://instagram.com/${V[k].ig}" target="_blank" rel="noopener">IG ↗</a>`:""}`).join(""):""}
         ${venue?`<div class="where">${venue.n}${venue.a?`<br><span class="who">${street(venue)}</span>`:""}</div>${venue.ig?`<a class="map" href="https://instagram.com/${venue.ig}" target="_blank" rel="noopener">IG ↗</a>`:""}`:x.vs?"":
           (x.t!=="travel"&&x.t!=="free"?`<div class="where who">Location to be announced</div>`:"")}
@@ -1425,8 +1430,23 @@ const VC = {
   caldera:[41.3832,2.1322], santam:[41.3767,2.1761], visiva:[41.3783,2.1598], piconera:[41.3721,2.1617],
   joaquin:[41.3796,2.1693], nuriaand:[41.3737,2.1590], neil:[41.3963,2.1831], auditori:[41.3984,2.1868], servei:[41.3928,2.1653], lliure:[41.3724,2.1587],
   mercat:[41.3718,2.1574], filmo:[41.3792,2.1697], tapies:[41.3915,2.1636], upf:[41.3901,2.1912], upfw:[41.3897,2.1916], macba:[41.3833,2.1668],
-  unmaking:[41.3787,2.1734], taller46:[41.4112,2.1437]
+  unmaking:[41.3787,2.1734], taller46:[41.4112,2.1437],
+  apt:[41.2887,2.0727], zuni:[41.3846,2.1124], drass:[41.3766,2.1757]
 };
+// Track geometry between two stops (station by station), so the route follows the metro line instead of a straight line
+const PATH = {
+  "apt>zuni":[[41.3037,2.0726],[41.3123,2.0783],[41.3195,2.0858],[41.3253,2.0922],[41.3304,2.0960],[41.3347,2.1034],[41.3380,2.1222],[41.3471,2.1299],[41.3550,2.1263],[41.3596,2.1253],[41.3641,2.1207],[41.3684,2.1176],[41.3755,2.1186]],
+  "zuni>drass":[[41.3874,2.1173],[41.3879,2.1265],[41.3836,2.1307],[41.3792,2.1367],[41.3795,2.1405],[41.3775,2.1458],[41.3752,2.1488],[41.3746,2.1601],[41.3751,2.1683]]
+};
+function legPath(a,b){ return [VC[a],...(PATH[a+">"+b]||[]),VC[b]]; }
+function pathLen(pts){ let t=0; for(let i=1;i<pts.length;i++) t+=L.latLng(pts[i-1]).distanceTo(L.latLng(pts[i])); return t; }
+// Point at fraction f (0–1) of the way along pts, plus the segment it is on
+function alongPath(pts,f){
+  const tot=pathLen(pts); let d=f*tot;
+  for(let i=1;i<pts.length;i++){ const A=pts[i-1], B=pts[i], s=L.latLng(A).distanceTo(L.latLng(B));
+    if(d<=s||i===pts.length-1){ const k=s?Math.min(1,d/s):0; return {p:[A[0]+(B[0]-A[0])*k, A[1]+(B[1]-A[1])*k], A, B}; } d-=s; }
+  return {p:pts[0],A:pts[0],B:pts[pts.length-1]};
+}
 const vkey = k => V[k] && V[k].g ? V[k].g : k;
 function venueDays(){
   const days = {}, first = {};
@@ -1555,7 +1575,9 @@ const STN = {yugo:"Drassanes (L3)", caldera:"Les Corts (L3)", taller46:"Vallcarc
   visiva:"Poble Sec (L3) or Sant Antoni (L2)", macba:"Liceu (L3)", filmo:"Liceu (L3)", joaquin:"Liceu (L3)", unmaking:"Liceu (L3)", santam:"Drassanes (L3)"};
 const WALK_MAX = 25; // minutes; longer than this → public transport
 function walkMin(A,B){ return Math.max(1, Math.round(L.latLng(A).distanceTo(L.latLng(B))*1.35/80)); }
+const AIRPORT_PLAN = ["apt","zuni","drass"];
 function dayPlan(d){
+  if(d==="airport") return [...AIRPORT_PLAN.map((k,i)=>({k,start:i?0:1,evs:[]})), {k:"yugo",end:1,ttl:"Arrive at the hostel",evs:[]}];
   // Stops in order with the first session time at each
   const stops=[];
   for(const x of [...(S[d]||[])].sort((a,b)=>(a.s||"").localeCompare(b.s||"")))
@@ -1569,7 +1591,14 @@ function dayPlan(d){
   if(seq.length>2 && seq[seq.length-2].k==="yugo") seq.splice(seq.length-2,1);
   return seq;
 }
+const LEG = {
+  "apt>zuni":{walk:false,how:`🚇 <b>L9 Sud</b> (orange) towards Zona Universitària · 14 stops, about 35 min <small>· trains every ~7 min</small>`},
+  "zuni>drass":{walk:false,how:`🚇 <b>L3</b> (green) towards Trinitat Nova · 10 stops, about 20 min <small>· same platform area, follow the green L3 signs</small>`},
+  "drass>yugo":{walk:true,m:5,how:`🚶 Walk · about 5 min <small>· along Av. de les Drassanes, then Portal de Santa Madrona</small>`}
+};
 function legInfo(a,b){
+  const fx=LEG[a+">"+b];
+  if(fx) return Object.assign({m:0,url:`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(V[a].a)}&destination=${encodeURIComponent(V[b].a)}&travelmode=${fx.walk?"walking":"transit"}`},fx);
   const A=VC[a], B=VC[b], m=walkMin(A,B), walk=m<=WALK_MAX;
   const url=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(V[a].a)}&destination=${encodeURIComponent(V[b].a)}&travelmode=${walk?"walking":"transit"}`;
   let how = walk ? `🚶 Walk · about ${m} min` : `🚇 Metro${STN[a]&&STN[b]&&STN[a]!==STN[b]?` · ${STN[a]} → ${STN[b]}`:""} <small>· ${(L.latLng(A).distanceTo(L.latLng(B))*1.35/1000).toFixed(1)} km on foot (about ${m} min)</small>`;
@@ -1578,15 +1607,17 @@ function legInfo(a,b){
 function renderSteps(d){
   const box=document.getElementById("vsteps"); if(!box) return;
   const seq=dayPlan(d);
-  let n=0, h=`<h3>Step by step · ${fmt(d,{weekday:"long",month:"short",day:"numeric"})}</h3>`;
+  const apt=d==="airport";
+  let n=0, h=`<h3>${apt?"Airport → hostel by metro":`Step by step · ${fmt(d,{weekday:"long",month:"short",day:"numeric"})}`}</h3>`;
   seq.forEach((p,i)=>{
     const home=p.k==="yugo", v=V[p.k];
     p.n = home ? 0 : ++n;
     const evs=(p.evs||[]).map(x=>`<a class="vev" data-close="1" href="${evLink(d,y=>y===x)}">${x.s?t12(x.s)+" · ":""}${x.title} →</a>`).join("");
-    h+=`<div class="vstep${home?" home":""}" data-st="${i}"><span class="vsi">${home?"🏠":p.n}</span><div><b>${home?(p.start?"Start at the hostel":"Back to the hostel"):v.n.split(" — ")[0]}</b><div class="vsm">${street(v)}</div>${evs}</div>${VPHOTOS[p.k]?`<img src="${VPHOTOS[p.k]}" alt="">`:""}</div>`;
+    h+=`<div class="vstep${home?" home":""}" data-st="${i}"><span class="vsi">${home?"🏠":(v.ico||p.n)}</span><div><b>${p.ttl||v.ttl||(home?(p.start?"Start at the hostel":"Back to the hostel"):v.n.split(" — ")[0])}</b><div class="vsm">${v.tr?v.s:street(v)}</div>${evs}</div>${VPHOTOS[p.k]?`<img src="${VPHOTOS[p.k]}" alt="">`:""}</div>`;
     if(i<seq.length-1){ const g=legInfo(p.k,seq[i+1].k); h+=`<div class="vleg" data-lg="${i}">${g.how}<a href="${g.url}" target="_blank" rel="noopener">Directions ↗</a></div>`; }
   });
-  box.innerHTML=h+`<p class="vnote">Walking times are estimates. Over ${WALK_MAX} min on foot, take the metro: the Directions link opens the live route.</p>`;
+  box.innerHTML=h+(apt?`<p class="vnote">About 60–70 min in total. Landing at Terminal 2? L9 Sud also stops at Aeroport T2 (one stop after T1): same route. The Directions links open the live route.</p>`
+    :`<p class="vnote">Walking times are estimates. Over ${WALK_MAX} min on foot, take the metro: the Directions link opens the live route.</p>`);
 }
 // ---- Travel sounds for the route player (as in the Disney app): footsteps when walking, a metro ride, a ding at each stop, a snore back at the hostel
 let TG=null, TNB=null;
@@ -1645,20 +1676,22 @@ function ensureTour(){
 function drawDayRoute(d){
   tlayer.clearLayers();
   const seq=dayPlan(d), {days, first}=venueDays();
-  const route=seq.map(p=>VC[p.k]);
-  L.polyline(route,{color:"#ff3438",weight:3,opacity:.75,dashArray:"6 8",interactive:false}).addTo(tlayer);
-  for(let i=0;i<route.length-1;i++){
-    const A=route[i], B=route[i+1]; if(L.latLng(A).distanceTo(L.latLng(B))<300) continue;
+  const legs=seq.slice(1).map((p,i)=>legPath(seq[i].k,p.k));
+  L.polyline(legs.flatMap((pts,i)=>i?pts.slice(1):pts),{color:"#ff3438",weight:3,opacity:.75,dashArray:"6 8",interactive:false}).addTo(tlayer);
+  for(let i=0;i<legs.length;i++){
+    if(pathLen(legs[i])<300) continue;
+    const at=alongPath(legs[i],.6), A=at.A, B=at.B;
     const pa=L.CRS.EPSG3857.project(L.latLng(A)), pb=L.CRS.EPSG3857.project(L.latLng(B));
-    const ang=Math.atan2(-(pb.y-pa.y), pb.x-pa.x)*180/Math.PI, t=.6;
-    L.marker([A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t],{interactive:false,keyboard:false,icon:L.divIcon({className:"rarrow",iconSize:[30,30],iconAnchor:[15,15],
+    const ang=Math.atan2(-(pb.y-pa.y), pb.x-pa.x)*180/Math.PI;
+    L.marker(at.p,{interactive:false,keyboard:false,icon:L.divIcon({className:"rarrow",iconSize:[30,30],iconAnchor:[15,15],
       html:`<svg viewBox="0 0 30 30" width="30" height="30"><path d="M5 6 L26 15 L5 24 L11 15 Z" fill="#fff" stroke="#ff3438" stroke-width="2.2" stroke-linejoin="round" transform="rotate(${ang.toFixed(1)} 15 15)"/></svg>`})}).addTo(tlayer);
   }
   let n=0; const seen=new Set();
   seq.forEach(p=>{ if(seen.has(p.k)) return; seen.add(p.k);
-    const home=p.k==="yugo", t=first[p.k]||"free", num=home?0:++n;
+    const home=p.k==="yugo", v=V[p.k], t=v.tr?"travel":(first[p.k]||"free"), num=home?0:++n;
+    const pop=v.tr?`<div class="vpop"><h4>${v.n.split(" — ")[0]}</h4><div class="addr">${v.s}</div><div class="links"><a href="${mapLink(v.a)}" target="_blank" rel="noopener">Maps ↗</a></div></div>`:venuePopup(p.k,days);
     L.marker(VC[p.k],{zIndexOffset:home?1000:0,icon:L.divIcon({className:"",iconSize:home?[36,36]:[30,30],iconAnchor:home?[18,36]:[15,30],popupAnchor:[0,home?-34:-28],
-      html:`<div class="vpin${home?" home":""}" style="--pc:${home?"#ff3438":`var(${COL[t]})`}">${num?`<b>${num}</b>`:`<span>🏠</span>`}</div>`})}).bindPopup(venuePopup(p.k,days),{maxWidth:260}).addTo(tlayer);
+      html:`<div class="vpin${home?" home":""}" style="--pc:${home?"#ff3438":`var(${COL[t]})`}">${home?`<span>🏠</span>`:v.ico?`<span>${v.ico}</span>`:`<b>${num}</b>`}</div>`})}).bindPopup(pop,{maxWidth:260}).addTo(tlayer);
   });
 }
 function openRoute(d,steps){
@@ -1666,7 +1699,7 @@ function openRoute(d,steps){
     ensureTour(); tourDay=d;
     const t=document.getElementById("tour"); t.classList.add("open");
     document.documentElement.style.overflow="hidden";
-    document.getElementById("tday").textContent=fmt(d,{weekday:"long",month:"short",day:"numeric"});
+    document.getElementById("tday").textContent=d==="airport"?"✈️ Airport → Hostel":fmt(d,{weekday:"long",month:"short",day:"numeric"});
     document.getElementById("tsheet").classList.toggle("open",!!steps); document.getElementById("tstepsbtn").classList.toggle("on",!!steps);
     renderSteps(d);
     if(!tmap){
@@ -1690,7 +1723,7 @@ function showCard(p,d,dur){
   if(!p){ c.classList.remove("show"); c.innerHTML=""; return; }
   const v=V[p.k], home=p.k==="yugo";
   const ev=(p.evs||[])[0];
-  const html=`${VPHOTOS[p.k]?`<img src="${VPHOTOS[p.k]}" alt="">`:""}<div>${home?'<span class="vn">🏠 Hostel</span>':`<span class="vn">Stop ${p.n}</span>`}<b>${home?(p.start?"Start at the hostel":"Back to the hostel"):v.n.split(" — ")[0]}</b>${ev?`<a href="${evLink(d,y=>y===ev)}">${ev.s?t12(ev.s)+" · ":""}${ev.title} →</a>`:street(v)}</div>`;
+  const html=`${VPHOTOS[p.k]?`<img src="${VPHOTOS[p.k]}" alt="">`:""}<div>${home?'<span class="vn">🏠 Hostel</span>':`<span class="vn">${v.tr?`${v.ico} ${v.lab}`:`Stop ${p.n}`}</span>`}<b>${p.ttl||v.ttl||(home?(p.start?"Start at the hostel":"Back to the hostel"):v.n.split(" — ")[0])}</b>${ev?`<a href="${evLink(d,y=>y===ev)}">${ev.s?t12(ev.s)+" · ":""}${ev.title} →</a>`:(v.tr?v.s:street(v))}</div>`;
   const old=[...c.querySelectorAll(".vcs:not(.out)")];
   const n=document.createElement("div"); n.className="vcs"+(old.length?" in":""); n.innerHTML=html; c.appendChild(n);
   const t=dur||500, tr=`transform ${t}ms cubic-bezier(.45,0,.55,1),opacity ${t}ms cubic-bezier(.45,0,.55,1)`;
@@ -1728,26 +1761,29 @@ function playTour(){
   // n numbers for the card
   let n=0; seq.forEach(p=>{ p.n=p.k==="yugo"?0:++n; });
   (async()=>{
-    tourMk=L.marker(VC.yugo,{icon,interactive:false,keyboard:false,zIndexOffset:3000}).addTo(tmap);
+    tourMk=L.marker(VC[seq[0].k],{icon,interactive:false,keyboard:false,zIndexOffset:3000}).addTo(tmap);
     tourMark('.vstep[data-st="0"]'); showCard(seq[0],d);
-    if(seq.length>1) setMode(legInfo(seq[0].k,seq[1].k).walk,VC[seq[0].k],VC[seq[1].k]);
+    if(seq.length>1){ const p0=legPath(seq[0].k,seq[1].k); setMode(legInfo(seq[0].k,seq[1].k).walk,p0[0],p0[1]); }
     await wait(1400);
     for(let i=0;i<seq.length-1;i++){
       if(!alive()) return;
-      const A=VC[seq[i].k], B=VC[seq[i+1].k];
+      const A=VC[seq[i].k], B=VC[seq[i+1].k], pts=legPath(seq[i].k,seq[i+1].k), trk=pts.length>2, metro=!legInfo(seq[i].k,seq[i+1].k).walk;
       tourMark(`.vleg[data-lg="${i}"]`);
-      const dur=Math.min(3400,Math.max(1500,L.latLng(A).distanceTo(L.latLng(B))*0.9));
+      const dur=Math.min(trk?5200:3400,Math.max(1500,pathLen(pts)*0.9));
       showCard(seq[i+1],d,dur); // the next place slides in while the walker/metro travels
       if(legInfo(seq[i].k,seq[i+1].k).walk) walkSound(dur); else metroSound(dur);
       await new Promise(res=>{ const t0=performance.now(); const step=t=>{ if(!alive()) return res();
         const k=Math.min(1,(t-t0)/dur), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-        tourMk.setLatLng([A[0]+(B[0]-A[0])*e, A[1]+(B[1]-A[1])*e]); k<1?requestAnimationFrame(step):res(); }; requestAnimationFrame(step); });
+        if(trk){ const at=alongPath(pts,e); tourMk.setLatLng(at.p);
+          if(metro){ const ts=tourMk.getElement()&&tourMk.getElement().querySelector(".tr svg"); if(ts) ts.style.transform=`rotate(${angle(at.A,at.B).toFixed(1)}deg)`; } }
+        else tourMk.setLatLng([A[0]+(B[0]-A[0])*e, A[1]+(B[1]-A[1])*e]);
+        k<1?requestAnimationFrame(step):res(); }; requestAnimationFrame(step); });
       if(!alive()) return;
       tourMark(`.vstep[data-st="${i+1}"]`); haptic(8);
       if(i+1===seq.length-1){ const me=tourMk&&tourMk.getElement(); if(me) me.innerHTML='<span style="font-size:24px;line-height:30px">😴</span>'; tourSnore(); await wait(2600); if(!alive()) return; }
       else tourDing();
       // start morphing into the next leg's walker/metro straight away
-      if(i+2<seq.length) setMode(legInfo(seq[i+1].k,seq[i+2].k).walk,B,VC[seq[i+2].k]);
+      if(i+2<seq.length){ const pn=legPath(seq[i+1].k,seq[i+2].k); setMode(legInfo(seq[i+1].k,seq[i+2].k).walk,pn[0],pn[1]); }
       await wait(1100);
     }
     if(!alive()) return;
