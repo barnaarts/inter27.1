@@ -2509,7 +2509,7 @@ const TRIVIA={title:"Artists trivia", start(){
 
 // Generic multiple-choice game: items [{q, a, o:[wrong…], img, note}]
 function mcGame(key,title,intro,items,R,optsFn){ const G={title, start(){
-  const qs=key==="gaudi" ? shuffle([...shuffle(items.filter(x=>x.img)).slice(0,7),...shuffle(items.filter(x=>!x.img)).slice(0,Math.max(0,R-7))]) : shuffle(items).slice(0,Math.min(R,items.length)); let r=0, score=0, streak=0, answered=false;
+  const qs=shuffle(items).slice(0,Math.min(R,items.length)); let r=0, score=0, streak=0, answered=false;
   body.innerHTML=`<p class="g-msg" id="mc-msg">${intro}</p><div class="tv-q" id="mc-q"></div><div class="qz-opts" id="mc-opts"></div><div class="mc-note" id="mc-note"></div>
     <div class="g-score">Question <b id="mc-r">1</b>/${qs.length} · Score <b id="mc-s">0</b> · Best <b id="mc-b">${getBest(key)}</b></div><button class="g-btn" id="mc-next" hidden>Next →</button><button class="g-btn" id="mc-go" hidden>Play again</button>`;
   const qEl=body.querySelector("#mc-q"), opts=body.querySelector("#mc-opts"), note=body.querySelector("#mc-note"), msg=body.querySelector("#mc-msg"), nx=body.querySelector("#mc-next");
@@ -2582,8 +2582,8 @@ const TIMELINE={title:"Program timeline", start(){
 const GAUDI=[
   ["La Pedrera (Casa Milà)",1,"Gaudí, 1906–1912. You visit it in the program.","img/v-pedrera.jpg"],
   ["Casa Batlló",1,"Gaudí remodelled it in 1904–1906. You visit it too.","img/v-batllo.jpg"],
-  ["The Sagrada Família",1,"Gaudí worked on it from 1883 until his death in 1926. It's still being built."],
-  ["Park Güell",1,"Gaudí, 1900–1914, originally planned as a garden city."],
+  ["The Sagrada Família",1,"Gaudí worked on it from 1883 until his death in 1926. It's still being built.","img/g-sagrada.jpg"],
+  ["Park Güell",1,"Gaudí, 1900–1914, originally planned as a garden city.",["img/g-parkguell.jpg","img/g-parkguell-drac.jpg"]],
   ["Palau Güell, just off La Rambla",1,"One of Gaudí's early works (1886–1890), a few minutes' walk from Yugo.","img/g-palauguell.jpg"],
   ["Casa Vicens",1,"Gaudí's first important house, in Gràcia (1883–1885).",["img/g-vicens.jpg","img/g-vicens-garden.jpg"]],
   ["The smoking room at Casa Vicens",1,"Gaudí, 1883–1885. Its ceiling and tiles show his early love of Islamic-inspired design.","img/g-vicens-in.jpg"],
@@ -2595,13 +2595,13 @@ const GAUDI=[
   ["Barcelona Cathedral",0,"Mostly Gothic, 13th–15th centuries. The façade is neo-Gothic, finished in 1913.","img/g-catedral.jpg"],
   ["The Tibidabo church (Sagrat Cor)",0,"By Enric Sagnier, built 1902–1961 on top of the hill above the city.","img/g-tibidabo.jpg"],
   ["Camp Nou, FC Barcelona's stadium",0,"Opened in 1957, designed by Francesc Mitjans and Josep Soteras.","img/g-campnou.jpg"],
-  ["The Barcelona Pavilion",0,"By Ludwig Mies van der Rohe, for the 1929 International Exposition."],
+  ["The Barcelona Pavilion",0,"By Ludwig Mies van der Rohe, for the 1929 International Exposition.","img/g-pavello.jpg"],
   ["Torre Glòries (the 'bullet' tower)",0,"By Jean Nouvel, finished in 2005.","img/g-glories.jpg"],
   ["MACBA",0,"The museum building is by Richard Meier (1995).","img/v-macba.jpg"],
   ["Museu Tàpies building",0,"Built by Domènech i Montaner as a publishing house; the wire sculpture on top is by Tàpies.","img/v-tapies.jpg"],
-  ["Fundació Joan Miró",0,"By Josep Lluís Sert, a friend of Miró."],
-  ["The Arc de Triomf",0,"By Josep Vilaseca, for the 1888 Universal Exposition."],
-  ["The W Hotel ('the sail')",0,"By Ricardo Bofill."],
+  ["Fundació Joan Miró",0,"By Josep Lluís Sert, a friend of Miró.","img/g-miro.jpg"],
+  ["The Arc de Triomf",0,"By Josep Vilaseca, for the 1888 Universal Exposition.","img/g-arc.jpg"],
+  ["The W Hotel ('the sail')",0,"By Ricardo Bofill.","img/g-whotel.jpg"],
 ].map(([n,g,note,img])=>({q:n,a:g?"Gaudí":"Not Gaudí",note,img}));
 const GAUDIG=mcGame("gaudi","Gaudí or not?","Barcelona is full of amazing buildings, but not all of them are by Gaudí. Which are his?",GAUDI,10,()=>["Gaudí","Not Gaudí"]);
 
