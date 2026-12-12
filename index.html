@@ -770,7 +770,7 @@ const V = {
 // t: type → colour. opt = optional, tbc = to be confirmed, ext = extension group only
 const S = {
 "2027-01-06":[
-  {s:"",e:"",title:"Fly to Barcelona",t:"travel"}],
+  {s:"",e:"",title:"Fly to Barcelona",t:"travel",go:["Airport pickup","#jan-7-0"]}],
 "2027-01-07":[
   {s:"",e:"",title:"Airport pickup",em:"🙋",who:"<b>Landing 8:00–8:20 (Caleb, Bernice):</b> Albert meets you in arrivals, shows you how to buy your T-usual at the airport metro station (L9 Sud) and how to get to Yugo, then meets you again at Yugo.<br><br><b>Waiting at the airport?</b> Wait at the Starbucks on your left as you come out of the baggage-claim gates (still inside the airport).<br><br><b>Landing 10:25–11:10 (Colby, UNCSA):</b> make your own way by metro. Buy a T-usual at the L9 Sud ticket machines, ride L9 Sud to Zona Universitària, change to L3 (green) towards Trinitat Nova and get off at Drassanes. Yugo is a 5-minute walk. About 60–70 min.<br><br><b>Landing 23:45 (SU, with Abigail):</b> take a taxi (follow the taxi signs; about €35–40, 25–30 min) to Carrer Portal de Santa Madrona 28–30. The concierge checks you in overnight.<br><br><b>Address:</b> Yugo Barcelona Port, Carrer Portal de Santa Madrona 28–30, 08001 Barcelona.<br><b>Delayed or lost?</b> Message us on the group WhatsApp.",v:"yugo",t:"travel"},
   {s:"08:00",e:"",title:"Caleb lands at BCN",em:"🛬",who:"Delta DL5843 Portland (PWM) → New York (JFK), then Delta DL168 JFK → Barcelona · Colby",t:"travel"},
@@ -1292,6 +1292,7 @@ function renderSchedule(){
         ${venue&&venue.a?`<a class="map" href="${mapLink(venue.a)}" target="_blank" rel="noopener">Maps →</a>`:""}
         ${x.link?`<a class="alink" style="margin-left:6px" href="${x.link[1]}" target="_blank" rel="noopener">${x.link[0]} ↗</a>`:""}
         ${x.links?x.links.map(l=>`<a class="alink" style="margin-left:6px" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join(""):""}
+        ${x.go?`<a class="alink" style="margin-left:6px" href="${x.go[1]}">${x.go[0]} →</a>`:""}
         ${x.ar?artistChips(x.ar):""}
       </div></div>` + (brk[ix]?`<div class="lunch"><span>${brk[ix]}</span></div>`:"");
   }).join("");
