@@ -535,11 +535,16 @@
   .logoband,header,#splash,.g-top{background:var(--hd);color:var(--hd-ink)}
   /* One top band, from the phone's clock down to the tabs: logo-band colour at rest, frosted while content scrolls under it */
   .logoband{padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(6px + var(--hdh,0px));margin-bottom:calc(-1 * var(--hdh,0px))}
-  header{top:env(safe-area-inset-top);transition:background-color .25s ease}
+  /* iOS 26 (home-screen app): iOS blurs whatever is under the status bar unless a solid, full-width sticky bar touches the very top of the
+     screen; then it paints that bar's colour there and keeps it sharp. So the header sticks at top:0, carries the status-bar height as its
+     own padding, is see-through at rest (over the logo band) and turns solid once it sticks. */
+  header{top:0;padding-top:env(safe-area-inset-top);margin-top:calc(-1 * env(safe-area-inset-top))}
   #satp{position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
   #sbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 34px);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #sbar{background:var(--hd)} }
-  header,header.stuck{background:transparent;transition:none}
+  header{background:transparent;transition:none}
+  header.stuck{background:var(--hd)}
+  #sbar{display:none}
 
   body.g-open #sbar{display:none}
   /* No double-tap zoom (pinch zoom still works) */
@@ -729,7 +734,7 @@ s.classList.add("out");setTimeout(function(){s.remove()},750)},1000);</script>
 
 <script>
 const UPDATED = "14 Dec 2026";
-const APPV="2026-12-14a",APPNOTES=["Wild chess: the board now fills the screen.", "Version number at the bottom of each page; the app tells you when an update is ready."];
+const APPV="2026-12-14b",APPNOTES=["Sharp menu: the buttons at the top no longer blur when you scroll."];
 
 // Venues: name + address used for the map link.
 // g = groups rooms of the same building on the Venues tab; d = description for the Venues tab; ig = Instagram handle without @
@@ -1815,7 +1820,7 @@ document.addEventListener("click",e=>{
   const o=e.target.closest(".onmap"); if(o){ e.preventDefault();
     const k=o.dataset.k, wrap=document.getElementById("vmapwrap"); if(!wrap||!vmap) return;
     if(mapDay!=="all" && !vmarkers[k]){ mapDay="all"; document.querySelectorAll(".vchip").forEach(b=>b.classList.toggle("on",b.dataset.md==="all")); drawVenuePins(true); }
-    const hh=(document.querySelector("header").offsetHeight+(document.getElementById("satp")||{offsetHeight:0}).offsetHeight); window.scrollTo({top:wrap.getBoundingClientRect().top+window.scrollY-hh-8,behavior:"smooth"});
+    const hh=(document.querySelector("header").offsetHeight); window.scrollTo({top:wrap.getBoundingClientRect().top+window.scrollY-hh-8,behavior:"smooth"});
     setTimeout(()=>{ const m=vmarkers[k]; if(m){ vmap.setView(VC[k],15,{animate:false}); m.openPopup(); } },450);
   }
 });
@@ -2007,7 +2012,7 @@ function renderGettingAround(){
 }
 
 function openJump(id){ const el=document.getElementById(id); if(el&&el.tagName==="DETAILS") el.open=true; jumpTo(id); }
-function jumpTo(id){ const el=document.getElementById(id); if(!el) return; const hh=(document.querySelector("header").offsetHeight+(document.getElementById("satp")||{offsetHeight:0}).offsetHeight); window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-hh-10,behavior:"smooth"}); }
+function jumpTo(id){ const el=document.getElementById(id); if(!el) return; const hh=(document.querySelector("header").offsetHeight); window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-hh-10,behavior:"smooth"}); }
 function renderNearby(){
   return `<div class="nb"><h1>City</h1><p class="sub">Getting around, everyday essentials and the words you'll need.</p>
     <div class="links" style="margin:0 0 6px;flex-wrap:nowrap;white-space:nowrap"><a href="#" onclick="jumpTo('phrases');return false;">Phrases</a><span class="nbx"><a href="#" onclick="this.parentNode.classList.toggle('open');return false;">Nearby</a><a class="nbs" href="#" onclick="jumpTo('nb-0');return false;">Hostel</a><a class="nbs" href="#" onclick="jumpTo('nb-1');return false;">La Caldera</a></span></div>
@@ -2162,19 +2167,11 @@ addEventListener("focusout",e=>{ if(e.target && /^(INPUT|TEXTAREA)$/.test(e.targ
 // Tab bar height → the logo band extends behind it, so at rest the frosted tab bar shows the same solid colour (nothing ever switches)
 (function(){ const hd=document.querySelector("header"); if(!hd) return; const set=()=>document.documentElement.style.setProperty("--hdh",hd.offsetHeight+"px");
   set(); if(window.ResizeObserver) new ResizeObserver(set).observe(hd); addEventListener("resize",set); })();
-// One frosted layer for the clock area AND the tab bar: it covers both, with a soft see-through gap over the logo
-// that closes smoothly as the logo scrolls away (no second layer, no on/off switch → no seam, no flicker)
-(function(){ const hd=document.querySelector("header"), sb=document.getElementById("sbar"), tp=document.getElementById("satp"); if(!hd||!sb) return; let tk=false;
-  const shape=()=>{ tk=false; const st=tp?tp.offsetHeight:0, r=hd.getBoundingClientRect(), ht=Math.max(0,r.top), H=Math.max(0,r.bottom), a=st>0?st-12:0, c=st>0?st+22:Math.max(1,Math.min(34,window.scrollY)), h=Math.max(H,c);
-    // gap profile above the tab bar; k blends it to fully frosted over the last stretch, so nothing vanishes at once
-    const k=Math.min(1,Math.max(0,(ht-st)/(c+40-st))), D=c-a, P=[[0,1],[a,1],[a+.24*D,.8],[a+.53*D,.45],[a+.79*D,.15],[c,0]];
-    // soft lower edge: the gap blends into the tab bar's frost over 24px instead of a line
-    const e=Math.max(c,ht-24), pts=P.filter(([y])=>y<e).map(([y,v])=>[y,1-k*(1-v)]); if(e>c||ht>c) pts.push([e,1-k]);
-    const m=`linear-gradient(${pts.map(([y,v])=>`rgba(0,0,0,${v.toFixed(3)}) ${y.toFixed(1)}px`).join(",")},#000 ${ht}px,#000 ${h}px)`;
-    sb.style.height=h+"px"; sb.style.webkitMaskImage=m; sb.style.maskImage=m; };
-  const q=()=>{ if(!tk){ tk=true; requestAnimationFrame(shape); } };
-  addEventListener("scroll",q,{passive:true}); addEventListener("resize",q); addEventListener("hashchange",()=>setTimeout(shape,60));
-  if(window.ResizeObserver) new ResizeObserver(q).observe(hd); shape(); setTimeout(shape,300); })();
+// Header turns solid once it sticks to the top (keeps the iPhone status bar sharp, see CSS)
+(function(){ const hd=document.querySelector("header"); if(!hd) return; let tk=false;
+  const upd=()=>{ tk=false; hd.classList.toggle("stuck", hd.getBoundingClientRect().top<=0.5 && window.scrollY>0); };
+  const q=()=>{ if(!tk){ tk=true; requestAnimationFrame(upd); } };
+  addEventListener("scroll",q,{passive:true}); addEventListener("resize",q); addEventListener("hashchange",()=>setTimeout(upd,60)); upd(); })();
 function render(){
   const lb = document.querySelector(".logoband"), lbh = lb ? lb.offsetHeight+(parseFloat(getComputedStyle(lb).marginBottom)||0) : 0;
   const logoHidden = lbh>0 && window.scrollY >= lbh - 2;
@@ -2199,10 +2196,10 @@ function render(){
   if(view==="schedule" && S[current] && S[current].some(x=>/^Departure/.test(x.title)) && lastConfettiDay!==current){ setTimeout(tears,500); }
   lastConfettiDay = view==="schedule" ? current : null;
   const em = location.hash.match(/^#jan-(\d{1,2})-(\d+)$/);
-  if(em){ const el=document.getElementById(`ev-${em[1]}-${em[2]}`); if(el){ el.classList.add("hit"); const hh=(document.querySelector("header").offsetHeight+(document.getElementById("satp")||{offsetHeight:0}).offsetHeight); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
-  if(view==="overview" && now.date>=dates[0] && now.date<=dates[dates.length-1]){ const el=document.getElementById("ov-now"); if(el){ const hh=(document.querySelector("header").offsetHeight+(document.getElementById("satp")||{offsetHeight:0}).offsetHeight); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
+  if(em){ const el=document.getElementById(`ev-${em[1]}-${em[2]}`); if(el){ el.classList.add("hit"); const hh=(document.querySelector("header").offsetHeight); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
+  if(view==="overview" && now.date>=dates[0] && now.date<=dates[dates.length-1]){ const el=document.getElementById("ov-now"); if(el){ const hh=(document.querySelector("header").offsetHeight); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
   const am = location.hash.match(/^#artist-(.+)$/);
-  if(am){ const el=document.getElementById("a-"+am[1]); if(el){ el.classList.add("hit"); const hh=(document.querySelector("header").offsetHeight+(document.getElementById("satp")||{offsetHeight:0}).offsetHeight); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
+  if(am){ const el=document.getElementById("a-"+am[1]); if(el){ el.classList.add("hit"); const hh=(document.querySelector("header").offsetHeight); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - hh - 10); } }
 }
 
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{

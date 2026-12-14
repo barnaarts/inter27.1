@@ -1,7 +1,6 @@
 {
- "v": "2026-12-14a",
+ "v": "2026-12-14b",
  "notes": [
-  "Wild chess: the board now fills the screen.",
-  "Version number at the bottom of each page; the app tells you when an update is ready."
+  "Sharp menu: the buttons at the top no longer blur when you scroll."
  ]
 }
