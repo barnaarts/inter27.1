@@ -728,7 +728,8 @@ s.classList.add("out");setTimeout(function(){s.remove()},750)},1000);</script>
 <button id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
 
 <script>
-const UPDATED = "10 Dec 2026";
+const UPDATED = "14 Dec 2026";
+const APPV="2026-12-14a",APPNOTES=["Wild chess: the board now fills the screen.", "Version number at the bottom of each page; the app tells you when an update is ready."];
 
 // Venues: name + address used for the map link.
 // g = groups rooms of the same building on the Venues tab; d = description for the Venues tab; ig = Instagram handle without @
@@ -2186,7 +2187,7 @@ function render(){
   const main = document.getElementById("main");
   main.classList.toggle("wide", view==="overview" && (ovMode==="grid"||ovMode==="flights"));
   main.classList.remove("slide-l","slide-r","xf"); main.style.transition="none"; main.style.transform=""; main.style.opacity=""; void main.offsetWidth; if(!peekLanded) main.classList.add(swipeDir? (swipeDir>0?"slide-l":"slide-r") : "xf"); swipeDir=0;
-  main.innerHTML = (view==="today"?renderToday():view==="overview"?renderOverview():view==="info"?renderInfo():view==="artists"?renderArtists():view==="venues"?renderVenues():view==="nearby"?renderNearby():renderSchedule()) + (view==="today" ? "" : `<div class="foot">${countdownText()}Last updated ${UPDATED}</div>`);
+  main.innerHTML = (view==="today"?renderToday():view==="overview"?renderOverview():view==="info"?renderInfo():view==="artists"?renderArtists():view==="venues"?renderVenues():view==="nearby"?renderNearby():renderSchedule()) + (view==="today" ? "" : `<div class="foot">${countdownText()}Last updated ${UPDATED} · version ${APPV}</div>`);
   // Keep the logo hidden if it was already scrolled away
   readyRoute();
   setupReveal();
@@ -2295,7 +2296,7 @@ function pageHTML(h){
   try{
     if(/^jan-/.test(h)){ view="schedule"; current=`2027-01-${h.slice(4).padStart(2,"0")}`; html=renderSchedule(); }
     else { view=h; html = h==="today"?renderToday():h==="overview"?renderOverview():h==="info"?renderInfo():h==="artists"?renderArtists():h==="venues"?renderVenues():renderNearby(); }
-    if(view!=="today") html += `<div class="foot">${countdownText()}Last updated ${UPDATED}</div>`;
+    if(view!=="today") html += `<div class="foot">${countdownText()}Last updated ${UPDATED} · version ${APPV}</div>`;
   } finally { view=sv; current=sc; }
   return html;
 }
@@ -3078,6 +3079,28 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
   q.addEventListener("input",run);
   q.addEventListener("keydown",e=>{ if(e.key==="Enter" && hits[0]){ e.preventDefault(); const r=hits[0]; remember(); close(r.go); } });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !box.hidden) close(); });
+})();
+</script>
+<style>
+#upd{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}#upd[hidden]{display:none}
+#upd .ub{width:min(440px,100%);background:var(--card);color:var(--ink);border-radius:20px;padding:20px 18px 16px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
+#upd img{border-radius:14px}#upd h3{margin:10px 0 2px;font-size:20px}#upd .us{color:var(--muted);font-size:13px;margin:0 0 4px}
+#upd ul{text-align:left;margin:6px 0 14px;padding:0;list-style:none}#upd li{padding:8px 0 8px 22px;position:relative;font-size:15px;border-top:1px solid var(--line)}#upd li::before{content:"•";position:absolute;left:6px;color:var(--accent);font-weight:700}
+#upd-ok{width:100%;height:48px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+</style>
+<div id="upd" hidden><div class="ub" role="dialog" aria-label="App update"><img src="icon-180.png" alt="" width="60" height="60"><h3 id="upd-h">Update ready</h3><p class="us" id="upd-s"></p><ul id="upd-l"></ul><button id="upd-ok">Update now</button></div></div>
+<script>
+// updates: the app checks version.json when opened or brought back; a newer version shows what changed and reloads on tap
+(function(){
+const g=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+function showUpd(notes,ready){g("upd-h").textContent=ready?"Update ready":"What's new";g("upd-s").textContent=ready?"Tap Update now to load the latest version.":"The app was just updated to version "+APPV+".";
+  g("upd-l").innerHTML=(notes||[]).map(n=>"<li>"+esc(n)+"</li>").join("");g("upd-ok").textContent=ready?"Update now":"Got it";g("upd-ok").dataset.ready=ready?1:"";g("upd").hidden=false}
+let busy=false;function checkUpd(){if(busy||location.protocol!=="https:"||!navigator.onLine)return;busy=true;
+  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v>APPV)showUpd(j.notes,true)}).catch(()=>{}).finally(()=>busy=false)}
+g("upd-ok").addEventListener("click",()=>{if(g("upd-ok").dataset.ready){g("upd-ok").textContent="Updating…";(navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}):Promise.resolve()).finally(()=>location.reload())}else g("upd").hidden=true;ls.set("seenV",APPV)});
+const sv=ls.get("seenV");if(sv&&sv!==APPV)setTimeout(()=>showUpd(APPNOTES,false),1600);if(!sv)ls.set("seenV",APPV);
+addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpd()});addEventListener("focus",checkUpd);setInterval(checkUpd,5*60*1000);setTimeout(checkUpd,2500);
 })();
 </script>
 </body>

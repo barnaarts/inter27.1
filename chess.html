@@ -20,6 +20,16 @@ document.write('<link href="https://fonts.googleapis.com/css2?family='+f+'&displ
 --lt:#ffe6f2;--dk:#b9a3ff;--you:#3a5cf0;--ai:#ffc53d;--pri:#ff4f9a;--tray:#2443c9;--loseInk:#1d1a3a;--ff:Nunito,system-ui,sans-serif;--fh:Fredoka,Nunito,sans-serif}
 :root[data-skin=inter]{--bg:light-dark(#f6f4ef,#141413);--ink:light-dark(#1b1b1b,#f2f0ea);--mut:light-dark(#6b6862,#a19e96);--card:light-dark(#fff,#1f1f1d);
 --lt:#f3ece1;--dk:#8fb3c0;--you:#2f6fdb;--ai:#e07b1a;--pri:#ff3438;--tray:#ff3438;--ff:"DM Sans",system-ui,sans-serif;--fh:Oswald,"Arial Narrow",sans-serif}
+:root[data-skin=inter] body{padding-top:0}
+:root[data-skin=inter] .wrap{padding:6px 8px 4px;gap:5px}
+:root[data-skin=inter] .top{min-height:0}
+:root[data-skin=inter] .icon{width:38px;height:38px;font-size:19px}
+:root[data-skin=inter] .modes button{height:36px}
+:root[data-skin=inter] .status{height:38px}
+:root[data-skin=inter] .btn{height:42px}
+:root[data-skin=inter] .bslot{gap:4px}
+:root[data-skin=inter] .bslot .tray{height:36px}
+:root[data-skin=inter] .bslot .tray .pcs .pc{font-size:26px;line-height:34px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
@@ -504,7 +514,7 @@ $('mWild').onclick=()=>{ac();setMode('wild')};
 $('mClassic').onclick=()=>{ac();setMode('classic')};
 $('vAI').onclick=()=>{ac();setVs('ai')};
 $('v2P').onclick=()=>{ac();setVs('2p')};
-function fit(){const sl=$('bslot'),sz=Math.max(160,Math.floor(Math.min(sl.clientWidth,sl.clientHeight-100)/8)*8);$('bwrap').style.width=sz+'px';sl.style.setProperty('--bw',sz+'px');if(!busy&&S)render()}
+function fit(){const sl=$('bslot'),gp=parseFloat(getComputedStyle(sl).rowGap)||0,res=$('trayTop').offsetHeight+$('trayBot').offsetHeight+gp*2,sz=Math.max(160,Math.floor(Math.min(sl.clientWidth,sl.clientHeight-res)/8)*8);$('bwrap').style.width=sz+'px';sl.style.setProperty('--bw',sz+'px');if(!busy&&S)render()}
 const fitRO=new ResizeObserver(fit);fitRO.observe($('bslot'));
 mode=mode;$('mWild').setAttribute('aria-pressed',mode==='wild');$('mClassic').setAttribute('aria-pressed',mode==='classic');setVs(vs);
 }
