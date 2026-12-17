@@ -309,7 +309,7 @@ UID:inter27-2027-01-14-2@barnaarts.com
 DTSTAMP:20261126T140823Z
 DTSTART:20270114T170000Z
 DTEND:20270114T190000Z
-SUMMARY:MACBA
+SUMMARY:MACBA (optional)
 LOCATION:MACBA\, Plaça dels Àngels 1\, Barcelona
 DESCRIPTION:Evening visit\nLatest times and changes are in the program app.
 END:VEVENT
