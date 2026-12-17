@@ -733,8 +733,8 @@ s.classList.add("out");setTimeout(function(){s.remove()},750)},1000);</script>
 <button id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
 
 <script>
-const UPDATED = "14 Dec 2026";
-const APPV="2026-12-14c",APPNOTES=["Joaquín Jara: new teaser video on his artist card."];
+const UPDATED = "17 Dec 2026";
+const APPV="2026-12-17a",APPNOTES=["Extension goodbye dinner (Fri 22 Jan) is at Yugo. New times: La Pedrera 9:15 AM, Casa Batlló 11:15 AM, Servei Estació until 6 PM."];
 
 // Venues: name + address used for the map link.
 // g = groups rooms of the same building on the Venues tab; d = description for the Venues tab; ig = Instagram handle without @
@@ -814,8 +814,8 @@ const S = {
   {s:"16:00",e:"17:30",title:"Taller Estampa exhibition: Dispersar els espectres",who:"Guided visit with Daniel Pitarch (Taller Estampa)",v:"filmo",t:"outing",ar:"Taller Estampa"},
   {s:"19:00",e:"20:15",title:"Performance: Dimanche",who:"Focus & Chaliwaté · Visual theatre without words",v:"lliure",t:"perf",link:["Show info","https://www.teatrelliure.com/en/dimanche"]}],
 "2027-01-10":[
-  {s:"09:30",e:"11:00",title:"Gaudí: La Pedrera",v:"pedrera",t:"outing",link:["Web","https://www.lapedrera.com/en"]},
-  {s:"11:30",e:"13:00",title:"Gaudí: Casa Batlló",v:"batllo",t:"outing",link:["Web","https://www.casabatllo.es/en/"]},
+  {s:"09:15",e:"11:00",title:"Gaudí: La Pedrera",v:"pedrera",t:"outing",link:["Web","https://www.lapedrera.com/en"]},
+  {s:"11:15",e:"13:00",title:"Gaudí: Casa Batlló",v:"batllo",t:"outing",link:["Web","https://www.casabatllo.es/en/"]},
   {s:"14:00",e:"17:00",title:"Music session with Núria Andorrà",who:"Percussion, improvisation and listening · at her own studio",v:"nuriaand",t:"guest",ar:"Núria Andorrà"},
   {s:"18:00",e:"20:00",title:"Talk with Joaquín Jara",v:"joaquin",t:"talk",ar:"Joaquín Jara"}],
 "2027-01-11":[
@@ -830,7 +830,8 @@ const S = {
 "2027-01-13":[
   {s:"11:00",e:"12:00",title:"Guided exhibition visit",v:"santam",t:"outing"},
   {s:"13:00",e:"16:00",title:"Mixed-media collaboration workshop",who:"Núria Guiu",v:"santamact",t:"workshop",ar:"Núria Guiu"},
-  {s:"16:30",e:"17:30",title:"Visit: Servei Estació",v:"servei",t:"outing"},
+  {s:"16:00",e:"16:20",title:"Group making",who:"with Katie Vickers & Albert Quesada",v:"santamact",t:"creation"},
+  {s:"16:30",e:"18:00",title:"Visit: Servei Estació",v:"servei",t:"outing"},
   {s:"19:00",e:"20:00",title:"Sound & body Wednesday: Ani in the Hall",who:"Music duo Aina Serena & Jan Cabarrocas share a listening session on the creative process behind their experimental electronic pop · programmed by L'afluent",v:"santambar",t:"perf",links:[["Arts Santa Mònica","https://www.santamonica.cat"],["Ani in the Hall","https://www.instagram.com/aniinthehall/"]]}],
 "2027-01-14":[
   {s:"10:00",e:"13:00",title:"Collaborating sessions: Instant Practice",who:"with Katie Vickers",v:"caldera",t:"creation"},
@@ -863,7 +864,7 @@ const S = {
   {s:"19:00",e:"20:00",title:"Voice & word Thursday",v:"santambar",t:"perf",ext:1,opt:1,link:["Arts Santa Mònica","https://www.santamonica.cat"]}],
 "2027-01-22":[
   {s:"10:00",e:"17:00",title:"Extension work",t:"studio",ext:1},
-  {s:"18:00",e:"20:00",title:"Goodbye dinner",v:"caldera",t:"social",ext:1}],
+  {s:"18:00",e:"20:00",title:"Goodbye dinner",who:"In the private room at Yugo",v:"yugo",t:"social",ext:1}],
 "2027-01-23":[
   {s:"",e:"",title:"Departure: extension group",who:"Check out of Yugo by 10 AM. Be at the airport 2 to 3 hours before your flight.",t:"travel",ext:1},
   {s:"10:35",e:"",title:"Caleb flies home with Annie",em:"🛫",who:"Delta DL169 to New York (JFK) · Colby · be at the airport by 7:35 AM",t:"travel",ext:1},
@@ -1188,7 +1189,7 @@ let ovMode="list"; try{ ovMode=localStorage.getItem("ov-mode")||"list"; }catch(_
 // Flights (Overview → ✈️). Times are local to each airport. c = [time, date, detail]; null = still to confirm.
 const FL = [
   // d = leaves the US (Wed 6 Jan), a = lands in BCN (Thu 7 Jan): [time, detail]. out = going home, by day: [icon, time, detail]. null time = to confirm.
-  {who:"Caleb", u:"Colby", d:["6:25 PM","New York (JFK) · DL168 · from Portland (PWM) on DL5843 · earlier flight, lands ~2 h before the Colby group"], a:["8:00 AM","T1 · DL168"], out:{"2027-01-23":[["🛫",null,"Flies home with Annie"]]}},
+  {who:"Caleb", u:"Colby", d:["6:25 PM","New York (JFK) · DL168 · from Portland (PWM) on DL5843 · earlier flight, lands ~2 h before the Colby group"], a:["8:00 AM","T1 · DL168"], out:{"2027-01-23":[["🛫","10:35 AM","Delta DL169 · with Annie"]]}},
   {who:"Bernice", u:"UNCG", d:[null,"Raleigh-Durham (RDU) · United via Newark"], a:["8:20 AM","UA 1536"], out:{"2027-01-18":[["🛫",null,"Return flight to come"]]}},
   {who:"Freya", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🛫","7:30 AM","Vueling VY6070"],["🛬",null,"Florence (FLR)"]]}},
   {who:"James", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Boston (BOS)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🚆",null,"Train to Madrid"]],"2027-01-27":[["🛫","4:15 PM","Madrid · AA8801"],["🛬",null,"Maine"]]}},

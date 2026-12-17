@@ -135,8 +135,8 @@ DESCRIPTION:Focus & Chaliwaté · Visual theatre without words\nLatest time
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-10-0@barnaarts.com
-DTSTAMP:20261126T140823Z
-DTSTART:20270110T083000Z
+DTSTAMP:20261217T120000Z
+DTSTART:20270110T081500Z
 DTEND:20270110T100000Z
 SUMMARY:Gaudí: La Pedrera
 LOCATION:La Pedrera (Casa Milà)\, La Pedrera\, Pg. de Gràcia 92\, Barcelo
@@ -145,8 +145,8 @@ DESCRIPTION:Latest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-10-1@barnaarts.com
-DTSTAMP:20261126T140823Z
-DTSTART:20270110T103000Z
+DTSTAMP:20261217T120000Z
+DTSTART:20270110T101500Z
 DTEND:20270110T120000Z
 SUMMARY:Gaudí: Casa Batlló
 LOCATION:Casa Batlló\, Pg. de Gràcia 43\, Barcelona
@@ -224,12 +224,11 @@ DESCRIPTION:With Maria Sellarès (Museu Tàpies)\, while the museum is clos
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-12-2@barnaarts.com
-DTSTAMP:20261126T140823Z
+DTSTAMP:20261217T120000Z
 DTSTART:20270112T140000Z
 DTEND:20270112T160000Z
 SUMMARY:Workshop on Tàpies
-LOCATION:Sala Reflexió (within Pompeu Fabra University)\, Universitat Pomp
- eu Fabra\, C/ Ramon Trias Fargas 25-27\, Barcelona
+LOCATION:Pompeu Fabra University\, Ciutadella campus (room TBC)\, Barcelona
 DESCRIPTION:Latest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
@@ -260,10 +259,19 @@ LOCATION:Arts Santa Mònica\, La Rambla 7\, Barcelona
 DESCRIPTION:Núria Guiu\nLatest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
+UID:inter27-2027-01-13-group@barnaarts.com
+DTSTAMP:20261217T120000Z
+DTSTART:20270113T150000Z
+DTEND:20270113T152000Z
+SUMMARY:Group making
+LOCATION:Arts Santa Mònica\, La Rambla 7\, Barcelona
+DESCRIPTION:with Katie Vickers & Albert Quesada
+END:VEVENT
+BEGIN:VEVENT
 UID:inter27-2027-01-13-2@barnaarts.com
-DTSTAMP:20261126T140823Z
+DTSTAMP:20261217T120000Z
 DTSTART:20270113T153000Z
-DTEND:20270113T163000Z
+DTEND:20270113T170000Z
 SUMMARY:Visit: Servei Estació
 LOCATION:Servei Estació\, C/ Aragó 270\, Barcelona
 DESCRIPTION:Latest times and changes are in the program app.
@@ -475,11 +483,11 @@ DESCRIPTION:Latest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-22-1@barnaarts.com
-DTSTAMP:20261126T140823Z
+DTSTAMP:20261217T120000Z
 DTSTART:20270122T170000Z
 DTEND:20270122T190000Z
 SUMMARY:Goodbye dinner · Extension group
-LOCATION:La Caldera\, C/ Eugeni d'Ors 12\, Barcelona
+LOCATION:Yugo Barcelona Port\, C/ Portal de Santa Madrona 28\, Barcelona
 DESCRIPTION:Latest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
@@ -490,6 +498,14 @@ DTEND;VALUE=DATE:20270124
 SUMMARY:Departure: extension group
 DESCRIPTION:Check out of Yugo by 10 AM. Be at the airport 2 to 3 hours befo
  re your flight.\nLatest times and changes are in the program app.
+END:VEVENT
+BEGIN:VEVENT
+UID:inter27-2027-01-23-caleb@barnaarts.com
+DTSTAMP:20261217T120000Z
+DTSTART:20270123T093500Z
+DTEND:20270123T103500Z
+SUMMARY:Caleb flies home with Annie
+DESCRIPTION:Delta DL169 to New York (JFK)
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-23-clara@barnaarts.com
