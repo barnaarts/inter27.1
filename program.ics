@@ -135,13 +135,15 @@ DESCRIPTION:Focus & Chaliwaté · Visual theatre without words\nLatest time
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-10-0@barnaarts.com
-DTSTAMP:20261217T120000Z
+DTSTAMP:20261220T143000Z
 DTSTART:20270110T081500Z
 DTEND:20270110T100000Z
 SUMMARY:Gaudí: La Pedrera
 LOCATION:La Pedrera (Casa Milà)\, La Pedrera\, Pg. de Gràcia 92\, Barcelo
  na
-DESCRIPTION:Latest times and changes are in the program app.
+DESCRIPTION:Visit with an English audioguide\, about 1h30. Be on time:
+  latecomers may not be let in.\nLatest times and changes are in the progr
+ am app.
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-10-1@barnaarts.com
@@ -492,12 +494,13 @@ DESCRIPTION:Latest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-23-0@barnaarts.com
-DTSTAMP:20261126T140823Z
+DTSTAMP:20261220T143000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Departure: extension group
-DESCRIPTION:Check out of Yugo by 10 AM. Be at the airport 2 to 3 hours befo
- re your flight.\nLatest times and changes are in the program app.
+DESCRIPTION:Check out of Yugo by 10 AM (if you booked extra nights\, chec
+ k out on Mon 25 Jan). Be at the airport 2 to 3 hours before your flight.
+ \nLatest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-23-caleb@barnaarts.com
