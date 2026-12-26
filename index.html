@@ -733,8 +733,8 @@ s.classList.add("out");setTimeout(function(){s.remove()},750)},1000);</script>
 <button id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
 
 <script>
-const UPDATED = "20 Dec 2026";
-const APPV="2026-12-20a",APPNOTES=["La Pedrera (Sun 10 Jan, 9:15 AM) is booked, with an English audioguide: please be on time. Yugo: the gym is open 24 hours and the rooftop pool is open all year. Staying extra nights? Check out on Mon 25 Jan."];
+const UPDATED = "25 Dec 2026";
+const APPV="2026-12-25a",APPNOTES=["Extra nights at Yugo: you can now pay for them on our website (link in Info, under Stay). Albert's number is tagged in the WhatsApp group, and all our numbers are in Info, under Contacts."];
 
 // Venues: name + address used for the map link.
 // g = groups rooms of the same building on the Venues tab; d = description for the Venues tab; ig = Instagram handle without @
@@ -2052,13 +2052,14 @@ function renderGroup(){
     ? `<a class="alink" href="${WHATSAPP_GROUP}" target="_blank" rel="noopener" style="font-size:15px;padding:8px 16px;margin:0">Join the group WhatsApp ↗</a>`
     : `<span class="who">The invite link will be posted here before the trip.</span>`;
   return `<h2 id="i-group">💬 Group WhatsApp</h2>
-    <div class="card">Everyday updates, meeting points and last-minute changes go here.<div style="margin-top:10px">${wa}</div></div>
+    <div class="card">Everyday updates, meeting points and last-minute changes go here. Albert's number is tagged in the group so you can find him.<div style="margin-top:10px">${wa}</div></div>
     <h2>👋 Who's coming</h2>
     <div class="card">
       ${GROUP_PEOPLE.map(g=>`<b>${g.uni}</b>${g.ext?' <span class="tag ext">Also in the extension</span>':''}<br>
         ${g.people.map(([n,d])=>`${n}${d?` <span class="who">· ${d}</span>`:''}`).join('<br>')}
         ${g.tbc?`<span class="who">${g.tbc} students, names coming soon</span>`:''}`).join('<br><br>')}
       <br><br><b>Faculty</b><br>${FACULTY.map(([n,u])=>`<a href="#artist-${slug(n)}" style="color:inherit">${n}</a> <span class="who">· ${u}</span>`).join('<br>')}
+      <br>Owen Emerson <span class="who">· Colby College · visiting 6–11 January</span> <span class="tag tbc">TBC</span>
       <br><br><b>BARNA ARTS team</b><br><a href="#artist-albert-quesada-katie-vickers" style="color:inherit">Albert Quesada & Katie Vickers</a> <span class="who">· Directors</span><br><a href="#artist-ale" style="color:inherit">Ale</a> <span class="who">· Program assistant · <a href="https://instagram.com/floreeealeee" target="_blank" rel="noopener" style="color:var(--link)">IG ↗</a></span>
     </div>`;
 }
@@ -2077,6 +2078,7 @@ function renderInfo(){
       <p>Student residence near the bottom of La Rambla, next to Arts Santa Mònica. Shared kitchens: daily meals aren't included, so you'll cook here (the welcome gathering and goodbye dinner are on us).</p>
       <div class="addr">📍 C/ Portal de Santa Madrona 28</div>
       <p>🔑 <b>Rooms:</b> ready from 3 PM on arrival day (arriving late? The concierge is on duty overnight and checks you in, even around midnight); check out by 10 AM on departure day.<br>
+      🌙 <b>Extra nights:</b> if you booked extra nights after the extension, you can pay for them in the <a href="https://barnaarts.com/#payment" target="_blank" rel="noopener" style="color:var(--link)">payment section of our website ↗</a>. Check out on Mon 25 Jan.<br>
       🛏️ <b>Your room:</b> individual, with private bathroom, heating, desk, wardrobe and a fridge with a small freezer. Bed linen and towels included, cleaned with a change of sheets every two weeks. Bring your own toiletries; laundry is self-service (paid).<br>
       🏊 <b>Rooftop pool & terrace:</b> outdoor pool with city views on the roof. It's open all year, but it's open-air, so expect it to be chilly in January.<br>
       🏋️ <b>Gym:</b> free for residents, open 24 hours, no booking needed. It's in the Peracamps building of the residence. Bring trainers and gym clothes.<br>
