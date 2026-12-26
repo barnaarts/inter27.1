@@ -733,8 +733,8 @@ s.classList.add("out");setTimeout(function(){s.remove()},750)},1000);</script>
 <button id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
 
 <script>
-const UPDATED = "25 Dec 2026";
-const APPV="2026-12-25a",APPNOTES=["Extra nights at Yugo: you can now pay for them on our website (link in Info, under Stay). Albert's number is tagged in the WhatsApp group, and all our numbers are in Info, under Contacts."];
+const UPDATED = "26 Dec 2026";
+const APPV="2026-12-26a",APPNOTES=["Airport pickup on January 7 is updated: Freya, James and Clara travel to Yugo with Owen from Colby. See the Airport pickup card on that day."];
 
 // Venues: name + address used for the map link.
 // g = groups rooms of the same building on the Venues tab; d = description for the Venues tab; ig = Instagram handle without @
@@ -797,10 +797,10 @@ const S = {
 "2027-01-06":[
   {s:"",e:"",title:"Fly to Barcelona",t:"travel",go:["Airport pickup","#jan-7-0"]}],
 "2027-01-07":[
-  {s:"",e:"",title:"Airport pickup",em:"🙋",who:"<b>Landing 8:00–8:20 (Caleb, Bernice):</b> Albert meets you in arrivals, shows you how to buy your T-usual at the airport metro station (L9 Sud) and how to get to Yugo, then meets you again at Yugo.<br><br><b>Waiting at the airport?</b> Wait at the Starbucks on your left as you come out of the baggage-claim gates (still inside the airport).<br><br><b>Landing 10:25–11:10 (Colby, UNCSA):</b> make your own way by metro. Buy a T-usual at the L9 Sud ticket machines, ride L9 Sud to Zona Universitària, change to L3 (green) towards Trinitat Nova and get off at Drassanes. Yugo is a 5-minute walk. About 60–70 min.<br><br><b>Landing 23:45 (SU, with Abigail):</b> take a taxi (follow the taxi signs; about €35–40, 25–30 min) to Carrer Portal de Santa Madrona 28–30. The concierge checks you in overnight.<br><br><b>Delayed or lost?</b> Message us on the group WhatsApp.",v:"yugo",t:"travel",route:"airport"},
+  {s:"",e:"",title:"Airport pickup",em:"🙋",who:"<b>Landing 8:00–8:20 (Caleb, Bernice):</b> Albert meets you in arrivals, shows you how to buy your T-usual at the airport metro station (L9 Sud) and how to get to Yugo, then meets you again at Yugo.<br><br><b>Waiting at the airport?</b> Wait at the Starbucks on your left as you come out of the baggage-claim gates (still inside the airport).<br><br><b>Landing 10:25 (Freya, James, Clara, Owen):</b> travel to Yugo together with Owen Emerson from Colby, by metro (directions below).<br><br><b>Landing 11:10 (UNCSA, with Betsy):</b> travel to Yugo together by metro (directions below).<br><br><b>Metro directions:</b> buy a T-usual at the L9 Sud ticket machines, ride L9 Sud to Zona Universitària, change to L3 (green) towards Trinitat Nova and get off at Drassanes. Yugo is a 5-minute walk. About 60–70 min.<br><br><b>Landing 23:45 (SU, with Abigail):</b> take a taxi (follow the taxi signs; about €35–40, 25–30 min) to Carrer Portal de Santa Madrona 28–30. The concierge checks you in overnight.<br><br><b>Delayed or lost?</b> Message us on the group WhatsApp.",v:"yugo",t:"travel",route:"airport"},
   {s:"08:00",e:"",title:"Caleb lands at BCN",em:"🛬",who:"Delta DL5843 Portland (PWM) → New York (JFK), then Delta DL168 JFK → Barcelona · Colby",t:"travel"},
   {s:"08:20",e:"",title:"Bernice lands at BCN",em:"🛬",who:"United UA 1536 from Raleigh-Durham (RDU) via Newark (EWR) · UNCG",t:"travel"},
-  {s:"10:25",e:"",title:"Colby group (3) lands at BCN",em:"🛬",who:"American Airlines AA66 from New York (JFK) · Freya, James & Clara (Clara connects from Portland (PWM) on Delta DL5843)",t:"travel"},
+  {s:"10:25",e:"",title:"Colby group (3 + Owen) lands at BCN",em:"🛬",who:"American Airlines AA66 from New York (JFK) · Freya, James & Clara, with Owen Emerson (Clara connects from Portland (PWM) on Delta DL5843)",t:"travel"},
   {s:"11:10",e:"",title:"UNCSA group (4) lands at BCN",em:"🛬",who:"Flight DL8557 from Paris (CDG) · with Betsy Towns",t:"travel"},
   {s:"15:00",e:"16:00",title:"Check-in",em:"🧳",who:"Yugo rooms are ready from 3 PM",v:"yugo",t:"social"},
   {s:"16:00",e:"18:00",title:"Welcome gathering & ice-breaker games",who:"In a private room at Yugo. Still travelling? Join on Zoom.",v:"yugo",t:"social",link:["Join on Zoom","https://drexel.zoom.us/j/4505337024"]},
@@ -1194,6 +1194,7 @@ const FL = [
   {who:"Freya", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🛫","7:30 AM","Vueling VY6070"],["🛬",null,"Florence (FLR)"]]}},
   {who:"James", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Boston (BOS)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🚆",null,"Train to Madrid"]],"2027-01-27":[["🛫","4:15 PM","Madrid · AA8801"],["🛬",null,"Maine"]]}},
   {who:"Clara", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM) on DL5843"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-23":[["🛫","3:25 PM","EgyptAir MS768"],["🛬",null,"Cairo (CAI)"]]}},
+  {who:"Owen", u:"Colby · visiting until Jan 11", d:["8:30 PM","New York (JFK) · AA66"], a:["10:25 AM","T1 · AA66"], out:{}},
   {who:"UNCSA", u:"Hattie, Natalia, Ryan + Betsy Towns", d:["6:25 PM","Raleigh-Durham (RDU) · DL8761 via Paris (CDG)"], a:["11:10 AM","DL8557"], out:{"2027-01-18":[["🛫",null,"Return flight to come"]]}},
   {who:"SU", u:"Allee, Elijah, Andrew + Abigail Gómez", d:["10:30 PM","Washington (IAD) · TAP via Lisbon"], a:["11:45 PM","TAP"], out:{"2027-01-17":[["🛫","10:55 AM","TAP via Lisbon"],["🛬","8:35 PM","Washington (IAD)"]]}},
 ];
@@ -2059,7 +2060,7 @@ function renderGroup(){
         ${g.people.map(([n,d])=>`${n}${d?` <span class="who">· ${d}</span>`:''}`).join('<br>')}
         ${g.tbc?`<span class="who">${g.tbc} students, names coming soon</span>`:''}`).join('<br><br>')}
       <br><br><b>Faculty</b><br>${FACULTY.map(([n,u])=>`<a href="#artist-${slug(n)}" style="color:inherit">${n}</a> <span class="who">· ${u}</span>`).join('<br>')}
-      <br>Owen Emerson <span class="who">· Colby College · visiting 6–11 January</span> <span class="tag tbc">TBC</span>
+      <br>Owen Emerson <span class="who">· Colby College · visiting 7–11 January</span>
       <br><br><b>BARNA ARTS team</b><br><a href="#artist-albert-quesada-katie-vickers" style="color:inherit">Albert Quesada & Katie Vickers</a> <span class="who">· Directors</span><br><a href="#artist-ale" style="color:inherit">Ale</a> <span class="who">· Program assistant · <a href="https://instagram.com/floreeealeee" target="_blank" rel="noopener" style="color:var(--link)">IG ↗</a></span>
     </div>`;
 }
