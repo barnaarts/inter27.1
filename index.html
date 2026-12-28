@@ -829,7 +829,7 @@ const S = {
   {s:"19:30",e:"20:30",title:"Flamenco at Las Brujas",who:"Live flamenco in a 17th-century cellar in the Gothic Quarter",v:"brujas",t:"perf",link:["Las Brujas","https://lasbrujasflamenco.com/"]}],
 "2027-01-12":[
   {s:"10:00",e:"13:00",title:"Visual artists workshop",who:"Neil Lorenzo · at his studio, C/ Sardenya 100",v:"neil",t:"guest",ar:"Neil Lorenzo"},
-  {s:"14:00",e:"15:00",title:"Museu Tàpies session: talk",who:"With Maria Sellarès (Museu Tàpies), while the museum is closed for works",v:"upf",t:"talk",ar:"Maria Sellarès",links:[["Texts (4)","https://museutapies.org/en/blog/lectures/"],["Video (1h)","https://www.youtube.com/watch?v=9Z2GhLfCpDE"]]},
+  {s:"14:00",e:"15:00",title:"Museu Tàpies session: talk",who:"With Maria Sellarès (Museu Tàpies), while the museum is closed for works",v:"upf",t:"talk",ar:"Maria Sellarès",links:[["Texts (4)","https://museutapies.org/en/blog/lectures/"],["Video (1h)","https://www.youtube.com/watch?v=9Z2GhLfCpDE"],["Te de Tàpies (1h)","https://www.youtube.com/watch?v=nVC4PVoqrDI"]]},
   {s:"15:00",e:"17:00",title:"Workshop on Tàpies",who:"At Pompeu Fabra University, Ciutadella campus · exact room to be confirmed",v:"upfw",t:"workshop"},
   {s:"19:00",e:"20:00",title:"Experimental films screening",v:"yugo",t:"show",tbc:1}],
 "2027-01-13":[
@@ -2038,7 +2038,7 @@ function renderNearby(){
     <div class="card"><b>Antoni Gaudí</b> <span class="who">· Architect (1852–1926)</span><br>The best-known name of Catalan modernisme. He built with curves, light, colour and forms taken from nature, and many of his buildings line the streets of Cerdà's Eixample.
       <div class="links"><a href="#jan-10-0">Sun Jan 10 · La Pedrera & Casa Batlló →</a><a href="https://en.wikipedia.org/wiki/Antoni_Gaud%C3%AD" target="_blank" rel="noopener">Read more ↗</a></div></div>
     <div class="card"><b>Antoni Tàpies</b> <span class="who">· Painter, sculptor (1923–2012)</span><br>One of the great artists of post-war Europe. He painted with matter: sand, earth, varnish, everyday objects, scratches and signs. The quiet room where we meet the Museu Tàpies team was designed with him.
-      <div class="links"><a href="#jan-12-1">Tue Jan 12 · Tàpies session →</a><a href="https://www.youtube.com/watch?v=9Z2GhLfCpDE" target="_blank" rel="noopener">🎬 Film ↗</a><a href="https://museutapies.org" target="_blank" rel="noopener">Museu Tàpies ↗</a></div></div>
+      <div class="links"><a href="#jan-12-1">Tue Jan 12 · Tàpies session →</a><a href="https://www.youtube.com/watch?v=9Z2GhLfCpDE" target="_blank" rel="noopener">🎬 Film ↗</a><a href="https://www.youtube.com/watch?v=nVC4PVoqrDI" target="_blank" rel="noopener">🎬 Te de Tàpies ↗</a><a href="https://museutapies.org" target="_blank" rel="noopener">Museu Tàpies ↗</a></div></div>
     ${renderGettingAround()}</div>
     <h2 id="nearby-list" style="font-size:20px;margin-top:30px">📍 Nearby</h2><p class="sub">Essentials around where you stay and where we work. Opening hours change, so check before you go.</p>` +
   NEARBY.map((A,ai)=>`<h2 id="nb-${ai}">${A.area}</h2>`+A.groups.map(G=>`<h4>${G.g}</h4>`+G.items.map(([n,a,d,w])=>
