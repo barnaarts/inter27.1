@@ -738,7 +738,7 @@ s.classList.add("out");setTimeout(function(){s.remove()},750)},1000);</script>
 <button id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
 
 <script>
-const UPDATED = "26 Dec 2026";
+const UPDATED = "28 Dec 2026";
 const APPV="2026-12-26c",APPNOTES=["Airport pickup on January 7 is updated: Albert now meets all the morning groups in arrivals and shows you the way to Yugo. To buy your T-usual you only need your passport number, so save it on your phone."];
 
 // Venues: name + address used for the map link.
@@ -787,8 +787,8 @@ const V = {
              d:"Catalonia's film archive, with cinemas and exhibitions, in the Raval."},
   tapies:   {n:"Museu Tàpies", w:"https://museutapies.org", a:"Museu Tàpies, C/ Aragó 255, Barcelona",
              d:"A museum dedicated to the Catalan artist Antoni Tàpies."},
-  upfw:     {n:"Pompeu Fabra University, Ciutadella campus (room TBC)", w:"https://www.upf.edu/web/campus/ciutadella", a:"Universitat Pompeu Fabra, C/ Ramon Trias Fargas 25-27, Barcelona",
-             d:"Pompeu Fabra University's Ciutadella campus, next to the Sala Reflexió. The exact room for the Tàpies workshop is still to be confirmed."},
+  felip:    {n:"Plaça de Sant Felip Neri", w:"https://ajuntament.barcelona.cat/memoriademocratica/en/placa-memoria/plaza-de-sant-felip-neri", a:"Plaça de Sant Felip Neri, 08002 Barcelona",
+             d:"A small square in the Gothic Quarter. The church wall still carries the marks of the bombs that fell here on 30 January 1938, during the Civil War. We stop here on the Tàpies walk. A school uses the square, so keep your voice low."},
   upf:      {n:"Sala Reflexió (within Pompeu Fabra University)", w:"https://www.upf.edu/web/campus/sala-de-reflexio", a:"Universitat Pompeu Fabra, C/ Ramon Trias Fargas 25-27, Barcelona", show:1,
              d:"A quiet room for reflection designed with Antoni Tàpies, in the Jaume I building of Pompeu Fabra University's Ciutadella campus. While the Museu Tàpies is closed, we meet the museum team here."},
   auditori: {n:"L'Auditori — Sala 2 Oriol Martorell", w:"https://www.auditori.cat/en", a:"L'Auditori, C/ Lepant 150, Barcelona",
@@ -830,7 +830,7 @@ const S = {
 "2027-01-12":[
   {s:"10:00",e:"13:00",title:"Visual artists workshop",who:"Neil Lorenzo · at his studio, C/ Sardenya 100",v:"neil",t:"guest",ar:"Neil Lorenzo"},
   {s:"14:00",e:"15:00",title:"Museu Tàpies session: talk",who:"With Maria Sellarès (Museu Tàpies), while the museum is closed for works",v:"upf",t:"talk",ar:"Maria Sellarès",links:[["Texts (4)","https://museutapies.org/en/blog/lectures/"],["Video (1h)","https://www.youtube.com/watch?v=9Z2GhLfCpDE"],["Te de Tàpies (1h)","https://www.youtube.com/watch?v=nVC4PVoqrDI"]]},
-  {s:"15:00",e:"17:00",title:"Workshop on Tàpies",who:"At Pompeu Fabra University, Ciutadella campus · exact room to be confirmed",v:"upfw",t:"workshop"},
+  {s:"15:00",e:"17:00",title:"Workshop on Tàpies",who:"With Albert & Katie · a walk through the city in pairs. We leave Pompeu Fabra University at 3 PM, stop at Plaça de Sant Felip Neri (about 3:45 PM) and finish at Yugo, where we make something with what we collected (4:15–5 PM)",v:"felip",t:"workshop",links:[["About the square","https://ajuntament.barcelona.cat/memoriademocratica/en/placa-memoria/plaza-de-sant-felip-neri"]]},
   {s:"19:00",e:"20:00",title:"Experimental films screening",v:"yugo",t:"show",tbc:1}],
 "2027-01-13":[
   {s:"11:00",e:"12:00",title:"Guided exhibition visit",v:"santam",t:"outing"},
@@ -1463,7 +1463,7 @@ const VC = {
   yugo:[41.3773,2.1745], pedrera:[41.3953,2.1619], batllo:[41.3916,2.1649], brujas:[41.3806,2.1801],
   caldera:[41.3832,2.1322], santam:[41.3767,2.1761], visiva:[41.3783,2.1598], piconera:[41.3721,2.1617],
   joaquin:[41.3796,2.1693], nuriaand:[41.3737,2.1590], neil:[41.3963,2.1831], auditori:[41.3984,2.1868], servei:[41.3928,2.1653], lliure:[41.3724,2.1587],
-  mercat:[41.3718,2.1574], filmo:[41.3792,2.1697], tapies:[41.3915,2.1636], upf:[41.3901,2.1912], upfw:[41.3897,2.1916], macba:[41.3833,2.1668],
+  mercat:[41.3718,2.1574], filmo:[41.3792,2.1697], tapies:[41.3915,2.1636], upf:[41.3901,2.1912], felip:[41.3834,2.1750], macba:[41.3833,2.1668],
   unmaking:[41.3787,2.1734], taller46:[41.4112,2.1437],
   apt:[41.2887,2.0727], zuni:[41.3846,2.1124], drass:[41.3766,2.1757]
 };
@@ -1604,7 +1604,7 @@ function drawVenuePins(fit){
 // ---------- Day route: step list + animated presentation ----------
 // Nearest metro station per venue (used for public-transport legs)
 const STN = {yugo:"Drassanes (L3)", caldera:"Les Corts (L3)", taller46:"Vallcarca (L3)", pedrera:"Diagonal (L3)", batllo:"Passeig de Gràcia (L3)",
-  tapies:"Passeig de Gràcia (L3)", servei:"Passeig de Gràcia (L3)", auditori:"Marina (L1)", neil:"Marina (L1)", upf:"Ciutadella | Vila Olímpica (L4)", upfw:"Ciutadella | Vila Olímpica (L4)",
+  tapies:"Passeig de Gràcia (L3)", servei:"Passeig de Gràcia (L3)", auditori:"Marina (L1)", neil:"Marina (L1)", upf:"Ciutadella | Vila Olímpica (L4)", felip:"Jaume I (L4)",
   brujas:"Jaume I (L4)", mercat:"Poble Sec (L3)", lliure:"Poble Sec (L3)", nuriaand:"Poble Sec (L3)", piconera:"Paral·lel (L2/L3)",
   visiva:"Poble Sec (L3) or Sant Antoni (L2)", macba:"Liceu (L3)", filmo:"Liceu (L3)", joaquin:"Liceu (L3)", unmaking:"Liceu (L3)", santam:"Drassanes (L3)"};
 const WALK_MAX = 25; // minutes; longer than this → public transport
@@ -1626,6 +1626,7 @@ function dayPlan(d){
   return seq;
 }
 const LEG = {
+  "upf>felip":{walk:true,m:33,how:`🚶 Walk · about 33 min <small>· we walk together, in pairs, through the Born and the Gothic Quarter</small>`},
   "apt>zuni":{walk:false,how:`🚇 <b>L9 Sud</b> (orange) towards Zona Universitària · 14 stops, about 35 min <small>· trains every ~7 min</small>`},
   "zuni>drass":{walk:false,how:`🚇 <b>L3</b> (green) towards Trinitat Nova · 10 stops, about 20 min <small>· same platform area, follow the green L3 signs</small>`},
   "drass>yugo":{walk:true,m:5,how:`🚶 Walk · about 5 min <small>· along Av. de les Drassanes, then Portal de Santa Madrona</small>`}

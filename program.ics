@@ -226,12 +226,13 @@ DESCRIPTION:With Maria Sellarès (Museu Tàpies)\, while the museum is clos
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-12-2@barnaarts.com
-DTSTAMP:20261217T120000Z
+DTSTAMP:20261228T160000Z
 DTSTART:20270112T140000Z
 DTEND:20270112T160000Z
 SUMMARY:Workshop on Tàpies
-LOCATION:Pompeu Fabra University\, Ciutadella campus (room TBC)\, Barcelona
-DESCRIPTION:Latest times and changes are in the program app.
+LOCATION:Plaça de Sant Felip Neri\, 08002 Barcelona
+DESCRIPTION:Walk in pairs from Pompeu Fabra University (3 PM) to Yugo
+  (5 PM).\nLatest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
 UID:inter27-2027-01-12-4@barnaarts.com
