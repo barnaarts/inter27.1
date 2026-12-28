@@ -641,23 +641,29 @@
   .ovmode button{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer}
   .ovmode button.on{background:var(--accent);color:#fff}
   .wkscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 calc(50% - 50vw) 18px;padding:2px calc(50vw - 50%) 8px;scrollbar-width:thin}
-  .wk{display:grid;grid-template-columns:30px repeat(7,minmax(108px,1fr));gap:4px;width:100%;min-width:830px;max-width:1100px;margin:0 auto}
+  .wk{display:grid;grid-template-columns:30px repeat(7,minmax(108px,1fr));gap:0 4px;width:100%;min-width:830px;max-width:1100px;margin:0 auto}
   .wkh{font-size:15px;font-weight:700;margin:0 0 6px}
-  .wkd{text-align:center;padding:6px 2px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;box-shadow:var(--soft-sh)}
+  .wkd{margin-bottom:4px;text-align:center;padding:6px 2px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;box-shadow:var(--soft-sh)}
   .wkd b{display:block;font-size:17px}
   .wkd small{text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   .wkd.we{background:var(--we);color:var(--we-ink)} .wkd.we small{color:var(--we-ink)}
   .wkd.today{box-shadow:0 0 0 2px var(--accent),var(--soft-sh)}
   .wkl{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center}
-  .wkc{background:color-mix(in srgb,var(--card) 60%,transparent);border-radius:12px;padding:4px;display:flex;flex-direction:column;gap:4px;min-height:56px}
-  .wkc.none{background:transparent;border:1px dashed var(--soft-line)}
+  .wkall{display:flex;flex-direction:column;gap:4px;padding:0 4px 4px}
+  .wkday{position:relative;background:color-mix(in srgb,var(--card) 60%,transparent);border-radius:12px}
+  .wkday.none{background:transparent;border:1px dashed var(--soft-line)}
+  .wkday>i{position:absolute;left:0;right:0;border-top:1px dashed var(--soft-line)}
   .wki{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-left:4px solid var(--c,var(--c-free));border-radius:8px;padding:5px 6px;font-size:12px;line-height:1.25;box-shadow:var(--soft-sh)}
   .wki b{display:block;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .wki small{display:block;color:var(--muted);font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .wki.fill{flex:1}
+  .wki.at{position:absolute;left:4px;right:4px;box-sizing:border-box;padding:4px 6px;overflow:hidden}
+  .wki.at small{margin-top:1px;line-height:15px}
+  .wki.at b{line-height:15px}
+  .wki.mini{padding:5px 6px}
+  .wki.over{left:18px;z-index:1}
+  .wki.opt.at{padding:2px 5px}
   .wki.opt{background:transparent;border:1.5px dashed var(--c,var(--c-free));box-shadow:none}
   .wki.ext{opacity:.85}
-  .wkc.span{justify-content:center}
   main.wide{max-width:1120px}
   .wkhint{font-size:12px;color:var(--muted);margin:-8px 0 10px}
   .ovbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}
@@ -690,8 +696,7 @@
   .flleg b{color:var(--ink)}
   .ovbar:not(:has(.ovcal)){margin-bottom:14px}
   /* Morning / Afternoon / Evening labels stay pinned on the left while the week scrolls, frosted over the cards */
-  .wk>.wkl,.wk>.wkcorner{position:sticky;left:0;z-index:3;margin-top:-4px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);writing-mode:horizontal-tb;transform:none}
-  .wk>.wkcorner{margin-top:0}
+  .wk>.wkl,.wk>.wkcorner{position:sticky;left:0;z-index:3;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);writing-mode:horizontal-tb;transform:none}
   .wk>.wkl::before,.wk>.wkcorner::before{content:"";position:absolute;top:0;bottom:0;right:100%;width:60px;background:color-mix(in srgb,var(--bg) 92%,transparent)}
   .wk>.wkl span{writing-mode:vertical-rl;transform:rotate(180deg)}
   .wk>.wkl{color:var(--ink);box-shadow:5px 0 8px -6px rgba(21,5,5,.3)}
@@ -1210,34 +1215,40 @@ function renderFlights(){
 
 
 document.addEventListener("click",e=>{ const b=e.target.closest(".ovmode button"); if(!b) return; ovMode=b.dataset.m; try{ localStorage.setItem("ov-mode",ovMode); }catch(_){} render(); });
-const slotOf = x => !x.s ? -1 : x.s<"13:00" ? 0 : x.s<"18:00" ? 1 : 2;
 function renderWeeks(){
   const iso = dt => dt.toISOString().slice(0,10);
   const first=new Date(dates[0]+"T12:00:00Z"); first.setUTCDate(first.getUTCDate()-((first.getUTCDay()+6)%7));
   const last=new Date(dates[dates.length-1]+"T12:00:00Z");
   const weeks=[]; for(let w=new Date(first); w<=last; w.setUTCDate(w.getUTCDate()+7)){ const wk=[]; for(let i=0;i<7;i++){ const d=new Date(w); d.setUTCDate(d.getUTCDate()+i); const k=iso(d); if(k>=dates[0]&&k<=dates[dates.length-1]) wk.push(k); } weeks.push(wk); }
-  const chip=(d,x,f)=>{ const v=x.v?V[x.v]:(x.vs?V[x.vs[0]]:null);
-    return `<a class="wki${f?" fill":""}${x.opt?" opt":""}${x.ext?" ext":""}" style="--c:var(${COL[x.t]||"--c-free"})" href="#jan-${+d.slice(8)}-${S[d].indexOf(x)}"><b>${ico(x)} ${x.title}</b><small>${x.s?t12(x.s):"All day"}${f&&x.e?" – "+t12(x.e):""}${v?" · "+v.n.split(" — ")[0].split(" (")[0]:""}</small>${x.opt?'<small>optional</small>':''}${x.tbc?'<small>TBC</small>':''}${x.ext&&!extOnly(d)?'<small>extension</small>':''}</a>`; };
-  const labels=["Morning","Afternoon","Evening"];
-  return `<p class="wkhint">Scroll sideways to see the whole week. Tap a session to open it.</p>` + weeks.map((wk,wi)=>{
-    let cells=`<div class="wkcorner" style="grid-column:1;grid-row:1"></div>`+wk.map(d=>{ const has=!!S[d];
-      return `<a class="wkd${isWeekend(d)?" we":""}${d===now.date?" today":""}"${has?` href="#jan-${+d.slice(8)}"`:""} style="grid-column:${wk.indexOf(d)+2};grid-row:1"><small>${fmt(d,{weekday:"short"})}</small><b>${+d.slice(8)}</b></a>`; }).join("");
-    labels.forEach((l,r)=>{ cells+=`<div class="wkl" style="grid-column:1;grid-row:${r+2}"><span>${l}</span></div>`; });
+  // To scale: every session is as tall as it is long (PPH pixels per hour)
+  const PPH=56, PT=54, mins=hm=>{ const [h,m]=hm.split(":").map(Number); return h*60+m; };
+  const range=x=>{ if(!x.e) return t12(x.s); const a=t12(x.s), b=t12(x.e); return (a.slice(-2)===b.slice(-2)?a.slice(0,-3):a)+"–"+b; };
+  const chip=(d,x,box)=>{ const v=x.v?V[x.v]:(x.vs?V[x.vs[0]]:null), place=v?v.n.split(" — ")[0].split(" (")[0]:"";
+    const h=box?box.h:0, mini=box&&h<40, showV=place&&(!box||h>=100);
+    const lines=box?Math.max(1,Math.floor((h-8-16-(showV?16:0))/15)):3;
+    const tags=[x.tbc?"TBC":"",x.opt?"optional":"",x.ext&&!extOnly(d)?"extension":""].filter(Boolean);
+    return `<a class="wki${box?" at":""}${mini?" mini":""}${box&&box.over?" over":""}${x.opt?" opt":""}${x.ext?" ext":""}" style="--c:var(${COL[x.t]||"--c-free"})${box?`;top:${box.top}px;height:${h}px`:""}" href="#jan-${+d.slice(8)}-${S[d].indexOf(x)}"><b style="-webkit-line-clamp:${lines}">${ico(x)} ${x.title}</b>${mini?"":`<small>${[x.s?range(x):"All day",...tags].join(" · ")}</small>${showV?`<small>${place}</small>`:""}`}</a>`; };
+  return `<p class="wkhint">Longer sessions look bigger. Scroll sideways to see the whole week, tap a session to open it.</p>` + weeks.map((wk,wi)=>{
+    const timed=wk.flatMap(d=>(S[d]||[]).filter(x=>x.s)), allDay=wk.some(d=>(S[d]||[]).some(x=>!x.s));
+    const from=Math.min(12,...timed.map(x=>Math.floor(mins(x.s)/60)))*60;
+    const to=Math.max(19*60,...timed.filter(x=>x.e).map(x=>Math.ceil(mins(x.e)/30)*30));
+    const px=m=>Math.round((m-from)*PPH/60), H=px(to), r0=allDay?3:2;
+    const bands=[["Morning",from,13*60],["Afternoon",13*60,18*60],["Evening",18*60,to]];
+    let cells=`<div class="wkcorner" style="grid-column:1;grid-row:1"></div>`+wk.map((d,ci)=>{ const has=!!S[d];
+      return `<a class="wkd${isWeekend(d)?" we":""}${d===now.date?" today":""}"${has?` href="#jan-${+d.slice(8)}"`:""} style="grid-column:${ci+2};grid-row:1"><small>${fmt(d,{weekday:"short"})}</small><b>${+d.slice(8)}</b></a>`; }).join("");
+    if(allDay) cells+=`<div class="wkcorner" style="grid-column:1;grid-row:2"></div>`;
+    bands.forEach(([l],r)=>{ cells+=`<div class="wkl" style="grid-column:1;grid-row:${r0+r}"><span>${l}</span></div>`; });
     wk.forEach((d,ci)=>{
-      const col=ci+2, items=S[d]?[...S[d]].sort((a,b)=>(a.s||"00:00").localeCompare(b.s||"00:00")):[];
-      if(!items.length){ cells+=`<div class="wkc none" style="grid-column:${col};grid-row:2 / span 3"></div>`; return; }
-      if(items.every(x=>!x.s)){ cells+=`<div class="wkc span" style="grid-column:${col};grid-row:2 / span 3">${items.map(x=>chip(d,x)).join("")}</div>`; return; }
-      const spans=items.filter(x=>slotOf(x)===0&&x.e>"14:00");
-      if(spans.length){
-        const mo=items.filter(x=>slotOf(x)===-1||(slotOf(x)===0&&!spans.includes(x))), af=items.filter(x=>slotOf(x)===1), ev=items.filter(x=>slotOf(x)===2);
-        cells+=`<div class="wkc" style="grid-column:${col};grid-row:2 / span 2">${mo.map(x=>chip(d,x)).join("")}${spans.map(x=>chip(d,x,1)).join("")}${af.map(x=>chip(d,x)).join("")}</div>`;
-        cells+=`<div class="wkc${ev.length?"":" none"}" style="grid-column:${col};grid-row:4">${ev.map(x=>chip(d,x)).join("")}</div>`;
-        return;
-      }
-      [0,1,2].forEach(r=>{ const its=items.filter(x=>{ const s=slotOf(x); return s===r||(r===0&&s===-1); });
-        cells+=`<div class="wkc${its.length?"":" none"}" style="grid-column:${col};grid-row:${r+2}">${its.map(x=>chip(d,x)).join("")}</div>`; });
+      const items=[...(S[d]||[])].sort((a,b)=>(a.s||"00:00").localeCompare(b.s||"00:00")), full=items.filter(x=>!x.s);
+      if(full.length) cells+=`<div class="wkall" style="grid-column:${ci+2};grid-row:2">${full.map(x=>chip(d,x)).join("")}</div>`;
+      let last=0; // sessions without an end time (landings, flights) get a small fixed size and never cover each other
+      const body=items.filter(x=>x.s).map(x=>{ const m=mins(x.s);
+        if(x.e) return chip(d,x,{top:px(m)+1,h:Math.max(26,px(mins(x.e))-px(m)-2)});
+        const top=Math.min(Math.max(px(m)+1,last),H-PT-1); last=top+PT+2;
+        return chip(d,x,{top,h:PT,over:items.some(y=>y.e&&mins(y.s)<m&&mins(y.e)>m)}); }).join("");
+      cells+=`<div class="wkday${body?"":" none"}" style="grid-column:${ci+2};grid-row:${r0} / span 3">${bands.slice(1).map(b=>`<i style="top:${px(b[1])}px"></i>`).join("")}${body}</div>`;
     });
-    return `<div class="wkh">Week ${wi+1} · ${fmt(wk[0],{month:"short",day:"numeric"})} – ${fmt(wk[wk.length-1],{month:"short",day:"numeric"})}</div><div class="wkscroll"><div class="wk" style="grid-template-columns:30px repeat(${wk.length},minmax(112px,1fr));min-width:${30+wk.length*116}px">${cells}</div></div>`;
+    return `<div class="wkh">Week ${wi+1} · ${fmt(wk[0],{month:"short",day:"numeric"})} – ${fmt(wk[wk.length-1],{month:"short",day:"numeric"})}</div><div class="wkscroll"><div class="wk" style="grid-template-columns:30px repeat(${wk.length},minmax(112px,1fr));grid-template-rows:auto ${allDay?"auto ":""}${bands.map(b=>px(b[2])-px(b[1])+"px").join(" ")};min-width:${30+wk.length*116}px">${cells}</div></div>`;
   }).join("");
 }
 function renderOverview(){
