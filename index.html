@@ -542,7 +542,8 @@
   #satp{position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
   #sbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 34px);z-index:4;pointer-events:none;background:color-mix(in srgb,var(--hd) 55%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #sbar{background:var(--hd)} }
-  header{background:transparent;transition:none}
+  /* Tabs + dates always sit on solid band colour; only the status-bar strip above them is see-through until stuck */
+  header{background:linear-gradient(var(--hd),var(--hd)) 0 env(safe-area-inset-top)/100% 100% no-repeat;transition:none}
   header.stuck{background:var(--hd)}
   #sbar{display:none}
 
@@ -2182,12 +2183,14 @@ function refitViewport(){ const m=document.querySelector('meta[name="viewport"]'
 addEventListener("focusout",e=>{ if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) [120,450,900].forEach(t=>setTimeout(refitViewport,t)); });
 // Tab bar height → the logo band extends behind it, so at rest the frosted tab bar shows the same solid colour (nothing ever switches)
 (function(){ const hd=document.querySelector("header"); if(!hd) return; const set=()=>document.documentElement.style.setProperty("--hdh",hd.offsetHeight+"px");
-  set(); if(window.ResizeObserver) new ResizeObserver(set).observe(hd); addEventListener("resize",set); })();
+  set(); if(window.ResizeObserver) new ResizeObserver(set).observe(hd,{box:"border-box"}); // border-box: iOS can report the status-bar height (padding) late
+  addEventListener("resize",set); addEventListener("pageshow",set); })();
 // Header turns solid once it sticks to the top (keeps the iPhone status bar sharp, see CSS)
 (function(){ const hd=document.querySelector("header"); if(!hd) return; let tk=false;
   const upd=()=>{ tk=false; hd.classList.toggle("stuck", hd.getBoundingClientRect().top<=0.5 && window.scrollY>0); };
-  const q=()=>{ if(!tk){ tk=true; requestAnimationFrame(upd); } };
-  addEventListener("scroll",q,{passive:true}); addEventListener("resize",q); addEventListener("hashchange",()=>setTimeout(upd,60)); upd(); })();
+  const q=()=>{ if(!tk){ tk=true; requestAnimationFrame(upd); setTimeout(()=>{ if(tk) upd(); },200); } };
+  addEventListener("scroll",q,{passive:true}); addEventListener("resize",q); addEventListener("scrollend",upd); addEventListener("pageshow",upd); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) upd(); });
+  addEventListener("hashchange",()=>[60,500].forEach(t=>setTimeout(upd,t))); upd(); })();
 function render(){
   const lb = document.querySelector(".logoband"), lbh = lb ? lb.offsetHeight+(parseFloat(getComputedStyle(lb).marginBottom)||0) : 0;
   const logoHidden = lbh>0 && window.scrollY >= lbh - 2;
