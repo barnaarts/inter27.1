@@ -739,7 +739,7 @@ s.classList.add("out");setTimeout(function(){s.remove()},750)},1000);</script>
 <button id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
 
 <script>
-const UPDATED = "28 Dec 2026";
+const UPDATED = "31 Dec 2026";
 const APPV="2026-12-26c",APPNOTES=["Airport pickup on January 7 is updated: Albert now meets all the morning groups in arrivals and shows you the way to Yugo. To buy your T-usual you only need your passport number, so save it on your phone."];
 
 // Venues: name + address used for the map link.
@@ -858,7 +858,8 @@ const S = {
   {s:"19:00",e:"20:30",title:"Concert: Frames Percussion — Xenakis, Pléïades",who:"Six percussionists play Iannis Xenakis' landmark 1978 piece",v:"auditori",t:"perf",ar:"Frames Percussion",link:["L'Auditori","https://www.auditori.cat/en"]}],
 "2027-01-18":[
   {s:"",e:"",title:"Departure: core group",who:"Check out of Yugo by 10 AM. Be at the airport 2 to 3 hours before your flight.",t:"travel"},
-  {s:"10:00",e:"17:00",title:"Extension work",t:"studio",ext:1}],
+  {s:"10:00",e:"17:00",title:"Extension work",t:"studio",ext:1},
+  {s:"11:00",e:"",title:"Bernice flies home",em:"🛫",who:"United UA 121 to Newark (EWR), then UA 1407 at 5:06 PM · UNCG · be at the airport by 8 AM",t:"travel"}],
 "2027-01-19":[
   {s:"10:00",e:"17:00",title:"Extension work",t:"studio",ext:1},
   {s:"19:00",e:"20:00",title:"Video Tuesday",v:"santambar",t:"perf",ext:1,opt:1,link:["Arts Santa Mònica","https://www.santamonica.cat"]}],
@@ -1196,7 +1197,7 @@ let ovMode="list"; try{ ovMode=localStorage.getItem("ov-mode")||"list"; }catch(_
 const FL = [
   // d = leaves the US (Wed 6 Jan), a = lands in BCN (Thu 7 Jan): [time, detail]. out = going home, by day: [icon, time, detail]. null time = to confirm.
   {who:"Caleb", u:"Colby", d:["6:25 PM","New York (JFK) · DL168 · from Portland (PWM) on DL5843 · earlier flight, lands ~2 h before the Colby group"], a:["8:35 AM","T1 · DL168"], out:{"2027-01-23":[["🛫","10:35 AM","Delta DL169 · with Annie"]]}},
-  {who:"Bernice", u:"UNCG", d:[null,"Raleigh-Durham (RDU) · United via Newark"], a:["8:20 AM","UA 1536"], out:{"2027-01-18":[["🛫",null,"Return flight to come"]]}},
+  {who:"Bernice", u:"UNCG", d:[null,"Raleigh-Durham (RDU) · United via Newark"], a:["8:20 AM","UA 1536"], out:{"2027-01-18":[["🛫","11:00 AM","United UA 121 to Newark (EWR)"],["🛫","5:06 PM","Newark · UA 1407 (connection)"]]}},
   {who:"Freya", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🛫","7:30 AM","Vueling VY6070"],["🛬",null,"Florence (FLR)"]]}},
   {who:"James", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Boston (BOS)"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-25":[["🚆",null,"Train to Madrid"]],"2027-01-27":[["🛫","4:15 PM","Madrid · AA8801"],["🛬",null,"Maine"]]}},
   {who:"Clara", u:"Colby", d:["8:30 PM","New York (JFK) · AA66 · from Portland (PWM) on DL5843"], a:["10:25 AM","T1 · AA66"], out:{"2027-01-23":[["🛫","3:25 PM","EgyptAir MS768"],["🛬",null,"Cairo (CAI)"]]}},

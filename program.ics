@@ -418,6 +418,14 @@ DESCRIPTION:Check out of Yugo by 10 AM. Be at the airport 2 to 3 hours befo
  re your flight.\nLatest times and changes are in the program app.
 END:VEVENT
 BEGIN:VEVENT
+UID:inter27-2027-01-18-bernice@barnaarts.com
+DTSTAMP:20261231T220000Z
+DTSTART:20270118T100000Z
+DTEND:20270118T110000Z
+SUMMARY:Bernice flies home
+DESCRIPTION:United UA 121 to Newark (EWR)\, then UA 1407 at 5:06 PM
+END:VEVENT
+BEGIN:VEVENT
 UID:inter27-2027-01-18-1@barnaarts.com
 DTSTAMP:20261126T140823Z
 DTSTART:20270118T090000Z
