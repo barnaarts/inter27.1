@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Interdisciplinary January&#39;27</title>
-<meta name="claude:search" content="A mobile itinerary app for a January arts program in Barcelona, with a day-by-day schedule, artists, venues on a map, city tips and practical info. Hidden mini-games open from the logo, with a games list showing which ones you have played and your best scores. Red and blue-grey brand colours, phone-first layout.">
+<meta name="claude:search" content="A mobile itinerary app for a January arts program in Barcelona, with a day-by-day schedule, artists, places on a map, city tips and practical info. Hidden mini-games open from the logo, with a games list showing which ones you have played and your best scores. Red and blue-grey brand colours, phone-first layout.">
 <meta name="application-name" content="INTER">
 <meta name="apple-mobile-web-app-title" content="INTER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -724,7 +724,7 @@ s.classList.add("out");setTimeout(function(){s.remove()},750)},1000);</script>
     <div class="tabs">
       <button class="tab on" data-view="schedule">Schedule</button>
       <button class="tab" data-view="artists">Artists</button>
-      <button class="tab" data-view="venues">Venues</button>
+      <button class="tab" data-view="venues">Places</button>
       <button class="tab" data-view="nearby">City</button>
       <button class="tab" data-view="info">Info</button>
     </div>
@@ -1504,7 +1504,7 @@ function loadLeaflet(){
 }
 function mapChips(days){
   const ds = dates.filter(d=>Object.keys(days).some(k=>VC[k]&&k!=="yugo"&&days[k].has(d)));
-  return `<button class="vchip${mapDay==="all"?" on":""}" data-md="all">All venues</button>` +
+  return `<button class="vchip${mapDay==="all"?" on":""}" data-md="all">All places</button>` +
     ds.map(d=>`<button class="vchip${mapDay===d?" on":""}" data-md="${d}"><small>${fmt(d,{weekday:"short"})}</small>${+d.slice(8)}</button>`).join("");
 }
 function initVenueMap(){
@@ -1553,7 +1553,7 @@ function dayVenueOrder(d){
 function filterVenueCards(){
   const cards=[...document.querySelectorAll(".venue[data-days]")];
   cards.forEach(v=>v.classList.toggle("off", mapDay!=="all" && !v.dataset.days.split(" ").includes(mapDay)));
-  // With a day picked, list that day's cards in the order of the day; "All venues" restores first-visit order
+  // With a day picked, list that day's cards in the order of the day; "All places" restores first-visit order
   if(cards.length && cards[0].parentNode){
     const par=cards[0].parentNode, ord=mapDay==="all"?[]:dayVenueOrder(mapDay);
     const rank=c=>{ const i=ord.indexOf(c.dataset.k); return i>=0 ? i : ord.length + (+c.dataset.i); };
@@ -1561,7 +1561,7 @@ function filterVenueCards(){
     [...cards].sort((a,b)=>rank(a)-rank(b)).forEach(c=>par.insertBefore(c,after));
   }
   const n=document.getElementById("vnote");
-  if(n && !n.dataset.simple) n.textContent = mapDay==="all" ? "Pick a day to see its stops in order, starting from the hostel." : `${fmt(mapDay,{weekday:"long",month:"long",day:"numeric"})}: stops in order, from the hostel and back. Only that day's venues are listed below.`;
+  if(n && !n.dataset.simple) n.textContent = mapDay==="all" ? "Pick a day to see its stops in order, starting from the hostel." : `${fmt(mapDay,{weekday:"long",month:"long",day:"numeric"})}: stops in order, from the hostel and back. Only that day's places are listed below.`;
 }
 function centerChip(smooth){
   const row=document.querySelector(".vchips"), c=row&&row.querySelector(".vchip.on"); if(!c) return;
@@ -1856,7 +1856,7 @@ function renderVenues(){
   keys.sort((a,b)=>(firstAt[a]||"").localeCompare(firstAt[b]||""));
   Object.keys(V).forEach(k=>{ if(V[k].show && !days[k]){ keys.push(k); days[k]=new Set(); } });
   if(!VPHOTOS.upf) VPHOTOS.upf = "img/sala-reflexio.jpg";
-  return `<h1>Venues</h1><p class="sub">Everywhere we go, in order of first visit. Tap a pin or a date to see what's on.</p>
+  return `<h1>Places</h1><p class="sub">Everywhere we go, in order of first visit. Tap a pin or a date to see what's on.</p>
   <div class="vmapwrap" id="vmapwrap"><div class="vstick" id="vstick"><div class="vchips">${mapChips(venueDays().days)}</div><div class="vmapbox"><div class="vmap" id="vmap"></div></div><div class="vnote" id="vnote">Pick a day to see its stops in order, starting from the hostel.</div></div></div>` +
   keys.map((k,vi)=>{const v=V[k]; const tdy=days[k].has(now.date); return `<div class="venue reveal${tdy?" now":""}${mapDay!=="all"&&!days[k].has(mapDay)?" off":""}" id="v-${k}" data-k="${k}" data-i="${vi}" data-days="${[...days[k]].join(" ")}">${tdy?'<span class="tag now todaytag">Today</span>':''}
     ${VPHOTOS[k]?`<img class="vpic" src="${VPHOTOS[k]}" alt="${v.n}">`:""}
@@ -2494,7 +2494,7 @@ function trencadis(){ if(TILE) return TILE; const C=["#1f6fb5","#3b9ad9","#f2c23
   return TILE="url('data:image/svg+xml,"+encodeURIComponent(svg)+"')"; }
 const MEMORY={title:"Trencadís memory", start(){
   const pick=shuffle(VP).slice(0,6), cards=shuffle([...pick,...pick]), tile=trencadis();
-  body.innerHTML=`<p class="g-msg" id="mm-msg">Turn over two tiles at a time and find the matching venues.</p>
+  body.innerHTML=`<p class="g-msg" id="mm-msg">Turn over two tiles at a time and find the matching places.</p>
     <div class="mm-grid">${cards.map((c,i)=>`<button class="mm-card" data-k="${c.k}" aria-label="Tile ${i+1}"><div class="mm-in"><div class="mm-b" style="background-image:${tile}"></div><div class="mm-f" style="background-image:url('${c.img}')"><small>${c.n}</small></div></div></button>`).join("")}</div>
     <div class="g-score">Moves <b id="mm-m">0</b> · Best <b id="mm-b">${getBest("memory")||"–"}</b></div><button class="g-btn" id="mm-go" hidden>Play again</button>`;
   let open=[], moves=0, done=0, lock=false; const t0=Date.now();
@@ -2508,9 +2508,9 @@ const MEMORY={title:"Trencadís memory", start(){
 }};
 
 // 4. Which venue is this?
-const QUIZ={title:"Which venue is this?", start(){
+const QUIZ={title:"Which place is this?", start(){
   const R=Math.min(8,VP.length), rounds=shuffle(VP).slice(0,R), T=8000; let r=0, score=0, start=0, answered=false;
-  body.innerHTML=`<p class="g-msg" id="qz-msg">A close-up of one of our venues. Guess which one before time runs out.</p>
+  body.innerHTML=`<p class="g-msg" id="qz-msg">A close-up of one of our places. Guess which one before time runs out.</p>
     <div class="qz-pic"><img id="qz-img" alt=""></div><div class="qz-bar"><i id="qz-bar"></i></div><div class="qz-opts" id="qz-opts"></div>
     <div class="g-score">Round <b id="qz-r">1</b>/${R} · Score <b id="qz-s">0</b> · Best <b id="qz-b">${getBest("quiz")}</b></div><button class="g-btn" id="qz-go" hidden>Play again</button>`;
   const img=body.querySelector("#qz-img"), bar=body.querySelector("#qz-bar"), opts=body.querySelector("#qz-opts"), msg=body.querySelector("#qz-msg");
@@ -3025,7 +3025,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
         k:norm([x.title,x.who,vs.join(" "),x.ar,LABEL[x.t],fmt(d,{weekday:"long",month:"long",day:"numeric"})].join(" ")),go:()=>{location.hash=`jan-${+d.slice(8)}-${i}`;}}); }));
     ARTISTS.forEach(a=>I.push({g:"Artists",t:a.name,s:a.role,k:norm([a.name,a.role,a.bio].join(" ")),go:()=>{location.hash="artist-"+slug(a.name);}}));
     const used=venueDays().days; Object.keys(V).filter(k=>!V[k].g && (used[k]||V[k].show||V[k].home)).forEach(k=>{ const v=V[k];
-      I.push({g:"Venues",t:v.n.split(" — ")[0],s:street(v),k:norm([v.n,v.a,v.d].join(" ")),go:()=>{ if(v.home){ to("info","i-stay"); return; } if(typeof mapDay!=="undefined") mapDay="all"; to("venues","v-"+k); }}); });
+      I.push({g:"Places",t:v.n.split(" — ")[0],s:street(v),k:norm([v.n,v.a,v.d].join(" ")),go:()=>{ if(v.home){ to("info","i-stay"); return; } if(typeof mapDay!=="undefined") mapDay="all"; to("venues","v-"+k); }}); });
     CITY.forEach(([t,w,id])=>I.push({g:"City",t,s:"",k:norm(t+" "+w),go:()=>to("nearby",id)}));
     NEARBY.forEach(A=>A.groups.forEach(G=>G.items.forEach(([n,a,d])=>I.push({g:"City",t:n,s:`${G.g} · ${a}`,k:norm([n,a,d,G.g,A.area].join(" ")),go:()=>to("nearby","nb-"+slug(n))}))));
     PHRASES.forEach((G,gi)=>G.items.forEach(([en,es,ca],ii)=>I.push({g:"Phrases",t:en,s:`${es} · ${ca}`,k:norm([en,es,ca].join(" ")),go:()=>to("nearby",`ph-${gi}-${ii}`)})));
@@ -3052,7 +3052,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeo
         +`<div class="sb-none">Try “Gaudí”, “Caldera”, “pharmacy”, “metro” or “thank you”.</div>`; return; }
     hits=IDX.filter(r=>words.every(w=>r.k.includes(w))).map(r=>({r,sc:words.every(w=>norm(r.t).includes(w))?0:1})).sort((a,b)=>a.sc-b.sc).map(x=>x.r).slice(0,40);
     if(!hits.length){ res.innerHTML=`<div class="sb-none">Nothing found for “${esc(q.value)}”.</div>`; return; }
-    const order=["Schedule","Artists","Venues","Info","City","Phrases"]; let h="";
+    const order=["Schedule","Artists","Places","Info","City","Phrases"]; let h="";
     order.forEach(g=>{ const gs=hits.filter(r=>r.g===g); if(!gs.length) return;
       h+=`<h5>${g}</h5>`+gs.map(r=>`<button class="sb-r" type="button" data-i="${hits.indexOf(r)}"><b>${hl(r.t,words)}</b>${r.s?`<small>${hl(r.s,words)}</small>`:""}</button>`).join(""); });
     res.innerHTML=h;
